@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+coverage
+services/ml-api/.venv
+ml/.venv
+package-lock.json
+*.joblib

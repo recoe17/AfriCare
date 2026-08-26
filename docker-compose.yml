@@ -1,0 +1,50 @@
+# AfriCare Phase 0 — local infrastructure
+# Next.js runs on the host during development (npm run dev).
+# Requires Docker Desktop (or compatible engine).
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: africare-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: africare
+      POSTGRES_PASSWORD: africare
+      POSTGRES_DB: africare
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U africare -d africare"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ml-api:
+    build:
+      context: .
+      dockerfile: services/ml-api/Dockerfile
+    container_name: africare-ml-api
+    restart: unless-stopped
+    environment:
+      ML_API_HOST: 0.0.0.0
+      ML_API_PORT: 8000
+      AFRICARE_ML_ROOT: /ml
+      PYTHONPATH: /ml/src
+      ML_API_SERVICE_TOKEN: ${ML_API_SERVICE_TOKEN:-replace-with-a-long-random-service-token}
+    volumes:
+      - ./ml:/ml:ro
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ml/v1/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10

@@ -1,0 +1,81 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Environment and secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+.conda-env/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ML artefacts (trained models may be large; keep metadata JSON in git)
+ml/models/**/*.joblib
+ml/models/**/*.pkl
+ml/models/*.joblib
+ml/models/*.pkl
+!ml/models/**/metadata.json
+!ml/models/**/.gitkeep
+services/ml-api/models/*.joblib
+services/ml-api/models/*.pkl
+
+# ML datasets (do not commit bulk raw/processed data; provenance docs stay in git)
+ml/data/raw/**
+!ml/data/raw/.gitkeep
+ml/data/interim/**
+!ml/data/interim/.gitkeep
+ml/data/processed/**
+!ml/data/processed/.gitkeep
+ml/data/external/**
+!ml/data/external/.gitkeep
+!ml/data/**/README.md
+
+# Testing / coverage
+coverage/
+.nyc_output/
+htmlcov/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Prisma
+prisma/*.db
+prisma/*.db-journal
+
+# Docker volumes (local)
+docker/postgres-data/
+
+# Misc
+*.tsbuildinfo
