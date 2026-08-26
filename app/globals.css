@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f7f4;
+  --foreground: #10241c;
+  --brand: #0d6a4c;
+  --brand-muted: #d7f0e4;
+  --surface: #ffffff;
+  --border: #d3e4db;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-muted: var(--brand-muted);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% -10%, rgba(20, 149, 106, 0.18), transparent 32%),
+    radial-gradient(circle at 100% 0%, rgba(8, 56, 43, 0.12), transparent 28%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.rise {
+  animation: rise 0.7s ease both;
+}
+
+.logo-trace {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: draw 1.4s ease forwards;
+}
+
+.chart-bar {
+  transform: none;
+}
+
+.chart-line {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: draw 1.2s ease forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0.08);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead th {
+  background: #f3f7f4;
+  font-weight: 600;
+}
+
+tbody tr:hover td {
+  background: rgba(215, 240, 228, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .logo-trace,
+  .chart-bar,
+  .chart-line {
+    animation: none;
+    stroke-dashoffset: 0;
+    transform: none;
+  }
+}
