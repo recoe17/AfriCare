@@ -1,0 +1,788 @@
+// AfriCare Phase 1A domain schema + Phase 2 authentication fields
+//
+// INVARIANTS (enforced in service layer with transactions; documented here for Capstone traceability):
+//
+// 1) PATIENT CONSISTENCY
+//    Where a clinical child references both Patient and Encounter (or RiskAssessment),
+//    child.patientId MUST equal Encounter.patientId / RiskAssessment.patientId.
+//    Denormalised patientId fields are retained for query performance.
+//
+// 2) RISK PREDICTION IMMUTABILITY (application-level)
+//    RiskPrediction rows are historical decision-support outputs.
+//    Never UPDATE modelName/modelVersion/scores/features on an existing row.
+//    New model versions MUST create NEW RiskPrediction rows.
+//    Example: Model v1 → Prediction A; Model v2 → Prediction B; A retains v1 forever.
+//
+// 3) ENCOUNTER → RISK ASSESSMENT
+//    Encounter 1 ── 0..* RiskAssessment (optional encounterId; no one-assessment limit).
+//
+// Phase 2: User.passwordHash stores Argon2id hashes only (never plaintext).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider          = "postgresql"
+  url               = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────
+
+enum Sex {
+  MALE
+  FEMALE
+  OTHER
+  UNKNOWN
+}
+
+enum IdentifierType {
+  FACILITY_MRN
+  NATIONAL_ID
+  OTHER
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum EncounterType {
+  OUTPATIENT
+  INPATIENT
+  EMERGENCY
+  FOLLOW_UP
+  OTHER
+}
+
+enum EncounterStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum DiagnosisType {
+  PROVISIONAL
+  CONFIRMED
+  DIFFERENTIAL
+  HISTORY
+}
+
+enum MedicationStatus {
+  ACTIVE
+  COMPLETED
+  STOPPED
+  CANCELLED
+}
+
+enum AllergySeverity {
+  MILD
+  MODERATE
+  SEVERE
+  UNKNOWN
+}
+
+enum AllergyStatus {
+  ACTIVE
+  RESOLVED
+  ENTERED_IN_ERROR
+}
+
+enum LabAbnormalFlag {
+  NORMAL
+  LOW
+  HIGH
+  CRITICAL
+  UNKNOWN
+}
+
+enum RiskAssessmentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum RiskDisease {
+  DIABETES
+  HYPERTENSION
+  CARDIOVASCULAR_DISEASE
+}
+
+enum RiskAlgorithm {
+  DECISION_TREE
+  LOGISTIC_REGRESSION
+}
+
+enum RiskClassification {
+  LOW
+  MODERATE
+  HIGH
+  UNKNOWN
+}
+
+enum SurveillanceDisease {
+  CHOLERA
+  TYPHOID
+}
+
+enum CaseClassification {
+  SUSPECTED
+  PROBABLE
+  CONFIRMED
+  DISCARDED
+}
+
+enum SurveillanceCaseStatus {
+  OPEN
+  CLOSED
+  UNDER_INVESTIGATION
+}
+
+enum GeoLevel {
+  FACILITY
+  DISTRICT
+  PROVINCE
+}
+
+enum AlertLevel {
+  LOW
+  MODERATE
+  HIGH
+  CRITICAL
+}
+
+enum AlertStatus {
+  ACTIVE
+  ACKNOWLEDGED
+  RESOLVED
+  DISMISSED
+}
+
+enum AuditOutcome {
+  SUCCESS
+  FAILURE
+  DENIED
+}
+
+// ─────────────────────────────────────────────
+// Geography
+// ─────────────────────────────────────────────
+
+model Province {
+  id        String   @id @default(uuid()) @db.Uuid
+  code      String   @unique @db.VarChar(32)
+  name      String   @db.VarChar(120)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  districts          District[]
+  surveillanceCases  SurveillanceCase[]
+  surveillanceAlerts SurveillanceAlert[]
+
+  @@index([name])
+  @@index([isActive])
+  @@map("provinces")
+}
+
+model District {
+  id         String   @id @default(uuid()) @db.Uuid
+  provinceId String   @map("province_id") @db.Uuid
+  code       String   @db.VarChar(32)
+  name       String   @db.VarChar(120)
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  province           Province            @relation(fields: [provinceId], references: [id], onDelete: Restrict)
+  facilities         Facility[]
+  surveillanceCases  SurveillanceCase[]
+  surveillanceAlerts SurveillanceAlert[]
+
+  @@unique([provinceId, code])
+  @@index([provinceId])
+  @@index([name])
+  @@index([isActive])
+  @@map("districts")
+}
+
+model Facility {
+  id           String   @id @default(uuid()) @db.Uuid
+  districtId   String   @map("district_id") @db.Uuid
+  /// Internal AfriCare facility code (not a national coding standard).
+  code         String   @unique @db.VarChar(32)
+  /// Reserved for a future official/external facility identifier.
+  externalCode String?  @map("external_code") @db.VarChar(64)
+  name         String   @db.VarChar(160)
+  facilityType String?  @map("facility_type") @db.VarChar(64)
+  addressLine  String?  @map("address_line") @db.VarChar(255)
+  phone        String?  @db.VarChar(40)
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  district             District              @relation(fields: [districtId], references: [id], onDelete: Restrict)
+  patients             Patient[]
+  encounters           Encounter[]
+  userFacilities       UserFacility[]
+  patientIdentifiers   PatientIdentifier[]
+  laboratoryResults    LaboratoryResult[]
+  surveillanceCases    SurveillanceCase[]
+  surveillanceAlerts   SurveillanceAlert[]
+
+  @@index([districtId])
+  @@index([externalCode])
+  @@index([name])
+  @@index([isActive])
+  @@map("facilities")
+}
+
+// ─────────────────────────────────────────────
+// Access / RBAC
+// Phase 2 adds authentication credential storage (passwordHash).
+// ─────────────────────────────────────────────
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique @db.VarChar(255)
+  /// Argon2id password hash. Never store plaintext passwords.
+  passwordHash String     @map("password_hash") @db.VarChar(255)
+  firstName    String     @map("first_name") @db.VarChar(100)
+  lastName     String     @map("last_name") @db.VarChar(100)
+  phone        String?    @db.VarChar(40)
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt    DateTime?  @map("deleted_at") @db.Timestamptz(6)
+
+  userRoles              UserRole[]
+  userFacilities         UserFacility[]
+  assignedRoles          UserRole[]            @relation("RoleAssignedBy")
+  patientsCreated        Patient[]             @relation("PatientCreatedBy")
+  encountersAttending    Encounter[]           @relation("EncounterAttending")
+  encountersCreated      Encounter[]           @relation("EncounterCreatedBy")
+  vitalsRecorded         VitalSign[]           @relation("VitalRecordedBy")
+  diagnosesRecorded      Diagnosis[]           @relation("DiagnosisRecordedBy")
+  medicationsPrescribed  Medication[]          @relation("MedicationPrescribedBy")
+  allergiesRecorded      PatientAllergy[]      @relation("AllergyRecordedBy")
+  labsRecorded           LaboratoryResult[]    @relation("LabRecordedBy")
+  riskAssessmentsRequested RiskAssessment[]    @relation("RiskAssessmentRequestedBy")
+  surveillanceCasesReported SurveillanceCase[] @relation("SurveillanceCaseReportedBy")
+  alertsAcknowledged     SurveillanceAlert[]   @relation("AlertAcknowledgedBy")
+  auditLogs              AuditLog[]
+
+  @@index([status])
+  @@index([deletedAt])
+  @@map("users")
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        String   @unique @db.VarChar(64)
+  name        String   @db.VarChar(120)
+  description String?  @db.Text
+  isSystem    Boolean  @default(false) @map("is_system")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        String   @unique @db.VarChar(96)
+  name        String   @db.VarChar(120)
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model UserRole {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @map("user_id") @db.Uuid
+  roleId       String   @map("role_id") @db.Uuid
+  assignedAt   DateTime @default(now()) @map("assigned_at") @db.Timestamptz(6)
+  assignedById String?  @map("assigned_by_id") @db.Uuid
+
+  user       User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       Role  @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  assignedBy User? @relation("RoleAssignedBy", fields: [assignedById], references: [id], onDelete: SetNull)
+
+  @@unique([userId, roleId])
+  @@index([userId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  id           String   @id @default(uuid()) @db.Uuid
+  roleId       String   @map("role_id") @db.Uuid
+  permissionId String   @map("permission_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([roleId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+model UserFacility {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  facilityId String   @map("facility_id") @db.Uuid
+  isPrimary  Boolean  @default(false) @map("is_primary")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  facility Facility @relation(fields: [facilityId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, facilityId])
+  @@index([facilityId])
+  @@index([userId])
+  @@map("user_facilities")
+}
+
+// ─────────────────────────────────────────────
+// Patient
+// ─────────────────────────────────────────────
+
+model Patient {
+  id                     String    @id @default(uuid()) @db.Uuid
+  registeredFacilityId   String    @map("registered_facility_id") @db.Uuid
+  firstName              String    @map("first_name") @db.VarChar(100)
+  middleName             String?   @map("middle_name") @db.VarChar(100)
+  surname                String    @db.VarChar(100)
+  dateOfBirth            DateTime  @map("date_of_birth") @db.Date
+  sex                    Sex
+  phone                  String?   @db.VarChar(40)
+  email                  String?   @db.VarChar(255)
+  addressLine            String?   @map("address_line") @db.VarChar(255)
+  cityOrVillage          String?   @map("city_or_village") @db.VarChar(120)
+  emergencyContactName   String?   @map("emergency_contact_name") @db.VarChar(160)
+  emergencyContactPhone  String?   @map("emergency_contact_phone") @db.VarChar(40)
+  isActive               Boolean   @default(true) @map("is_active")
+  deletedAt              DateTime? @map("deleted_at") @db.Timestamptz(6)
+  createdAt              DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  createdById            String?   @map("created_by_id") @db.Uuid
+
+  registeredFacility Facility            @relation(fields: [registeredFacilityId], references: [id], onDelete: Restrict)
+  createdBy          User?               @relation("PatientCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  identifiers        PatientIdentifier[]
+  encounters         Encounter[]
+  allergies          PatientAllergy[]
+  vitalSigns         VitalSign[]
+  diagnoses          Diagnosis[]
+  medications        Medication[]
+  laboratoryResults  LaboratoryResult[]
+  riskAssessments    RiskAssessment[]
+  riskPredictions    RiskPrediction[]
+  surveillanceCases  SurveillanceCase[]
+
+  @@index([surname])
+  @@index([dateOfBirth])
+  @@index([registeredFacilityId])
+  @@index([isActive])
+  @@index([deletedAt])
+  @@index([registeredFacilityId, surname])
+  @@map("patients")
+}
+
+model PatientIdentifier {
+  id              String         @id @default(uuid()) @db.Uuid
+  patientId       String         @map("patient_id") @db.Uuid
+  identifierType  IdentifierType @map("identifier_type")
+  identifierValue String         @map("identifier_value") @db.VarChar(64)
+  facilityId      String?        @map("facility_id") @db.Uuid
+  isPrimary       Boolean        @default(false) @map("is_primary")
+  issuedAt        DateTime?      @map("issued_at") @db.Date
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient  Patient   @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  facility Facility? @relation(fields: [facilityId], references: [id], onDelete: Restrict)
+
+  @@index([patientId])
+  @@index([facilityId])
+  @@index([identifierType, identifierValue])
+  @@map("patient_identifiers")
+}
+
+// ─────────────────────────────────────────────
+// Clinical
+// ─────────────────────────────────────────────
+
+model Encounter {
+  id              String          @id @default(uuid()) @db.Uuid
+  patientId       String          @map("patient_id") @db.Uuid
+  facilityId      String          @map("facility_id") @db.Uuid
+  attendingUserId String?         @map("attending_user_id") @db.Uuid
+  encounterType   EncounterType   @map("encounter_type")
+  encounterAt     DateTime        @map("encounter_at") @db.Timestamptz(6)
+  chiefComplaint  String?         @map("chief_complaint") @db.Text
+  clinicalNotes   String?         @map("clinical_notes") @db.Text
+  status          EncounterStatus @default(IN_PROGRESS)
+  deletedAt       DateTime?       @map("deleted_at") @db.Timestamptz(6)
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+  createdById     String?         @map("created_by_id") @db.Uuid
+
+  patient            Patient             @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  facility           Facility            @relation(fields: [facilityId], references: [id], onDelete: Restrict)
+  attendingUser      User?               @relation("EncounterAttending", fields: [attendingUserId], references: [id], onDelete: SetNull)
+  createdBy          User?               @relation("EncounterCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  vitalSigns         VitalSign[]
+  diagnoses          Diagnosis[]
+  medications        Medication[]
+  laboratoryResults  LaboratoryResult[]
+  /// Encounter 1 ── 0..* RiskAssessment (no one-assessment-per-encounter restriction).
+  riskAssessments    RiskAssessment[]
+
+  @@index([patientId])
+  @@index([facilityId])
+  @@index([encounterAt])
+  @@index([attendingUserId])
+  @@index([status])
+  @@index([deletedAt])
+  @@index([patientId, encounterAt(sort: Desc)])
+  @@map("encounters")
+}
+
+/// Immutable clinical observation — no ordinary update/delete semantics.
+model VitalSign {
+  id               String   @id @default(uuid()) @db.Uuid
+  encounterId      String   @map("encounter_id") @db.Uuid
+  /// Denormalised for query performance; MUST equal Encounter.patientId (service invariant).
+  patientId        String   @map("patient_id") @db.Uuid
+  recordedAt       DateTime @default(now()) @map("recorded_at") @db.Timestamptz(6)
+  systolicBp       Int?     @map("systolic_bp")
+  diastolicBp      Int?     @map("diastolic_bp")
+  heartRate        Int?     @map("heart_rate")
+  respiratoryRate  Int?     @map("respiratory_rate")
+  temperatureC     Decimal? @map("temperature_c") @db.Decimal(4, 1)
+  oxygenSaturation Decimal? @map("oxygen_saturation") @db.Decimal(5, 2)
+  weightKg         Decimal? @map("weight_kg") @db.Decimal(6, 2)
+  heightCm         Decimal? @map("height_cm") @db.Decimal(5, 2)
+  /// System-calculated from height+weight when both present; never arbitrary manual override.
+  bmi              Decimal? @db.Decimal(5, 2)
+  recordedById     String?  @map("recorded_by_id") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  encounter  Encounter @relation(fields: [encounterId], references: [id], onDelete: Restrict)
+  patient    Patient   @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  recordedBy User?     @relation("VitalRecordedBy", fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@index([encounterId])
+  @@index([patientId])
+  @@index([recordedAt])
+  @@map("vital_signs")
+}
+
+model Diagnosis {
+  id             String        @id @default(uuid()) @db.Uuid
+  encounterId    String        @map("encounter_id") @db.Uuid
+  /// Denormalised; MUST equal Encounter.patientId (service invariant).
+  patientId      String        @map("patient_id") @db.Uuid
+  diagnosisName  String        @map("diagnosis_name") @db.VarChar(255)
+  diagnosisCode  String?       @map("diagnosis_code") @db.VarChar(32)
+  diagnosisType  DiagnosisType @default(PROVISIONAL) @map("diagnosis_type")
+  diagnosedAt    DateTime      @map("diagnosed_at") @db.Date
+  notes          String?       @db.Text
+  recordedById   String?       @map("recorded_by_id") @db.Uuid
+  deletedAt      DateTime?     @map("deleted_at") @db.Timestamptz(6)
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  encounter  Encounter @relation(fields: [encounterId], references: [id], onDelete: Restrict)
+  patient    Patient   @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  recordedBy User?     @relation("DiagnosisRecordedBy", fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@index([encounterId])
+  @@index([patientId])
+  @@index([diagnosedAt])
+  @@index([diagnosisCode])
+  @@index([patientId, diagnosedAt])
+  @@map("diagnoses")
+}
+
+model Medication {
+  id             String           @id @default(uuid()) @db.Uuid
+  encounterId    String           @map("encounter_id") @db.Uuid
+  /// Denormalised; MUST equal Encounter.patientId (service invariant).
+  patientId      String           @map("patient_id") @db.Uuid
+  medicationName String           @map("medication_name") @db.VarChar(255)
+  dosage         String?          @db.VarChar(100)
+  frequency      String?          @db.VarChar(100)
+  route          String?          @db.VarChar(64)
+  durationText   String?          @map("duration_text") @db.VarChar(100)
+  startDate      DateTime?        @map("start_date") @db.Date
+  endDate        DateTime?        @map("end_date") @db.Date
+  status         MedicationStatus @default(ACTIVE)
+  notes          String?          @db.Text
+  prescribedById String?          @map("prescribed_by_id") @db.Uuid
+  deletedAt      DateTime?        @map("deleted_at") @db.Timestamptz(6)
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  encounter    Encounter @relation(fields: [encounterId], references: [id], onDelete: Restrict)
+  patient      Patient   @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  prescribedBy User?     @relation("MedicationPrescribedBy", fields: [prescribedById], references: [id], onDelete: SetNull)
+
+  @@index([encounterId])
+  @@index([patientId])
+  @@index([status])
+  @@map("medications")
+}
+
+model PatientAllergy {
+  id           String          @id @default(uuid()) @db.Uuid
+  patientId    String          @map("patient_id") @db.Uuid
+  allergen     String          @db.VarChar(255)
+  reaction     String?         @db.VarChar(255)
+  severity     AllergySeverity @default(UNKNOWN)
+  status       AllergyStatus   @default(ACTIVE)
+  recordedAt   DateTime        @default(now()) @map("recorded_at") @db.Timestamptz(6)
+  recordedById String?         @map("recorded_by_id") @db.Uuid
+  notes        String?         @db.Text
+  deletedAt    DateTime?       @map("deleted_at") @db.Timestamptz(6)
+  createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient    Patient @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  recordedBy User?   @relation("AllergyRecordedBy", fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@index([patientId])
+  @@index([status])
+  @@map("patient_allergies")
+}
+
+model LaboratoryResult {
+  id             String          @id @default(uuid()) @db.Uuid
+  encounterId    String          @map("encounter_id") @db.Uuid
+  /// Denormalised; MUST equal Encounter.patientId (service invariant).
+  patientId      String          @map("patient_id") @db.Uuid
+  facilityId     String?         @map("facility_id") @db.Uuid
+  testName       String          @map("test_name") @db.VarChar(255)
+  testCode       String?         @map("test_code") @db.VarChar(64)
+  numericValue   Decimal?        @map("numeric_value") @db.Decimal(18, 6)
+  textualValue   String?         @map("textual_value") @db.VarChar(512)
+  unit           String?         @db.VarChar(64)
+  referenceRange String?         @map("reference_range") @db.VarChar(128)
+  abnormalFlag   LabAbnormalFlag @default(UNKNOWN) @map("abnormal_flag")
+  resultedAt     DateTime        @map("resulted_at") @db.Timestamptz(6)
+  notes          String?         @db.Text
+  recordedById   String?         @map("recorded_by_id") @db.Uuid
+  deletedAt      DateTime?       @map("deleted_at") @db.Timestamptz(6)
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  encounter  Encounter @relation(fields: [encounterId], references: [id], onDelete: Restrict)
+  patient    Patient   @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  facility   Facility? @relation(fields: [facilityId], references: [id], onDelete: SetNull)
+  recordedBy User?     @relation("LabRecordedBy", fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@index([encounterId])
+  @@index([patientId])
+  @@index([resultedAt])
+  @@index([testCode])
+  @@index([patientId, resultedAt])
+  @@map("laboratory_results")
+}
+
+// ─────────────────────────────────────────────
+// NCD risk decision support
+// ─────────────────────────────────────────────
+
+model RiskAssessment {
+  id            String                @id @default(uuid()) @db.Uuid
+  patientId     String                @map("patient_id") @db.Uuid
+  requestedById String                @map("requested_by_id") @db.Uuid
+  /// Optional clinical context. Encounter may have zero or many assessments.
+  encounterId   String?               @map("encounter_id") @db.Uuid
+  assessedAt    DateTime              @default(now()) @map("assessed_at") @db.Timestamptz(6)
+  status        RiskAssessmentStatus  @default(PENDING)
+  notes         String?               @db.Text
+  createdAt     DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient     Patient                 @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  requestedBy User                    @relation("RiskAssessmentRequestedBy", fields: [requestedById], references: [id], onDelete: Restrict)
+  encounter   Encounter?              @relation(fields: [encounterId], references: [id], onDelete: SetNull)
+  diseases    RiskAssessmentDisease[]
+  predictions RiskPrediction[]
+
+  @@index([patientId])
+  @@index([requestedById])
+  @@index([encounterId])
+  @@index([assessedAt])
+  @@index([status])
+  @@map("risk_assessments")
+}
+
+/// Clinician-selected disease subset (1..3). Predictions = 2 × selected diseases (DT + LR).
+model RiskAssessmentDisease {
+  id               String      @id @default(uuid()) @db.Uuid
+  riskAssessmentId String      @map("risk_assessment_id") @db.Uuid
+  disease          RiskDisease
+  createdAt        DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  riskAssessment RiskAssessment @relation(fields: [riskAssessmentId], references: [id], onDelete: Cascade)
+
+  @@unique([riskAssessmentId, disease])
+  @@index([riskAssessmentId])
+  @@map("risk_assessment_diseases")
+}
+
+/// Immutable historical decision-support output. Never overwrite for newer model versions.
+model RiskPrediction {
+  id                   String             @id @default(uuid()) @db.Uuid
+  riskAssessmentId     String             @map("risk_assessment_id") @db.Uuid
+  /// Denormalised; MUST equal RiskAssessment.patientId (service invariant).
+  patientId            String             @map("patient_id") @db.Uuid
+  disease              RiskDisease
+  algorithm            RiskAlgorithm
+  modelName            String             @map("model_name") @db.VarChar(120)
+  modelVersion         String             @map("model_version") @db.VarChar(64)
+  riskClassification   RiskClassification @map("risk_classification")
+  probabilityScore     Decimal?           @map("probability_score") @db.Decimal(8, 6)
+  predictedAt          DateTime           @default(now()) @map("predicted_at") @db.Timestamptz(6)
+  /// Features actually supplied to the ML model at prediction time (not arbitrary PHI dumps).
+  featureSnapshot      Json               @map("feature_snapshot") @db.JsonB
+  featureSchemaVersion String             @map("feature_schema_version") @db.VarChar(32)
+  disclaimerCode       String             @default("DECISION_SUPPORT_NOT_DIAGNOSIS") @map("disclaimer_code") @db.VarChar(64)
+  mlRequestId          String?            @map("ml_request_id") @db.VarChar(64)
+  createdAt            DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  riskAssessment RiskAssessment @relation(fields: [riskAssessmentId], references: [id], onDelete: Restrict)
+  patient        Patient        @relation(fields: [patientId], references: [id], onDelete: Restrict)
+
+  @@unique([riskAssessmentId, disease, algorithm])
+  @@index([riskAssessmentId])
+  @@index([patientId])
+  @@index([disease])
+  @@index([algorithm])
+  @@index([predictedAt])
+  @@index([patientId, disease, predictedAt(sort: Desc)])
+  @@map("risk_predictions")
+}
+
+// ─────────────────────────────────────────────
+// Surveillance
+// ─────────────────────────────────────────────
+
+model SurveillanceCase {
+  id                 String                 @id @default(uuid()) @db.Uuid
+  disease            SurveillanceDisease
+  caseClassification CaseClassification     @default(SUSPECTED) @map("case_classification")
+  status             SurveillanceCaseStatus @default(OPEN)
+  patientId          String?                @map("patient_id") @db.Uuid
+  facilityId         String                 @map("facility_id") @db.Uuid
+  /// Snapshot at report time for historical epidemiological accuracy.
+  districtId         String                 @map("district_id") @db.Uuid
+  /// Snapshot at report time for historical epidemiological accuracy.
+  provinceId         String                 @map("province_id") @db.Uuid
+  reportDate         DateTime               @map("report_date") @db.Date
+  onsetDate          DateTime?              @map("onset_date") @db.Date
+  notes              String?                @db.Text
+  reportedById       String?                @map("reported_by_id") @db.Uuid
+  deletedAt          DateTime?              @map("deleted_at") @db.Timestamptz(6)
+  createdAt          DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient    Patient?  @relation(fields: [patientId], references: [id], onDelete: SetNull)
+  facility   Facility  @relation(fields: [facilityId], references: [id], onDelete: Restrict)
+  district   District  @relation(fields: [districtId], references: [id], onDelete: Restrict)
+  province   Province  @relation(fields: [provinceId], references: [id], onDelete: Restrict)
+  reportedBy User?     @relation("SurveillanceCaseReportedBy", fields: [reportedById], references: [id], onDelete: SetNull)
+
+  @@index([disease])
+  @@index([reportDate])
+  @@index([facilityId])
+  @@index([districtId])
+  @@index([provinceId])
+  @@index([caseClassification])
+  @@index([status])
+  @@index([disease, reportDate])
+  @@index([disease, provinceId, reportDate])
+  @@map("surveillance_cases")
+}
+
+model SurveillanceAlert {
+  id                 String              @id @default(uuid()) @db.Uuid
+  disease            SurveillanceDisease
+  geoLevel           GeoLevel            @map("geo_level")
+  facilityId         String?             @map("facility_id") @db.Uuid
+  districtId         String?             @map("district_id") @db.Uuid
+  provinceId         String?             @map("province_id") @db.Uuid
+  alertLevel         AlertLevel          @map("alert_level")
+  triggerReason      String              @map("trigger_reason") @db.VarChar(255)
+  observedCaseCount  Int                 @map("observed_case_count")
+  thresholdValue     Int                 @map("threshold_value")
+  detectedAt         DateTime            @default(now()) @map("detected_at") @db.Timestamptz(6)
+  status             AlertStatus         @default(ACTIVE)
+  acknowledgedById   String?             @map("acknowledged_by_id") @db.Uuid
+  acknowledgedAt     DateTime?           @map("acknowledged_at") @db.Timestamptz(6)
+  resolvedAt         DateTime?           @map("resolved_at") @db.Timestamptz(6)
+  /// Optional threshold/window snapshot for explainability (not patient PHI).
+  metadata           Json?               @db.JsonB
+  createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  facility       Facility? @relation(fields: [facilityId], references: [id], onDelete: Restrict)
+  district       District? @relation(fields: [districtId], references: [id], onDelete: Restrict)
+  province       Province? @relation(fields: [provinceId], references: [id], onDelete: Restrict)
+  acknowledgedBy User?     @relation("AlertAcknowledgedBy", fields: [acknowledgedById], references: [id], onDelete: SetNull)
+
+  @@index([disease])
+  @@index([geoLevel])
+  @@index([alertLevel])
+  @@index([detectedAt])
+  @@index([status])
+  @@index([facilityId])
+  @@index([districtId])
+  @@index([provinceId])
+  @@map("surveillance_alerts")
+}
+
+// ─────────────────────────────────────────────
+// Audit (append-only at application level)
+// ─────────────────────────────────────────────
+
+model AuditLog {
+  id          String       @id @default(uuid()) @db.Uuid
+  actorUserId String?      @map("actor_user_id") @db.Uuid
+  action      String       @db.VarChar(96)
+  entityType  String       @map("entity_type") @db.VarChar(64)
+  entityId    String?      @map("entity_id") @db.Uuid
+  outcome     AuditOutcome
+  ipAddress   String?      @map("ip_address") @db.VarChar(64)
+  userAgent   String?      @map("user_agent") @db.VarChar(512)
+  /// Minimal non-PHI context (request ids, reason codes).
+  metadata    Json?        @db.JsonB
+  occurredAt  DateTime     @default(now()) @map("occurred_at") @db.Timestamptz(6)
+
+  actor User? @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([actorUserId])
+  @@index([action])
+  @@index([entityType])
+  @@index([entityId])
+  @@index([occurredAt])
+  @@index([entityType, entityId, occurredAt(sort: Desc)])
+  @@map("audit_logs")
+}
