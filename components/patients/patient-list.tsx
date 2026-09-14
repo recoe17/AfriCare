@@ -1,0 +1,241 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useState, useTransition } from "react";
+
+type Facility = { id: string; code: string; name: string; isPrimary: boolean };
+
+type PatientListItem = {
+  id: string;
+  firstName: string;
+  middleName: string | null;
+  surname: string;
+  dateOfBirth: string;
+  sex: string;
+  isActive: boolean;
+  facilityMrn: string | null;
+  registeredFacility: { id: string; code: string; name: string };
+  createdAt: string;
+};
+
+type ListResponse = {
+  items: PatientListItem[];
+  page: number;
+  pageSize: number;
+  total: number;
+  totalPages: number;
+};
+
+export function PatientList({ canCreate }: { canCreate: boolean }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [pending, startTransition] = useTransition();
+  const [data, setData] = useState<ListResponse | null>(null);
+  const [facilities, setFacilities] = useState<Facility[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  const q = searchParams.get("q") ?? "";
+  const facilityId = searchParams.get("facilityId") ?? "";
+  const status = searchParams.get("status") ?? "active";
+  const page = searchParams.get("page") ?? "1";
+
+  const load = useCallback(() => {
+    startTransition(async () => {
+      setError(null);
+      try {
+        const params = new URLSearchParams();
+        if (q) params.set("q", q);
+        if (facilityId) params.set("facilityId", facilityId);
+        if (status) params.set("status", status);
+        params.set("page", page);
+        params.set("pageSize", "20");
+        const [listRes, facRes] = await Promise.all([
+          fetch(`/api/v1/patients?${params.toString()}`),
+          fetch("/api/v1/facilities/mine"),
+        ]);
+        if (!listRes.ok) {
+          const body = (await listRes.json()) as { message?: string };
+          setError(body.message ?? "Unable to load patients.");
+          return;
+        }
+        setData((await listRes.json()) as ListResponse);
+        if (facRes.ok) {
+          const facBody = (await facRes.json()) as { facilities: Facility[] };
+          setFacilities(facBody.facilities);
+        }
+      } catch {
+        setError("Unable to load patients.");
+      }
+    });
+  }, [q, facilityId, status, page]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  function updateQuery(next: Record<string, string>) {
+    const params = new URLSearchParams(searchParams.toString());
+    for (const [key, value] of Object.entries(next)) {
+      if (!value) params.delete(key);
+      else params.set(key, value);
+    }
+    if (!("page" in next)) params.set("page", "1");
+    router.push(`/patients?${params.toString()}`);
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <form
+          className="flex flex-wrap gap-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const form = new FormData(event.currentTarget);
+            updateQuery({
+              q: String(form.get("q") ?? ""),
+              facilityId: String(form.get("facilityId") ?? ""),
+              status: String(form.get("status") ?? "active"),
+            });
+          }}
+        >
+          <div>
+            <label className="mb-1 block text-xs text-foreground/60" htmlFor="q">
+              Search
+            </label>
+            <input
+              id="q"
+              name="q"
+              defaultValue={q}
+              placeholder="Name or MRN"
+              className="rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none ring-brand focus:ring-2"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-foreground/60" htmlFor="facilityId">
+              Facility
+            </label>
+            <select
+              id="facilityId"
+              name="facilityId"
+              defaultValue={facilityId}
+              className="rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none ring-brand focus:ring-2"
+            >
+              <option value="">All authorised</option>
+              {facilities.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-foreground/60" htmlFor="status">
+              Status
+            </label>
+            <select
+              id="status"
+              name="status"
+              defaultValue={status}
+              className="rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none ring-brand focus:ring-2"
+            >
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="all">All</option>
+            </select>
+          </div>
+          <button
+            type="submit"
+            className="self-end rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          >
+            Apply
+          </button>
+        </form>
+        {canCreate ? (
+          <Link
+            href="/patients/new"
+            className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          >
+            Register patient
+          </Link>
+        ) : null}
+      </div>
+
+      {error ? (
+        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+          {error}
+        </div>
+      ) : null}
+
+      <div className="overflow-x-auto rounded-2xl border border-border bg-surface/90">
+        <table className="min-w-full text-left text-sm">
+          <thead className="border-b border-border bg-brand-muted/30 text-foreground/70">
+            <tr>
+              <th className="px-4 py-3 font-medium">Name</th>
+              <th className="px-4 py-3 font-medium">MRN</th>
+              <th className="px-4 py-3 font-medium">DOB</th>
+              <th className="px-4 py-3 font-medium">Facility</th>
+              <th className="px-4 py-3 font-medium">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pending && !data ? (
+              <tr>
+                <td className="px-4 py-6 text-foreground/60" colSpan={5}>
+                  Loading…
+                </td>
+              </tr>
+            ) : null}
+            {data?.items.length === 0 ? (
+              <tr>
+                <td className="px-4 py-6 text-foreground/60" colSpan={5}>
+                  No patients found.
+                </td>
+              </tr>
+            ) : null}
+            {data?.items.map((patient) => (
+              <tr key={patient.id} className="border-b border-border/70 transition hover:bg-brand-muted/40 last:border-0">
+                <td className="px-4 py-3">
+                  <Link href={`/patients/${patient.id}`} className="font-medium text-brand hover:underline">
+                    {patient.surname}, {patient.firstName}
+                    {patient.middleName ? ` ${patient.middleName}` : ""}
+                  </Link>
+                </td>
+                <td className="px-4 py-3 font-mono text-xs">{patient.facilityMrn ?? "—"}</td>
+                <td className="px-4 py-3">{patient.dateOfBirth}</td>
+                <td className="px-4 py-3">{patient.registeredFacility.name}</td>
+                <td className="px-4 py-3">{patient.isActive ? "Active" : "Inactive"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {data && data.totalPages > 1 ? (
+        <div className="flex items-center justify-between text-sm">
+          <p className="text-foreground/60">
+            Page {data.page} of {data.totalPages} ({data.total} total)
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={data.page <= 1}
+              className="rounded-lg border border-border px-3 py-1.5 disabled:opacity-40"
+              onClick={() => updateQuery({ page: String(data.page - 1) })}
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              disabled={data.page >= data.totalPages}
+              className="rounded-lg border border-border px-3 py-1.5 disabled:opacity-40"
+              onClick={() => updateQuery({ page: String(data.page + 1) })}
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
