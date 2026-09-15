@@ -1,0 +1,237 @@
+{
+  "algorithm": "logistic_regression",
+  "clinical_boundary": {
+    "language": [
+      "model-estimated risk",
+      "predicted risk probability",
+      "risk classification"
+    ],
+    "not_a_diagnosis": true,
+    "output_type": "model_estimated_risk"
+  },
+  "coefficients": [
+    {
+      "coefficient": 0.9823194784133839,
+      "feature": "num__ca"
+    },
+    {
+      "coefficient": 0.9440346878070127,
+      "feature": "cat__cp_4.0"
+    },
+    {
+      "coefficient": -0.7734722209599509,
+      "feature": "cat__sex_0.0"
+    },
+    {
+      "coefficient": 0.7700905858827153,
+      "feature": "cat__sex_1.0"
+    },
+    {
+      "coefficient": 0.69254595243402,
+      "feature": "cat__thal_7.0"
+    },
+    {
+      "coefficient": 0.6498468987101504,
+      "feature": "cat__slope_2.0"
+    },
+    {
+      "coefficient": -0.6483773594701971,
+      "feature": "cat__cp_1.0"
+    },
+    {
+      "coefficient": -0.5709162403807657,
+      "feature": "cat__slope_1.0"
+    },
+    {
+      "coefficient": -0.49559886128476843,
+      "feature": "cat__thal_3.0"
+    },
+    {
+      "coefficient": -0.4498961202036896,
+      "feature": "cat__cp_3.0"
+    },
+    {
+      "coefficient": 0.36282652391675535,
+      "feature": "num__chol"
+    },
+    {
+      "coefficient": 0.340588676860211,
+      "feature": "num__trestbps"
+    },
+    {
+      "coefficient": -0.28462038992027433,
+      "feature": "num__thalach"
+    },
+    {
+      "coefficient": -0.27744371621096287,
+      "feature": "cat__exang_0.0"
+    },
+    {
+      "coefficient": 0.27406208113372765,
+      "feature": "cat__exang_1.0"
+    },
+    {
+      "coefficient": -0.20032872622648745,
+      "feature": "cat__thal_6.0"
+    },
+    {
+      "coefficient": 0.15085715678963782,
+      "feature": "cat__cp_2.0"
+    },
+    {
+      "coefficient": -0.13952512378603044,
+      "feature": "cat__fbs_1.0"
+    },
+    {
+      "coefficient": 0.1361434887087947,
+      "feature": "cat__fbs_0.0"
+    },
+    {
+      "coefficient": 0.12201384153217124,
+      "feature": "cat__restecg_2.0"
+    },
+    {
+      "coefficient": -0.1000876812466053,
+      "feature": "cat__restecg_1.0"
+    },
+    {
+      "coefficient": -0.08231229340662027,
+      "feature": "cat__slope_3.0"
+    },
+    {
+      "coefficient": 0.07769131254395902,
+      "feature": "num__oldpeak"
+    },
+    {
+      "coefficient": 0.031507514829099775,
+      "feature": "num__age"
+    },
+    {
+      "coefficient": -0.025307795362801862,
+      "feature": "cat__restecg_0.0"
+    }
+  ],
+  "dataset_id": "uci_heart_disease_cleveland",
+  "disclaimer_code": "DECISION_SUPPORT_NOT_DIAGNOSIS",
+  "disease": "cardiovascular_disease",
+  "feature_schema_version": "0.1.0-research",
+  "features": {
+    "categorical": [
+      "sex",
+      "cp",
+      "fbs",
+      "restecg",
+      "exang",
+      "slope",
+      "thal"
+    ],
+    "numeric": [
+      "age",
+      "trestbps",
+      "chol",
+      "thalach",
+      "oldpeak",
+      "ca"
+    ],
+    "research": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ]
+  },
+  "hyperparameters": {
+    "class_weight": "balanced",
+    "decision_threshold": 0.5,
+    "max_iter": 2000,
+    "penalty": "l2",
+    "solver": "lbfgs"
+  },
+  "imbalance_strategy": {
+    "class_distribution": {
+      "train": {
+        "0": 104,
+        "1": 89
+      },
+      "validation": {
+        "0": 27,
+        "1": 22
+      }
+    },
+    "method": "class_weight",
+    "phase4b_target_profile": {
+      "class_counts": {
+        "0": 164,
+        "1": 139
+      },
+      "class_percentages": {
+        "0": 54.12541254125413,
+        "1": 45.87458745874587
+      },
+      "imbalance_ratio_majority_over_minority": 1.1798561151079137,
+      "majority_pct": 54.12541254125413,
+      "minority_pct": 45.87458745874587,
+      "negative_count": 164,
+      "positive_count": 139,
+      "substantially_imbalanced": false
+    },
+    "rationale": "Phase 4B documented imbalance (especially diabetes). class_weight='balanced' is the preferred initial strategy; SMOTE was not applied.",
+    "value": "balanced"
+  },
+  "intercept": -0.5342544748849385,
+  "metrics": {
+    "train": {
+      "accuracy": 0.8497409326424871,
+      "f1": 0.8342857142857143,
+      "precision": 0.8488372093023255,
+      "recall": 0.8202247191011236,
+      "roc_auc": 0.9266421780466724
+    },
+    "validation": {
+      "accuracy": 0.8163265306122449,
+      "f1": 0.8,
+      "precision": 0.782608695652174,
+      "recall": 0.8181818181818182,
+      "roc_auc": 0.936026936026936
+    }
+  },
+  "metrics_note": "Train/validation metrics are baseline monitoring figures only. They are NOT Capstone final held-out results. Phase 4E evaluates the test set.",
+  "model_name": "africare_lr_cardiovascular_disease",
+  "model_version": "0.1.0-phase4c-baseline",
+  "n_iter": [
+    27
+  ],
+  "n_rows": {
+    "train": 193,
+    "validation": 49
+  },
+  "phase": "4C",
+  "preprocessing": {
+    "categorical_encoding": "one-hot with handle_unknown=ignore",
+    "categorical_imputation": "most_frequent (fit on training split only)",
+    "decision_tree_scaling": "not required; scaler omitted",
+    "logistic_regression_scaling": "StandardScaler on numeric features",
+    "numeric_imputation": "median (fit on training split only in Phase 4C/4D)",
+    "phase_4b_note": "Pipelines are constructed and may be fit_transform'd on split data for schema validation only \u2014 no classifier is trained.",
+    "version": "phase4b-0.1.0"
+  },
+  "prisma_algorithm": "LOGISTIC_REGRESSION",
+  "prisma_disease": "CARDIOVASCULAR_DISEASE",
+  "random_state": 42,
+  "split_usage": {
+    "test": "UNUSED in Phase 4C \u2014 reserved for Phase 4E",
+    "train": "fit preprocessor + classifier",
+    "validation": "baseline monitoring metrics only (no hyperparameter search)"
+  },
+  "test_set_used": false,
+  "trained_at_utc": "2026-10-10T11:12:41.768902+00:00"
+}

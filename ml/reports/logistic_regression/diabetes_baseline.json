@@ -1,0 +1,235 @@
+{
+  "algorithm": "logistic_regression",
+  "clinical_boundary": {
+    "language": [
+      "model-estimated risk",
+      "predicted risk probability",
+      "risk classification"
+    ],
+    "not_a_diagnosis": true,
+    "output_type": "model_estimated_risk"
+  },
+  "coefficients": [
+    {
+      "coefficient": 0.5641443081437421,
+      "feature": "num__GenHlth"
+    },
+    {
+      "coefficient": 0.4772245333472084,
+      "feature": "num__BMI"
+    },
+    {
+      "coefficient": 0.4472030016057583,
+      "feature": "num__Age"
+    },
+    {
+      "coefficient": 0.3554382874775906,
+      "feature": "num__HighBP"
+    },
+    {
+      "coefficient": 0.284186074973402,
+      "feature": "num__HighChol"
+    },
+    {
+      "coefficient": 0.25747006954114665,
+      "feature": "num__CholCheck"
+    },
+    {
+      "coefficient": -0.1852665107787051,
+      "feature": "num__HvyAlcoholConsump"
+    },
+    {
+      "coefficient": 0.13776582896260123,
+      "feature": "num__Sex"
+    },
+    {
+      "coefficient": -0.10525870668008029,
+      "feature": "num__Income"
+    },
+    {
+      "coefficient": 0.06288261564350951,
+      "feature": "num__HeartDiseaseorAttack"
+    },
+    {
+      "coefficient": -0.05794779705130155,
+      "feature": "num__PhysHlth"
+    },
+    {
+      "coefficient": 0.04091148818559981,
+      "feature": "num__DiffWalk"
+    },
+    {
+      "coefficient": -0.0384969397299682,
+      "feature": "num__MentHlth"
+    },
+    {
+      "coefficient": 0.03390084869667401,
+      "feature": "num__Stroke"
+    },
+    {
+      "coefficient": -0.028427087890010104,
+      "feature": "num__Education"
+    },
+    {
+      "coefficient": 0.025409963320443582,
+      "feature": "num__AnyHealthcare"
+    },
+    {
+      "coefficient": -0.010965118548609721,
+      "feature": "num__Smoker"
+    },
+    {
+      "coefficient": -0.010628834181243642,
+      "feature": "num__Fruits"
+    },
+    {
+      "coefficient": -0.0068463684823434345,
+      "feature": "num__PhysActivity"
+    },
+    {
+      "coefficient": 0.005837113252610117,
+      "feature": "num__NoDocbcCost"
+    },
+    {
+      "coefficient": 0.0006982493767038217,
+      "feature": "num__Veggies"
+    }
+  ],
+  "dataset_id": "cdc_diabetes_health_indicators_brfss2015",
+  "disclaimer_code": "DECISION_SUPPORT_NOT_DIAGNOSIS",
+  "disease": "diabetes",
+  "feature_schema_version": "0.1.0-research",
+  "features": {
+    "categorical": [],
+    "numeric": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "research": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ]
+  },
+  "hyperparameters": {
+    "class_weight": "balanced",
+    "decision_threshold": 0.5,
+    "max_iter": 2000,
+    "penalty": "l2",
+    "solver": "lbfgs"
+  },
+  "imbalance_strategy": {
+    "class_distribution": {
+      "train": {
+        "0": 124401,
+        "1": 22462
+      },
+      "validation": {
+        "0": 31100,
+        "1": 5616
+      }
+    },
+    "method": "class_weight",
+    "phase4b_target_profile": {
+      "class_counts": {
+        "0": 194377,
+        "1": 35097
+      },
+      "class_percentages": {
+        "0": 84.70545682735299,
+        "1": 15.29454317264701
+      },
+      "imbalance_ratio_majority_over_minority": 5.538279625039177,
+      "majority_pct": 84.70545682735299,
+      "minority_pct": 15.29454317264701,
+      "negative_count": 194377,
+      "positive_count": 35097,
+      "substantially_imbalanced": true
+    },
+    "rationale": "Phase 4B documented imbalance (especially diabetes). class_weight='balanced' is the preferred initial strategy; SMOTE was not applied.",
+    "value": "balanced"
+  },
+  "intercept": -0.5613737375018978,
+  "metrics": {
+    "train": {
+      "accuracy": 0.7168313326024934,
+      "f1": 0.4492444609251877,
+      "precision": 0.31973532904782553,
+      "recall": 0.7550974979966165,
+      "roc_auc": 0.8061533801147749
+    },
+    "validation": {
+      "accuracy": 0.7209391001198387,
+      "f1": 0.4516163562406337,
+      "precision": 0.3228497092133456,
+      "recall": 0.7512464387464387,
+      "roc_auc": 0.8096102774800524
+    }
+  },
+  "metrics_note": "Train/validation metrics are baseline monitoring figures only. They are NOT Capstone final held-out results. Phase 4E evaluates the test set.",
+  "model_name": "africare_lr_diabetes",
+  "model_version": "0.1.0-phase4c-baseline",
+  "n_iter": [
+    11
+  ],
+  "n_rows": {
+    "train": 146863,
+    "validation": 36716
+  },
+  "phase": "4C",
+  "preprocessing": {
+    "categorical_encoding": "one-hot with handle_unknown=ignore",
+    "categorical_imputation": "most_frequent (fit on training split only)",
+    "decision_tree_scaling": "not required; scaler omitted",
+    "logistic_regression_scaling": "StandardScaler on numeric features",
+    "numeric_imputation": "median (fit on training split only in Phase 4C/4D)",
+    "phase_4b_note": "Pipelines are constructed and may be fit_transform'd on split data for schema validation only \u2014 no classifier is trained."
+  },
+  "prisma_algorithm": "LOGISTIC_REGRESSION",
+  "prisma_disease": "DIABETES",
+  "random_state": 42,
+  "split_usage": {
+    "test": "UNUSED in Phase 4C \u2014 reserved for Phase 4E",
+    "train": "fit preprocessor + classifier",
+    "validation": "baseline monitoring metrics only (no hyperparameter search)"
+  },
+  "test_set_used": false,
+  "trained_at_utc": "2026-09-15T07:29:13.744999+00:00"
+}

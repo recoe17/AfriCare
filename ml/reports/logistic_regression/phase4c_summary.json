@@ -1,0 +1,19 @@
+{
+  "algorithm": "logistic_regression",
+  "decision_tree_trained": false,
+  "diseases_trained": [
+    "diabetes",
+    "hypertension",
+    "cardiovascular_disease"
+  ],
+  "inference_endpoints": "NONE",
+  "phase": "4C",
+  "reports": {
+    "cardiovascular_disease": "reports/logistic_regression/cardiovascular_disease_baseline.json",
+    "diabetes": "reports/logistic_regression/diabetes_baseline.json",
+    "hypertension": "reports/logistic_regression/hypertension_baseline.json"
+  },
+  "risk_records_created": "NONE",
+  "test_set_used": false,
+  "trained_at_utc": "2026-09-15T07:29:14.438663+00:00"
+}

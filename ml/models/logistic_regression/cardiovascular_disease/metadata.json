@@ -1,0 +1,56 @@
+{
+  "algorithm": "logistic_regression",
+  "dataset_id": "uci_heart_disease_cleveland",
+  "disclaimer_code": "DECISION_SUPPORT_NOT_DIAGNOSIS",
+  "disease": "cardiovascular_disease",
+  "feature_schema_version": "0.1.0-research",
+  "features": {
+    "categorical": [
+      "sex",
+      "cp",
+      "fbs",
+      "restecg",
+      "exang",
+      "slope",
+      "thal"
+    ],
+    "numeric": [
+      "age",
+      "trestbps",
+      "chol",
+      "thalach",
+      "oldpeak",
+      "ca"
+    ],
+    "research": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ]
+  },
+  "hyperparameters": {
+    "class_weight": "balanced",
+    "decision_threshold": 0.5,
+    "max_iter": 2000,
+    "penalty": "l2",
+    "solver": "lbfgs"
+  },
+  "model_name": "africare_lr_cardiovascular_disease",
+  "model_path": "models/logistic_regression/cardiovascular_disease/model.joblib",
+  "model_version": "0.1.0-phase4c-baseline",
+  "note": "joblib artefact is a fitted sklearn Pipeline(preprocessor + LogisticRegression). It is a research baseline model \u2014 not a clinical diagnosis engine.",
+  "phase": "4C",
+  "report_path": "reports/logistic_regression/cardiovascular_disease_baseline.json",
+  "test_set_used": false,
+  "trained_at_utc": "2026-10-10T11:12:41.768902+00:00"
+}

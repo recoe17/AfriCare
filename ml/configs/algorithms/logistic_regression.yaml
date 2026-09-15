@@ -1,0 +1,44 @@
+# Logistic Regression baseline configuration (Phase 4C)
+# No hyperparameter search. Test set is not used for modelling decisions.
+
+algorithm: logistic_regression
+prisma_algorithm: LOGISTIC_REGRESSION
+
+random_state: 42
+
+# Preferred initial imbalance strategy from Phase 4B class-distribution review.
+class_weight: balanced
+
+# Increased from sklearn default (100) to support larger BRFSS matrices.
+max_iter: 2000
+
+# lbfgs: good default for L2 logistic regression on moderate/large dense feature spaces.
+# saga reserved if a disease-specific override is needed for very large sparse designs.
+solver: lbfgs
+penalty: l2
+
+# Decision threshold for binary labels derived from predict_proba[:, 1].
+# Not tuned on validation/test in Phase 4C (baseline 0.5).
+decision_threshold: 0.5
+
+# Metrics computed on train + validation only for baseline monitoring.
+# Final held-out test evaluation is deferred to Phase 4E.
+compute_metrics_on:
+  - train
+  - validation
+forbidden_metric_splits:
+  - test
+
+diseases:
+  - diabetes
+  - hypertension
+  - cardiovascular_disease
+
+artefact_layout:
+  models_subdir: models/logistic_regression
+  reports_subdir: reports/logistic_regression
+
+clinical_boundary:
+  output_type: model_estimated_risk
+  disclaimer_code: DECISION_SUPPORT_NOT_DIAGNOSIS
+  not_a_diagnosis: true
