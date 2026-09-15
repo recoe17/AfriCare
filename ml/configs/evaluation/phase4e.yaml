@@ -1,0 +1,72 @@
+# Phase 4E held-out evaluation configuration
+# Does NOT retrain models. Does NOT optimize thresholds.
+
+phase: "4E"
+evaluation_label: "HELD-OUT TEST EVALUATION"
+threshold: 0.50
+random_state: 42
+
+# Bootstrap uncertainty (descriptive only — not used for model selection tuning).
+bootstrap:
+  n_resamples: 500
+  confidence_level: 0.95
+  # CVD uses more resamples due to small n and higher estimate instability.
+  n_resamples_by_disease:
+    diabetes: 200
+    hypertension: 200
+    cardiovascular_disease: 1000
+
+calibration:
+  method: "uniform_bins"
+  n_bins: 10
+  metric: "brier_score"
+
+diseases:
+  - diabetes
+  - hypertension
+  - cardiovascular_disease
+
+algorithms:
+  - logistic_regression
+  - decision_tree
+
+experiment_ids:
+  logistic_regression:
+    diabetes: LR-DIABETES-001
+    hypertension: LR-HYPERTENSION-001
+    cardiovascular_disease: LR-CVD-001
+  decision_tree:
+    diabetes: DT-DIABETES-001
+    hypertension: DT-HYPERTENSION-001
+    cardiovascular_disease: DT-CVD-001
+
+artifact_roots:
+  logistic_regression: models/logistic_regression
+  decision_tree: models/decision_tree
+
+reports_subdir: reports/evaluation
+
+# Explicitly deferred — do not implement in Phase 4E.
+deferred:
+  - threshold_optimization
+  - hyperparameter_tuning
+  - zimbabwe_external_validation
+  - fastapi_inference
+  - nextjs_integration
+
+clinical_boundary:
+  output_type: model_estimated_risk
+  disclaimer_code: DECISION_SUPPORT_NOT_DIAGNOSIS
+  not_a_diagnosis: true
+  language:
+    - model-estimated risk
+    - predicted risk probability
+    - risk classification
+    - held-out test performance
+    - classification performance
+
+population_limitations:
+  diabetes: "BRFSS-derived U.S. survey population; not Zimbabwean clinical data."
+  hypertension: "BRFSS-derived U.S. survey population (HighBP self-report); not Zimbabwean clinical data."
+  cardiovascular_disease: "UCI Cleveland historical clinical dataset (n≈303); small sample; not Zimbabwean."
+  zimbabwe: "This evaluation is NOT external validation on Zimbabwean patients. Performance ≠ Zimbabwean clinical validity."
