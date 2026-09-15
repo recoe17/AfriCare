@@ -1,0 +1,210 @@
+{
+  "numerical": {
+    "age": {
+      "max": 77.0,
+      "mean": 54.43894389438944,
+      "median": 56.0,
+      "min": 29.0,
+      "std": 9.038662442446746
+    },
+    "ca": {
+      "max": 3.0,
+      "mean": 0.6722408026755853,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.9374383177242163
+    },
+    "chol": {
+      "max": 564.0,
+      "mean": 246.69306930693068,
+      "median": 241.0,
+      "min": 126.0,
+      "std": 51.77691754263704
+    },
+    "cp": {
+      "max": 4.0,
+      "mean": 3.1584158415841586,
+      "median": 3.0,
+      "min": 1.0,
+      "std": 0.9601256119600138
+    },
+    "exang": {
+      "max": 1.0,
+      "mean": 0.32673267326732675,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.46979446452231655
+    },
+    "fbs": {
+      "max": 1.0,
+      "mean": 0.1485148514851485,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.35619787492797644
+    },
+    "oldpeak": {
+      "max": 6.2,
+      "mean": 1.0396039603960396,
+      "median": 0.8,
+      "min": 0.0,
+      "std": 1.1610750220686348
+    },
+    "restecg": {
+      "max": 2.0,
+      "mean": 0.9900990099009901,
+      "median": 1.0,
+      "min": 0.0,
+      "std": 0.9949712915251782
+    },
+    "sex": {
+      "max": 1.0,
+      "mean": 0.6798679867986799,
+      "median": 1.0,
+      "min": 0.0,
+      "std": 0.46729882777012993
+    },
+    "slope": {
+      "max": 3.0,
+      "mean": 1.6006600660066006,
+      "median": 2.0,
+      "min": 1.0,
+      "std": 0.6162261453459619
+    },
+    "thal": {
+      "max": 7.0,
+      "mean": 4.73421926910299,
+      "median": 3.0,
+      "min": 3.0,
+      "std": 1.939705769378644
+    },
+    "thalach": {
+      "max": 202.0,
+      "mean": 149.6072607260726,
+      "median": 153.0,
+      "min": 71.0,
+      "std": 22.875003276980376
+    },
+    "trestbps": {
+      "max": 200.0,
+      "mean": 131.68976897689768,
+      "median": 130.0,
+      "min": 94.0,
+      "std": 17.59974772958769
+    }
+  },
+  "quality": {
+    "constant_columns": [],
+    "duplicate_rows": 0,
+    "missing": {
+      "age": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "ca": {
+        "count": 4,
+        "pct": 1.3201320132013201
+      },
+      "chol": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "cp": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "exang": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "fbs": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "oldpeak": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "restecg": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "sex": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "slope": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "target": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "thal": {
+        "count": 2,
+        "pct": 0.6600660066006601
+      },
+      "thalach": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "trestbps": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "near_constant_columns": []
+  },
+  "structural": {
+    "dtypes": {
+      "age": "float64",
+      "ca": "float64",
+      "chol": "float64",
+      "cp": "float64",
+      "exang": "float64",
+      "fbs": "float64",
+      "oldpeak": "float64",
+      "restecg": "float64",
+      "sex": "float64",
+      "slope": "float64",
+      "target": "int64",
+      "thal": "float64",
+      "thalach": "float64",
+      "trestbps": "float64"
+    },
+    "feature_names": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "n_features": 13,
+    "n_observations": 303,
+    "target_column": "target"
+  },
+  "target": {
+    "class_counts": {
+      "0": 164,
+      "1": 139
+    },
+    "class_percentages": {
+      "0": 54.12541254125413,
+      "1": 45.87458745874587
+    },
+    "imbalance_ratio_majority_over_minority": 1.1798561151079137,
+    "majority_pct": 54.12541254125413,
+    "minority_pct": 45.87458745874587,
+    "negative_count": 164,
+    "positive_count": 139,
+    "substantially_imbalanced": false
+  }
+}

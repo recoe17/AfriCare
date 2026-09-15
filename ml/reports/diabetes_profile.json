@@ -1,0 +1,314 @@
+{
+  "numerical": {
+    "Age": {
+      "max": 13.0,
+      "mean": 8.085068460914963,
+      "median": 8.0,
+      "min": 1.0,
+      "std": 3.0944513703576284
+    },
+    "AnyHealthcare": {
+      "max": 1.0,
+      "mean": 0.9460113128284686,
+      "median": 1.0,
+      "min": 0.0,
+      "std": 0.2259958658902321
+    },
+    "BMI": {
+      "max": 98.0,
+      "mean": 28.687507081412274,
+      "median": 27.0,
+      "min": 12.0,
+      "std": 6.789204221543286
+    },
+    "CholCheck": {
+      "max": 1.0,
+      "mean": 0.9594812484203004,
+      "median": 1.0,
+      "min": 0.0,
+      "std": 0.19717289815963482
+    },
+    "DiffWalk": {
+      "max": 1.0,
+      "mean": 0.18575089116849838,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.3889063598176813
+    },
+    "Education": {
+      "max": 6.0,
+      "mean": 4.97974062421015,
+      "median": 5.0,
+      "min": 1.0,
+      "std": 0.9929894498827153
+    },
+    "Fruits": {
+      "max": 1.0,
+      "mean": 0.6126750743003565,
+      "median": 1.0,
+      "min": 0.0,
+      "std": 0.48713998168786776
+    },
+    "GenHlth": {
+      "max": 5.0,
+      "mean": 2.6018198140094304,
+      "median": 3.0,
+      "min": 1.0,
+      "std": 1.0649620814999694
+    },
+    "HeartDiseaseorAttack": {
+      "max": 1.0,
+      "mean": 0.10333632568395548,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.30439831350362956
+    },
+    "HighBP": {
+      "max": 1.0,
+      "mean": 0.45434341145402096,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.4979121973713544
+    },
+    "HighChol": {
+      "max": 1.0,
+      "mean": 0.44164044728378815,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.49658356519075136
+    },
+    "HvyAlcoholConsump": {
+      "max": 1.0,
+      "mean": 0.06079120074605402,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.23894744081049155
+    },
+    "Income": {
+      "max": 8.0,
+      "mean": 5.888614832181424,
+      "median": 6.0,
+      "min": 1.0,
+      "std": 2.092887904781605
+    },
+    "MentHlth": {
+      "max": 30.0,
+      "mean": 3.5098660414687504,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 7.717643069178909
+    },
+    "NoDocbcCost": {
+      "max": 1.0,
+      "mean": 0.09292120240201504,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.29032261340165244
+    },
+    "PhysActivity": {
+      "max": 1.0,
+      "mean": 0.7330416517775434,
+      "median": 1.0,
+      "min": 0.0,
+      "std": 0.442371383934113
+    },
+    "PhysHlth": {
+      "max": 30.0,
+      "mean": 4.681218787313595,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 9.050877330337048
+    },
+    "Sex": {
+      "max": 1.0,
+      "mean": 0.43908678107323706,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.4962767907563875
+    },
+    "Smoker": {
+      "max": 1.0,
+      "mean": 0.4658000470641554,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.49883007885944425
+    },
+    "Stroke": {
+      "max": 1.0,
+      "mean": 0.04481553465752111,
+      "median": 0.0,
+      "min": 0.0,
+      "std": 0.2068992243971703
+    },
+    "Veggies": {
+      "max": 1.0,
+      "mean": 0.7945867505686919,
+      "median": 1.0,
+      "min": 0.0,
+      "std": 0.4040041555051357
+    }
+  },
+  "quality": {
+    "constant_columns": [],
+    "duplicate_rows": 0,
+    "missing": {
+      "Age": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "AnyHealthcare": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "BMI": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "CholCheck": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "DiffWalk": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Education": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Fruits": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "GenHlth": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "HeartDiseaseorAttack": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "HighBP": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "HighChol": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "HvyAlcoholConsump": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Income": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "MentHlth": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "NoDocbcCost": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "PhysActivity": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "PhysHlth": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Sex": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Smoker": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Stroke": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Veggies": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "target": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "near_constant_columns": []
+  },
+  "structural": {
+    "dtypes": {
+      "Age": "int64",
+      "AnyHealthcare": "int64",
+      "BMI": "int64",
+      "CholCheck": "int64",
+      "DiffWalk": "int64",
+      "Education": "int64",
+      "Fruits": "int64",
+      "GenHlth": "int64",
+      "HeartDiseaseorAttack": "int64",
+      "HighBP": "int64",
+      "HighChol": "int64",
+      "HvyAlcoholConsump": "int64",
+      "Income": "int64",
+      "MentHlth": "int64",
+      "NoDocbcCost": "int64",
+      "PhysActivity": "int64",
+      "PhysHlth": "int64",
+      "Sex": "int64",
+      "Smoker": "int64",
+      "Stroke": "int64",
+      "Veggies": "int64",
+      "target": "int64"
+    },
+    "feature_names": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "n_features": 21,
+    "n_observations": 229474,
+    "target_column": "target"
+  },
+  "target": {
+    "class_counts": {
+      "0": 194377,
+      "1": 35097
+    },
+    "class_percentages": {
+      "0": 84.70545682735299,
+      "1": 15.29454317264701
+    },
+    "imbalance_ratio_majority_over_minority": 5.538279625039177,
+    "majority_pct": 84.70545682735299,
+    "minority_pct": 15.29454317264701,
+    "negative_count": 194377,
+    "positive_count": 35097,
+    "substantially_imbalanced": true
+  }
+}

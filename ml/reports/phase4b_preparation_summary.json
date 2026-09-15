@@ -1,0 +1,12 @@
+{
+  "diseases_prepared": [
+    "diabetes",
+    "cardiovascular_disease",
+    "hypertension"
+  ],
+  "hypertension_status": "APPROVED",
+  "model_artefacts": "NONE",
+  "output_root": "data/processed",
+  "phase": "4B",
+  "training_runs": "NONE"
+}
