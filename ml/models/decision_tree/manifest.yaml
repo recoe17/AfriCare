@@ -1,0 +1,39 @@
+# Decision Tree model index (Phase 4D)
+# Per-disease details live in metadata.json beside each joblib artefact.
+# Central registry for all algorithms: ml/models/model_registry.json (Phase 4F).
+
+phase: "4D"
+algorithm: decision_tree
+random_state: 42
+test_set_used: false
+compared_to_logistic_regression: false
+classification_threshold: 0.50
+class_weight: balanced
+criterion: gini
+max_depth: 5
+scale_numeric: false
+
+models:
+  - model_id: DT-DIABETES-001
+    disease: diabetes
+    dataset: cdc_diabetes_health_indicators_brfss2015
+    dataset_version: phase4b-prepared
+    feature_schema_version: 0.1.0-research
+    artifact_path: models/decision_tree/diabetes/model.joblib
+    metadata_path: models/decision_tree/diabetes/metadata.json
+
+  - model_id: DT-HYPERTENSION-001
+    disease: hypertension
+    dataset: brfss2015_highbp_candidate
+    dataset_version: phase4b-prepared
+    feature_schema_version: 0.1.0-research
+    artifact_path: models/decision_tree/hypertension/model.joblib
+    metadata_path: models/decision_tree/hypertension/metadata.json
+
+  - model_id: DT-CVD-001
+    disease: cardiovascular_disease
+    dataset: uci_heart_disease_cleveland
+    dataset_version: phase4b-prepared
+    feature_schema_version: 0.1.0-research
+    artifact_path: models/decision_tree/cardiovascular_disease/model.joblib
+    metadata_path: models/decision_tree/cardiovascular_disease/metadata.json

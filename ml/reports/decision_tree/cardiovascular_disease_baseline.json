@@ -1,0 +1,163 @@
+{
+  "algorithm": "decision_tree",
+  "clinical_boundary": {
+    "language": [
+      "model-estimated risk",
+      "predicted risk probability",
+      "risk classification"
+    ],
+    "not_a_diagnosis": true,
+    "output_type": "model_estimated_risk"
+  },
+  "compared_to_logistic_regression": false,
+  "dataset_id": "uci_heart_disease_cleveland",
+  "dataset_version": "phase4b-prepared",
+  "disclaimer_code": "DECISION_SUPPORT_NOT_DIAGNOSIS",
+  "disease": "cardiovascular_disease",
+  "experiment_id": "DT-CVD-001",
+  "feature_schema_version": "0.1.0-research",
+  "features": {
+    "categorical": [
+      "sex",
+      "cp",
+      "fbs",
+      "restecg",
+      "exang",
+      "slope",
+      "thal"
+    ],
+    "numeric": [
+      "age",
+      "trestbps",
+      "chol",
+      "thalach",
+      "oldpeak",
+      "ca"
+    ],
+    "research": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ]
+  },
+  "hyperparameters": {
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "decision_threshold": 0.5,
+    "max_depth": 5,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "scale_numeric": false
+  },
+  "imbalance_strategy": {
+    "class_distribution": {
+      "train": {
+        "0": 104,
+        "1": 89
+      },
+      "validation": {
+        "0": 27,
+        "1": 22
+      }
+    },
+    "method": "class_weight",
+    "phase4b_target_profile": {
+      "class_counts": {
+        "0": 164,
+        "1": 139
+      },
+      "class_percentages": {
+        "0": 54.12541254125413,
+        "1": 45.87458745874587
+      },
+      "imbalance_ratio_majority_over_minority": 1.1798561151079137,
+      "majority_pct": 54.12541254125413,
+      "minority_pct": 45.87458745874587,
+      "negative_count": 164,
+      "positive_count": 139,
+      "substantially_imbalanced": false
+    },
+    "rationale": "Aligned with Phase 4B/4C imbalance analysis. class_weight='balanced' preferred; SMOTE not applied.",
+    "value": "balanced"
+  },
+  "metrics": {
+    "train": {
+      "accuracy": 0.9481865284974094,
+      "f1": 0.9431818181818182,
+      "precision": 0.9540229885057471,
+      "recall": 0.9325842696629213,
+      "roc_auc": 0.9872515125324114
+    },
+    "validation": {
+      "accuracy": 0.8571428571428571,
+      "f1": 0.851063829787234,
+      "precision": 0.8,
+      "recall": 0.9090909090909091,
+      "roc_auc": 0.8787878787878789
+    }
+  },
+  "metrics_label": "VALIDATION BASELINE",
+  "metrics_note": "Train/validation metrics are VALIDATION BASELINE monitoring figures only. They are NOT Capstone final held-out results and must NOT be compared to Logistic Regression until Phase 4E.",
+  "model_id": "DT-CVD-001",
+  "model_name": "africare_dt_cardiovascular_disease",
+  "model_version": "0.1.0-phase4d-baseline",
+  "n_rows": {
+    "test": 61,
+    "train": 193,
+    "validation": 49
+  },
+  "phase": "4D",
+  "preprocessing": {
+    "categorical_encoding": "one-hot with handle_unknown=ignore",
+    "categorical_imputation": "most_frequent (fit on training split only)",
+    "decision_tree_note": "Numeric StandardScaler is disabled for Decision Trees (scale_numeric=False). Imputation and categorical one-hot encoding still follow the Phase 4B contract.",
+    "decision_tree_scaling": "not required; scaler omitted",
+    "logistic_regression_scaling": "StandardScaler on numeric features",
+    "numeric_imputation": "median (fit on training split only in Phase 4C/4D)",
+    "phase_4b_note": "Pipelines are constructed and may be fit_transform'd on split data for schema validation only \u2014 no classifier is trained.",
+    "version": "phase4b-0.1.0"
+  },
+  "prisma_algorithm": "DECISION_TREE",
+  "prisma_disease": "CARDIOVASCULAR_DISEASE",
+  "random_state": 42,
+  "split_usage": {
+    "test": "UNUSED in Phase 4D \u2014 reserved for Phase 4E",
+    "train": "fit preprocessor + DecisionTreeClassifier",
+    "validation": "VALIDATION BASELINE monitoring only (no tuning)"
+  },
+  "target_definition": {
+    "dropped_rows": 0,
+    "negative_class": 0,
+    "negative_meaning": "angiographic disease absent (original num == 0)",
+    "negative_rule": "num == 0",
+    "not_a_clinical_diagnosis": true,
+    "positive_class": 1,
+    "positive_meaning": "angiographic disease present (original num in 1-4)",
+    "positive_rule": "num > 0",
+    "schema_id": "cvd_num_binary_v1",
+    "source_column": "num",
+    "terminology": "cardiovascular disease-related classification target",
+    "unknown_handling": "rows with missing num dropped"
+  },
+  "test_set_used": false,
+  "trained_at_utc": "2026-10-10T11:12:41.834943+00:00",
+  "tree_structure": {
+    "actual_depth": 5,
+    "criterion": "gini",
+    "max_depth_param": 5,
+    "n_features": 25,
+    "n_leaves": 25,
+    "n_nodes": 49,
+    "random_state": 42
+  }
+}

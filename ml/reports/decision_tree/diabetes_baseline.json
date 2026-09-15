@@ -1,0 +1,176 @@
+{
+  "algorithm": "decision_tree",
+  "clinical_boundary": {
+    "language": [
+      "model-estimated risk",
+      "predicted risk probability",
+      "risk classification"
+    ],
+    "not_a_diagnosis": true,
+    "output_type": "model_estimated_risk"
+  },
+  "compared_to_logistic_regression": false,
+  "dataset_id": "cdc_diabetes_health_indicators_brfss2015",
+  "dataset_version": "phase4b-prepared",
+  "disclaimer_code": "DECISION_SUPPORT_NOT_DIAGNOSIS",
+  "disease": "diabetes",
+  "experiment_id": "DT-DIABETES-001",
+  "feature_schema_version": "0.1.0-research",
+  "features": {
+    "categorical": [],
+    "numeric": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "research": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ]
+  },
+  "hyperparameters": {
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "decision_threshold": 0.5,
+    "max_depth": 5,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "scale_numeric": false
+  },
+  "imbalance_strategy": {
+    "class_distribution": {
+      "train": {
+        "0": 124401,
+        "1": 22462
+      },
+      "validation": {
+        "0": 31100,
+        "1": 5616
+      }
+    },
+    "method": "class_weight",
+    "phase4b_target_profile": {
+      "class_counts": {
+        "0": 194377,
+        "1": 35097
+      },
+      "class_percentages": {
+        "0": 84.70545682735299,
+        "1": 15.29454317264701
+      },
+      "imbalance_ratio_majority_over_minority": 5.538279625039177,
+      "majority_pct": 84.70545682735299,
+      "minority_pct": 15.29454317264701,
+      "negative_count": 194377,
+      "positive_count": 35097,
+      "substantially_imbalanced": true
+    },
+    "rationale": "Aligned with Phase 4B/4C imbalance analysis. class_weight='balanced' preferred; SMOTE not applied.",
+    "value": "balanced"
+  },
+  "metrics": {
+    "train": {
+      "accuracy": 0.6765693197061207,
+      "f1": 0.4231656668204892,
+      "precision": 0.2909458286019638,
+      "recall": 0.7756655685157154,
+      "roc_auc": 0.7890341409096231
+    },
+    "validation": {
+      "accuracy": 0.6816101971892363,
+      "f1": 0.4257785637095982,
+      "precision": 0.2939899606566273,
+      "recall": 0.7717236467236467,
+      "roc_auc": 0.7904615773948571
+    }
+  },
+  "metrics_label": "VALIDATION BASELINE",
+  "metrics_note": "Train/validation metrics are VALIDATION BASELINE monitoring figures only. They are NOT Capstone final held-out results and must NOT be compared to Logistic Regression until Phase 4E.",
+  "model_id": "DT-DIABETES-001",
+  "model_name": "africare_dt_diabetes",
+  "model_version": "0.1.0-phase4d-baseline",
+  "n_rows": {
+    "test": 45895,
+    "train": 146863,
+    "validation": 36716
+  },
+  "phase": "4D",
+  "preprocessing": {
+    "categorical_encoding": "one-hot with handle_unknown=ignore",
+    "categorical_imputation": "most_frequent (fit on training split only)",
+    "decision_tree_note": "Numeric StandardScaler is disabled for Decision Trees (scale_numeric=False). Imputation and categorical one-hot encoding still follow the Phase 4B contract.",
+    "decision_tree_scaling": "not required; scaler omitted",
+    "logistic_regression_scaling": "StandardScaler on numeric features",
+    "numeric_imputation": "median (fit on training split only in Phase 4C/4D)",
+    "phase_4b_note": "Pipelines are constructed and may be fit_transform'd on split data for schema validation only \u2014 no classifier is trained.",
+    "version": "phase4b-0.1.0"
+  },
+  "prisma_algorithm": "DECISION_TREE",
+  "prisma_disease": "DIABETES",
+  "random_state": 42,
+  "split_usage": {
+    "test": "UNUSED in Phase 4D \u2014 reserved for Phase 4E",
+    "train": "fit preprocessor + DecisionTreeClassifier",
+    "validation": "VALIDATION BASELINE monitoring only (no tuning)"
+  },
+  "target_definition": {
+    "dropped_rows": 0,
+    "negative_class": 0,
+    "negative_meaning": "no diabetes (survey-coded)",
+    "not_a_clinical_diagnosis": true,
+    "positive_class": 1,
+    "positive_meaning": "prediabetes or diabetes (survey-coded)",
+    "schema_id": "diabetes_binary_v1",
+    "source_column": "Diabetes_binary",
+    "terminology": "diabetes-related classification target",
+    "unknown_handling": "rows with values outside {0,1} dropped"
+  },
+  "test_set_used": false,
+  "trained_at_utc": "2026-10-10T11:12:42.845990+00:00",
+  "tree_structure": {
+    "actual_depth": 5,
+    "criterion": "gini",
+    "max_depth_param": 5,
+    "n_features": 21,
+    "n_leaves": 32,
+    "n_nodes": 63,
+    "random_state": 42
+  }
+}

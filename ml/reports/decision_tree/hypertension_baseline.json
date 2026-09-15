@@ -1,0 +1,176 @@
+{
+  "algorithm": "decision_tree",
+  "clinical_boundary": {
+    "language": [
+      "model-estimated risk",
+      "predicted risk probability",
+      "risk classification"
+    ],
+    "not_a_diagnosis": true,
+    "output_type": "model_estimated_risk"
+  },
+  "compared_to_logistic_regression": false,
+  "dataset_id": "brfss2015_highbp_candidate",
+  "dataset_version": "phase4b-prepared",
+  "disclaimer_code": "DECISION_SUPPORT_NOT_DIAGNOSIS",
+  "disease": "hypertension",
+  "experiment_id": "DT-HYPERTENSION-001",
+  "feature_schema_version": "0.1.0-research",
+  "features": {
+    "categorical": [],
+    "numeric": [
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income",
+      "Diabetes_binary"
+    ],
+    "research": [
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income",
+      "Diabetes_binary"
+    ]
+  },
+  "hyperparameters": {
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "decision_threshold": 0.5,
+    "max_depth": 5,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "scale_numeric": false
+  },
+  "imbalance_strategy": {
+    "class_distribution": {
+      "train": {
+        "0": 80137,
+        "1": 66726
+      },
+      "validation": {
+        "0": 20034,
+        "1": 16682
+      }
+    },
+    "method": "class_weight",
+    "phase4b_target_profile": {
+      "class_counts": {
+        "0": 125214,
+        "1": 104260
+      },
+      "class_percentages": {
+        "0": 54.565658854597906,
+        "1": 45.434341145402094
+      },
+      "imbalance_ratio_majority_over_minority": 1.2009783234222138,
+      "majority_pct": 54.565658854597906,
+      "minority_pct": 45.434341145402094,
+      "negative_count": 125214,
+      "positive_count": 104260,
+      "substantially_imbalanced": false
+    },
+    "rationale": "Aligned with Phase 4B/4C imbalance analysis. class_weight='balanced' preferred; SMOTE not applied.",
+    "value": "balanced"
+  },
+  "metrics": {
+    "train": {
+      "accuracy": 0.6925910542478364,
+      "f1": 0.6860147301216383,
+      "precision": 0.6400124576634095,
+      "recall": 0.7391421634745077,
+      "roc_auc": 0.7671735170597653
+    },
+    "validation": {
+      "accuracy": 0.6905436322039438,
+      "f1": 0.6839499304589708,
+      "precision": 0.6380527299148848,
+      "recall": 0.7369619949646325,
+      "roc_auc": 0.7651773216798676
+    }
+  },
+  "metrics_label": "VALIDATION BASELINE",
+  "metrics_note": "Train/validation metrics are VALIDATION BASELINE monitoring figures only. They are NOT Capstone final held-out results and must NOT be compared to Logistic Regression until Phase 4E.",
+  "model_id": "DT-HYPERTENSION-001",
+  "model_name": "africare_dt_hypertension",
+  "model_version": "0.1.0-phase4d-baseline",
+  "n_rows": {
+    "test": 45895,
+    "train": 146863,
+    "validation": 36716
+  },
+  "phase": "4D",
+  "preprocessing": {
+    "categorical_encoding": "one-hot with handle_unknown=ignore",
+    "categorical_imputation": "most_frequent (fit on training split only)",
+    "decision_tree_note": "Numeric StandardScaler is disabled for Decision Trees (scale_numeric=False). Imputation and categorical one-hot encoding still follow the Phase 4B contract.",
+    "decision_tree_scaling": "not required; scaler omitted",
+    "logistic_regression_scaling": "StandardScaler on numeric features",
+    "numeric_imputation": "median (fit on training split only in Phase 4C/4D)",
+    "phase_4b_note": "Pipelines are constructed and may be fit_transform'd on split data for schema validation only \u2014 no classifier is trained.",
+    "version": "phase4b-0.1.0"
+  },
+  "prisma_algorithm": "DECISION_TREE",
+  "prisma_disease": "HYPERTENSION",
+  "random_state": 42,
+  "split_usage": {
+    "test": "UNUSED in Phase 4D \u2014 reserved for Phase 4E",
+    "train": "fit preprocessor + DecisionTreeClassifier",
+    "validation": "VALIDATION BASELINE monitoring only (no tuning)"
+  },
+  "target_definition": {
+    "dropped_rows": 0,
+    "negative_class": 0,
+    "negative_meaning": "no high BP (BRFSS/survey-coded)",
+    "not_a_clinical_diagnosis": true,
+    "positive_class": 1,
+    "positive_meaning": "high BP (BRFSS/survey-coded)",
+    "schema_id": "hypertension_highbp_v1",
+    "source_column": "HighBP",
+    "terminology": "hypertension-related survey classification target",
+    "unknown_handling": "rows with values outside {0,1} dropped"
+  },
+  "test_set_used": false,
+  "trained_at_utc": "2026-09-15T07:41:00.903934+00:00",
+  "tree_structure": {
+    "actual_depth": 5,
+    "criterion": "gini",
+    "max_depth_param": 5,
+    "n_features": 21,
+    "n_leaves": 32,
+    "n_nodes": 63,
+    "random_state": 42
+  }
+}

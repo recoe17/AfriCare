@@ -1,0 +1,46 @@
+# Decision Tree baseline configuration (Phase 4D)
+# Conservative baseline — NOT optimized. Test set is unused for modelling decisions.
+
+algorithm: decision_tree
+prisma_algorithm: DECISION_TREE
+
+random_state: 42
+
+# Preferred initial imbalance strategy (aligned with Phase 4B/4C analysis).
+class_weight: balanced
+
+criterion: gini
+max_depth: 5
+min_samples_split: 2
+min_samples_leaf: 1
+
+# Untuned baseline threshold — do not optimize in Phase 4D.
+decision_threshold: 0.5
+
+# Scaling is NOT applied for Decision Trees (Phase 4B preprocessor with scale_numeric=False).
+scale_numeric: false
+
+compute_metrics_on:
+  - train
+  - validation
+forbidden_metric_splits:
+  - test
+
+diseases:
+  - diabetes
+  - hypertension
+  - cardiovascular_disease
+
+model_ids:
+  diabetes: DT-DIABETES-001
+  hypertension: DT-HYPERTENSION-001
+  cardiovascular_disease: DT-CVD-001
+
+artefact_layout:
+  models_subdir: models/decision_tree
+  reports_subdir: reports/decision_tree
+
+clinical_boundary:
+  output_type: model_estimated_risk
+  disclaimer_code: DECISION_SUPPORT_NOT_DIAGNOSIS
+  not_a_diagnosis: true

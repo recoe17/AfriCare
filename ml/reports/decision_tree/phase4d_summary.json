@@ -1,0 +1,25 @@
+{
+  "algorithm": "decision_tree",
+  "compared_to_logistic_regression": false,
+  "diseases_trained": [
+    "diabetes",
+    "hypertension",
+    "cardiovascular_disease"
+  ],
+  "inference_endpoints": "NONE",
+  "logistic_regression_modified": false,
+  "model_ids": {
+    "cardiovascular_disease": "DT-CVD-001",
+    "diabetes": "DT-DIABETES-001",
+    "hypertension": "DT-HYPERTENSION-001"
+  },
+  "phase": "4D",
+  "reports": {
+    "cardiovascular_disease": "reports/decision_tree/cardiovascular_disease_baseline.json",
+    "diabetes": "reports/decision_tree/diabetes_baseline.json",
+    "hypertension": "reports/decision_tree/hypertension_baseline.json"
+  },
+  "risk_records_created": "NONE",
+  "test_set_used": false,
+  "trained_at_utc": "2026-09-15T07:41:00.957910+00:00"
+}
