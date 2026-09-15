@@ -1,0 +1,49 @@
+disease_code: DIABETES
+disease_key: diabetes
+display_name: Diabetes
+prisma_enum: DIABETES
+
+status: prepared_phase_4b
+phase_4b_decision: APPROVED
+
+task: binary_classification
+prediction_type: model_estimated_risk
+clinical_role: decision_support_not_diagnosis
+
+dataset_id: cdc_diabetes_health_indicators_brfss2015
+provenance_doc: docs/datasets/provenance/cdc-diabetes-health-indicators.md
+raw_filename: cdc_diabetes_health_indicators.csv
+
+target:
+  schema_id: diabetes_binary_v1
+  column: Diabetes_binary
+  positive_class: 1
+  negative_class: 0
+  definition: >
+    Binary label from the CDC Diabetes Health Indicators / BRFSS-derived table:
+    0 = no diabetes; 1 = prediabetes or diabetes (per dataset documentation).
+    This is a diabetes-related classification target for model-estimated risk
+    research — not a clinical diagnosis issued by AfriCare.
+
+feature_schema_id: diabetes_brfss_v0_1
+feature_schema_file: configs/feature_schemas/diabetes_brfss_v0_1.yaml
+
+inclusion_criteria_documented:
+  - Adult BRFSS survey respondents present in the cleaned public table
+  - Rows with Diabetes_binary in {0,1}
+
+exclusion_criteria_documented:
+  - Do not mix with Zimbabwe STEPS aggregate tables as if they were individual rows
+  - Do not treat HighBP as the diabetes target
+  - Exact duplicate feature+target rows dropped before split
+
+known_limitations:
+  - Training population is United States BRFSS respondents, not Zimbabwe
+  - Self-reported / survey-derived indicators; measurement error and bias possible
+  - Class imbalance (positive minority)
+  - Population shift expected at Zimbabwe deployment context
+  - Many survey features are NOT_AVAILABLE in AfriCare Phase 3 EMR
+
+algorithms_planned:
+  - logistic_regression
+  - decision_tree

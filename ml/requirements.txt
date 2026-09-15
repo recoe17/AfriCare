@@ -1,0 +1,17 @@
+# AfriCare ML research dependencies (Phase 4A–4B)
+#
+# Install (from repo root):
+#   python3 -m venv ml/.venv
+#   source ml/.venv/bin/activate
+#   pip install -r ml/requirements.txt
+#
+# Keep serving deps separate in services/ml-api/requirements.txt until Phase 4G.
+
+pandas==2.2.3
+numpy==2.1.3
+scikit-learn==1.5.2
+joblib==1.4.2
+PyYAML==6.0.2
+pytest==8.4.2
+requests==2.32.3
+ucimlrepo==0.0.7

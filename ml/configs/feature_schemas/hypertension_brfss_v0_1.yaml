@@ -1,0 +1,104 @@
+schema_id: hypertension_brfss_v0_1
+version: "0.1.0-research"
+disease: hypertension
+dataset_id: brfss2015_highbp_candidate
+status: prepared_phase_4b_approved
+
+target_column: HighBP
+
+# HighBP is the TARGET for this disease experiment.
+# It must NOT appear in the feature list (leakage prevention).
+
+features:
+  - name: HighChol
+    type: binary
+    description: Survey-coded high cholesterol indicator
+    africare_emr_analogue: "LaboratoryResult cholesterol panels if recorded; not automatic"
+  - name: CholCheck
+    type: binary
+    description: Cholesterol check in past 5 years
+    africare_emr_analogue: "Unknown / not directly modelled in Phase 3 EMR"
+  - name: BMI
+    type: numeric
+    description: Body mass index
+    africare_emr_analogue: "VitalSign.bmi"
+  - name: Smoker
+    type: binary
+    description: Lifetime smoking indicator
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Stroke
+    type: binary
+    description: History of stroke (survey)
+    africare_emr_analogue: "Diagnosis history if clinician-entered"
+  - name: HeartDiseaseorAttack
+    type: binary
+    description: CHD or MI history (survey)
+    africare_emr_analogue: "Diagnosis history if clinician-entered"
+  - name: PhysActivity
+    type: binary
+    description: Physical activity indicator
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Fruits
+    type: binary
+    description: Fruit consumption indicator
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Veggies
+    type: binary
+    description: Vegetable consumption indicator
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: HvyAlcoholConsump
+    type: binary
+    description: Heavy alcohol consumption indicator
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: AnyHealthcare
+    type: binary
+    description: Any healthcare coverage
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: NoDocbcCost
+    type: binary
+    description: Could not see doctor because of cost
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: GenHlth
+    type: ordinal
+    description: General health rating
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: MentHlth
+    type: numeric
+    description: Days of poor mental health
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: PhysHlth
+    type: numeric
+    description: Days of poor physical health
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: DiffWalk
+    type: binary
+    description: Difficulty walking
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Sex
+    type: binary_or_categorical
+    description: Sex as coded in source table
+    africare_emr_analogue: "Patient.sex"
+  - name: Age
+    type: ordinal_or_numeric
+    description: Age bucket / age coding per source documentation
+    africare_emr_analogue: "Derived from Patient.dateOfBirth"
+  - name: Education
+    type: ordinal
+    description: Education level
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Income
+    type: ordinal
+    description: Income level
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Diabetes_binary
+    type: binary
+    description: Diabetes/prediabetes indicator from same BRFSS-derived family (optional candidate feature)
+    africare_emr_analogue: "Diagnosis history if clinician-entered; never auto-created by ML"
+
+excluded_from_features:
+  - HighBP
+
+notes:
+  - Candidate schema only — Phase 4B must confirm whether Diabetes_binary is retained as a feature.
+  - Measured EMR blood pressure must not silently replace HighBP as the research target.
+  - Do not claim this equals Zimbabwe clinical hypertension definitions.

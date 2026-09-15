@@ -1,0 +1,65 @@
+disease_code: CARDIOVASCULAR_DISEASE
+disease_key: cardiovascular_disease
+display_name: Cardiovascular Disease
+prisma_enum: CARDIOVASCULAR_DISEASE
+
+status: prepared_phase_4b
+phase_4b_decision: APPROVED
+
+task: binary_classification
+prediction_type: model_estimated_risk
+clinical_role: decision_support_not_diagnosis
+
+dataset_id: uci_heart_disease_cleveland
+provenance_doc: docs/datasets/provenance/uci-heart-disease-cleveland.md
+raw_filename: processed.cleveland.data
+
+target:
+  schema_id: cvd_num_binary_v1
+  column: num
+  positive_rule: "num > 0"
+  negative_rule: "num == 0"
+  positive_class: 1
+  negative_class: 0
+  definition: >
+    Classic UCI Heart Disease Cleveland target: angiographic disease status
+    integer 0–4. Research binary form: 0 = absence; 1 = presence (values 1–4
+    collapsed). Cardiovascular disease-related classification target for
+    Capstone comparison — not a clinical diagnosis.
+
+feature_schema_id: cvd_cleveland_v0_1
+feature_schema_file: configs/feature_schemas/cvd_cleveland_v0_1.yaml
+
+numeric_features:
+  - age
+  - trestbps
+  - chol
+  - thalach
+  - oldpeak
+  - ca
+categorical_features:
+  - sex
+  - cp
+  - fbs
+  - restecg
+  - exang
+  - slope
+  - thal
+
+inclusion_criteria_documented:
+  - Cleveland Clinic Foundation processed subset
+  - Rows with non-missing num for binary conversion
+
+exclusion_criteria_documented:
+  - Do not silently merge Hungary/Switzerland/VA cohorts
+  - Do not claim Zimbabwe representativeness
+
+known_limitations:
+  - Small sample size (303 Cleveland instances)
+  - Clinical/angiographic features differ from AfriCare EMR vitals/labs
+  - Missing values for ca and thal
+  - Geographic origin is United States (Cleveland), not Zimbabwe
+
+algorithms_planned:
+  - logistic_regression
+  - decision_tree

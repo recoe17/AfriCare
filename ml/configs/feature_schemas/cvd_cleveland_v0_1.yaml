@@ -1,0 +1,73 @@
+schema_id: cvd_cleveland_v0_1
+version: "0.1.0-research"
+disease: cardiovascular_disease
+dataset_id: uci_heart_disease_cleveland
+status: prepared_phase_4b
+
+target_column: num
+target_binarization: "presence = (num > 0)"
+
+# Classic 13 predictive attributes used in published Cleveland experiments.
+features:
+  - name: age
+    type: numeric
+    units: years
+    description: Age
+    africare_emr_analogue: "Derived from Patient.dateOfBirth"
+  - name: sex
+    type: categorical
+    description: Sex
+    africare_emr_analogue: "Patient.sex (coding differs; mapping required later)"
+  - name: cp
+    type: categorical
+    description: Chest pain type
+    africare_emr_analogue: "Encounter.chiefComplaint / notes — unstructured; not equivalent"
+  - name: trestbps
+    type: numeric
+    units: mm Hg
+    description: Resting blood pressure
+    africare_emr_analogue: "VitalSign.systolicBp (approximation only; diastolic also available)"
+  - name: chol
+    type: numeric
+    units: mg/dl
+    description: Serum cholesterol
+    africare_emr_analogue: "LaboratoryResult if cholesterol recorded"
+  - name: fbs
+    type: categorical
+    description: Fasting blood sugar > 120 mg/dl
+    africare_emr_analogue: "LaboratoryResult glucose if recorded"
+  - name: restecg
+    type: categorical
+    description: Resting electrocardiographic results
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: thalach
+    type: numeric
+    description: Maximum heart rate achieved
+    africare_emr_analogue: "VitalSign.heartRate is resting HR — not equivalent to exercise max HR"
+  - name: exang
+    type: categorical
+    description: Exercise induced angina
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: oldpeak
+    type: numeric
+    description: ST depression induced by exercise relative to rest
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: slope
+    type: categorical
+    description: Slope of the peak exercise ST segment
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: ca
+    type: numeric
+    description: Number of major vessels colored by fluoroscopy
+    missing_values: true
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: thal
+    type: categorical
+    description: Thalassemia status coding per UCI documentation
+    missing_values: true
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+
+notes:
+  - Many Cleveland features have no direct AfriCare Phase 3 EMR analogue.
+  - Phase 4H integration must not invent missing clinical measurements.
+  - Missing-value handling for ca/thal is deferred to Phase 4B.

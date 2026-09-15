@@ -1,0 +1,102 @@
+schema_id: diabetes_brfss_v0_1
+version: "0.1.0-research"
+disease: diabetes
+dataset_id: cdc_diabetes_health_indicators_brfss2015
+status: prepared_phase_4b
+
+# Research features from the public BRFSS-derived diabetes indicators table.
+# Exact column freeze happens in Phase 4B after dataset download/inspection.
+# Do not invent columns that are not in the documented source.
+
+target_column: Diabetes_binary
+
+features:
+  - name: HighBP
+    type: binary
+    description: Survey-coded high blood pressure indicator
+    africare_emr_analogue: "VitalSign systolic/diastolic interpretation is NOT equivalent; EMR mapping is approximate only"
+  - name: HighChol
+    type: binary
+    description: Survey-coded high cholesterol indicator
+    africare_emr_analogue: "LaboratoryResult cholesterol panels if recorded; not automatic"
+  - name: CholCheck
+    type: binary
+    description: Cholesterol check in past 5 years
+    africare_emr_analogue: "Unknown / not directly modelled in Phase 3 EMR"
+  - name: BMI
+    type: numeric
+    description: Body mass index
+    africare_emr_analogue: "VitalSign.bmi (server-calculated from height/weight)"
+  - name: Smoker
+    type: binary
+    description: Lifetime smoking (>=100 cigarettes)
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Stroke
+    type: binary
+    description: History of stroke (survey)
+    africare_emr_analogue: "Diagnosis history if clinician-entered; not inferred"
+  - name: HeartDiseaseorAttack
+    type: binary
+    description: CHD or MI history (survey)
+    africare_emr_analogue: "Diagnosis history if clinician-entered; not inferred"
+  - name: PhysActivity
+    type: binary
+    description: Physical activity in past 30 days
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Fruits
+    type: binary
+    description: Fruit consumption indicator (survey)
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Veggies
+    type: binary
+    description: Vegetable consumption indicator (survey)
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: HvyAlcoholConsump
+    type: binary
+    description: Heavy alcohol consumption indicator
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: AnyHealthcare
+    type: binary
+    description: Any healthcare coverage
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: NoDocbcCost
+    type: binary
+    description: Could not see doctor because of cost
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: GenHlth
+    type: ordinal
+    description: General health rating
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: MentHlth
+    type: numeric
+    description: Days of poor mental health
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: PhysHlth
+    type: numeric
+    description: Days of poor physical health
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: DiffWalk
+    type: binary
+    description: Difficulty walking
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Sex
+    type: binary_or_categorical
+    description: Sex as coded in source table
+    africare_emr_analogue: "Patient.sex"
+  - name: Age
+    type: ordinal_or_numeric
+    description: Age bucket / age coding per source documentation
+    africare_emr_analogue: "Derived from Patient.dateOfBirth"
+  - name: Education
+    type: ordinal
+    description: Education level
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+  - name: Income
+    type: ordinal
+    description: Income level
+    africare_emr_analogue: "Unknown / not a Phase 3 structured field"
+
+notes:
+  - Feature list is provisional pending Phase 4B column verification against the downloaded file.
+  - AfriCare EMR analogues are research mapping notes only — Phase 4H/4I will not silently force missing EMR fields.
+  - Do not use Diabetes_binary as a feature.

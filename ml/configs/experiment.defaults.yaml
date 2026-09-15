@@ -1,0 +1,53 @@
+# AfriCare ML experiment defaults
+# Phase 4G exposes authenticated FastAPI inference over the Phase 4F registry.
+# Next.js risk UI remains deferred (Phase 4H).
+
+project: africare
+phase: "4G"
+feature_schema_version: "0.1.0-research"
+
+random_seed: 42
+
+split:
+  method: stratified_holdout
+  test_size: 0.20
+  validation_size: 0.20
+  shuffle: true
+
+algorithms:
+  - logistic_regression
+  - decision_tree
+
+diseases:
+  - diabetes
+  - hypertension
+  - cardiovascular_disease
+
+evaluation_metrics_planned:
+  - accuracy
+  - precision
+  - recall
+  - f1
+  - roc_auc
+  - confusion_matrix
+
+output_language:
+  allowed:
+    - "model-estimated risk"
+    - "predicted risk probability"
+    - "risk classification"
+    - "decision support"
+  forbidden:
+    - "AI diagnosed"
+    - "system diagnosed"
+    - "automatic diagnosis"
+    - "prescribed by AI"
+
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_processed: data/processed
+  data_external: data/external
+  models: models
+  reports: reports
+  configs: configs

@@ -1,0 +1,55 @@
+disease_code: HYPERTENSION
+disease_key: hypertension
+display_name: Hypertension
+prisma_enum: HYPERTENSION
+
+# Phase 4B decision: approved for research preparation with documented limitations.
+status: approved_research_with_limitations
+phase_4b_decision: APPROVED
+
+task: binary_classification
+prediction_type: model_estimated_risk
+clinical_role: decision_support_not_diagnosis
+
+dataset_id: brfss2015_highbp_candidate
+provenance_doc: docs/datasets/provenance/brfss-hypertension-candidate.md
+
+target:
+  schema_id: hypertension_highbp_v1
+  column: HighBP
+  positive_class: 1
+  negative_class: 0
+  definition: >
+    HighBP from the cleaned BRFSS 2015 health-indicators table (same file as the
+    CDC Diabetes Health Indicators packaging). 0 = no high BP (coded);
+    1 = high BP (coded). Survey-coded hypertension-related status for supervised
+    classification research — not clinic-confirmed hypertension and not AfriCare
+    EMR blood-pressure thresholds.
+
+feature_schema_id: hypertension_brfss_v0_1
+feature_schema_file: configs/feature_schemas/hypertension_brfss_v0_1.yaml
+
+inclusion_criteria_documented:
+  - Individual-level BRFSS-derived rows with a documented HighBP label in {0,1}
+  - Feature set that excludes HighBP (no target leakage)
+
+exclusion_criteria_documented:
+  - Do not treat raw systolic/diastolic EMR vitals as the research training target
+  - Do not invent hypertension labels from AfriCare Phase 3 clinical records
+  - Do not use Zimbabwe STEPS aggregate prevalence as training rows
+
+approval_rationale_phase_4b:
+  - Documented binary HighBP target suitable for supervised classification
+  - Sufficient predictors after excluding HighBP
+  - Public CC BY 4.0 lineage shared with diabetes indicators table
+  - Limitations (self-report, US population, sparse AfriCare mapping) explicitly retained
+
+known_limitations:
+  - Self-reported / survey-coded HighBP is not identical to clinical hypertension criteria
+  - United States training population; not representative of Zimbabwe
+  - Many survey features are NOT_AVAILABLE in AfriCare Phase 3 EMR at prediction time
+  - Research feature set ≠ deployment feature set (see mapping report)
+
+algorithms_planned:
+  - logistic_regression
+  - decision_tree
