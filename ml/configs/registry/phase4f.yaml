@@ -1,0 +1,73 @@
+# Phase 4F model registry configuration
+# Registers existing Phase 4C/4D artefacts without retraining.
+
+phase: "4F"
+registry_path: models/model_registry.json
+
+semantic_versioning:
+  major: "Incompatible contract change (target, feature semantics, preprocessing, algorithm family)"
+  minor: "Compatible improvement (retrain on approved dataset update, parameter improvement)"
+  patch: "Artifact/metadata correction without prediction semantic change"
+
+valid_statuses:
+  - CANDIDATE
+  - RESEARCH_BASELINE
+  - VALIDATED
+  - RETIRED
+
+# Lifecycle assignment from Phase 4E conclusions (not clinically validated).
+model_status:
+  LR-DIABETES-001: CANDIDATE
+  DT-DIABETES-001: RESEARCH_BASELINE
+  LR-HYPERTENSION-001: CANDIDATE
+  DT-HYPERTENSION-001: RESEARCH_BASELINE
+  LR-CVD-001: CANDIDATE
+  DT-CVD-001: CANDIDATE
+
+candidate_policy:
+  diabetes:
+    primary_candidate: LR-DIABETES-001
+    research_baseline: DT-DIABETES-001
+    phase4e_conclusion: logistic_regression
+  hypertension:
+    primary_candidate: LR-HYPERTENSION-001
+    research_baseline: DT-HYPERTENSION-001
+    phase4e_conclusion: logistic_regression
+  cardiovascular_disease:
+    primary_candidate: null
+    candidates:
+      - LR-CVD-001
+      - DT-CVD-001
+    phase4e_conclusion: no_clear_winner
+    limitation: "Small held-out test sample (n≈61); uncertainty documented; no clinical validation."
+
+models:
+  - model_id: LR-DIABETES-001
+    algorithm: logistic_regression
+    disease: diabetes
+    training_phase: "4C"
+  - model_id: LR-HYPERTENSION-001
+    algorithm: logistic_regression
+    disease: hypertension
+    training_phase: "4C"
+  - model_id: LR-CVD-001
+    algorithm: logistic_regression
+    disease: cardiovascular_disease
+    training_phase: "4C"
+  - model_id: DT-DIABETES-001
+    algorithm: decision_tree
+    disease: diabetes
+    training_phase: "4D"
+  - model_id: DT-HYPERTENSION-001
+    algorithm: decision_tree
+    disease: hypertension
+    training_phase: "4D"
+  - model_id: DT-CVD-001
+    algorithm: decision_tree
+    disease: cardiovascular_disease
+    training_phase: "4D"
+
+research_boundary:
+  all_models_are_research: true
+  production_ready: false
+  clinically_validated: false
