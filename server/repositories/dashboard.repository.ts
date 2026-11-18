@@ -13,7 +13,7 @@ export async function listScopedFacilities(facilityIds: string[]): Promise<Scope
       code: true,
       name: true,
       districtId: true,
-      district: { select: { provinceId: true } },
+      district: { select: { code: true, name: true, provinceId: true } },
     },
   });
   return rows.map((row) => ({
@@ -21,6 +21,8 @@ export async function listScopedFacilities(facilityIds: string[]): Promise<Scope
     code: row.code,
     name: row.name,
     districtId: row.districtId,
+    districtCode: row.district.code,
+    districtName: row.district.name,
     provinceId: row.district.provinceId,
   }));
 }

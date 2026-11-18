@@ -140,29 +140,12 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
     <section id="prediction-lab" className="grid gap-4 rounded-3xl border border-border bg-white p-5" aria-labelledby="prediction-lab-heading">
       <div>
         <h2 id="prediction-lab-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">
-          AI Prediction Lab
+          Prediction Lab
         </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/75">
-          Demonstrate live inference with a registered research model. Choose a disease and model, load a prepared research
-          evaluation sample or type a complete feature vector, then run the prediction. AfriCare calls the model service from
-          the server only. This is not a patient chart assessment and does not save a clinical risk record.
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/75">
+          Choose a disease, load a prepared sample, run the model. The result is a research demonstration only — it is not saved to a patient chart.
         </p>
       </div>
-
-      <ol className="grid gap-2 text-sm text-foreground/80 sm:grid-cols-3">
-        <li className="rounded-2xl border border-border/80 bg-brand-muted/40 px-3 py-2">
-          <span className="font-medium text-brand">1. Choose</span>
-          <p className="mt-1">Pick diabetes, hypertension, or cardiovascular disease, then a registered model.</p>
-        </li>
-        <li className="rounded-2xl border border-border/80 bg-brand-muted/40 px-3 py-2">
-          <span className="font-medium text-brand">2. Enter features</span>
-          <p className="mt-1">Load a prepared research evaluation sample, or enter every required research feature. Missing values are not filled in.</p>
-        </li>
-        <li className="rounded-2xl border border-border/80 bg-brand-muted/40 px-3 py-2">
-          <span className="font-medium text-brand">3. Run prediction</span>
-          <p className="mt-1">Review the research demonstration result. It is not written to any patient record.</p>
-        </li>
-      </ol>
 
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="grid gap-1 text-sm">
@@ -178,7 +161,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
           </select>
         </label>
         <label className="grid gap-1 text-sm">
-          Registered model
+          Model
           <select
             className="rounded-lg border border-border px-3 py-2"
             value={selected.modelId}
@@ -193,12 +176,6 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
         </label>
       </div>
 
-      <p className="text-sm text-foreground/70">
-        Schema {selected.featureSchemaVersion}. {selected.features.length} research features required. Status{" "}
-        {selected.status.replaceAll("_", " ").toLowerCase()}. Fields come from this model’s registered schema — clinic chart
-        values are not substituted.
-      </p>
-
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -206,7 +183,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
           disabled={pending}
           onClick={() => void loadSample()}
         >
-          Load prepared research sample
+          Load sample
         </button>
         <button
           type="button"
@@ -214,7 +191,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
           disabled={pending}
           onClick={() => void predict()}
         >
-          {pending ? "Working…" : "Run research prediction"}
+          {pending ? "Working…" : "Run prediction"}
         </button>
       </div>
 
@@ -229,30 +206,30 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
         </p>
       ) : null}
 
-      <p className="text-sm text-foreground/70">
-        Each box keeps the research code the model expects. The label explains the research meaning. A survey or Cleveland
-        code is not a clinic measurement. Empty boxes are not filled with defaults.
-      </p>
-
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {selected.features.map((name) => {
-          const hint = researchFeatureHint(name);
-          return (
-            <label key={name} className="grid gap-1 text-sm">
-              <span className="font-medium">{researchFeatureLabel(name)}</span>
-              <span className="font-mono text-xs text-foreground/50">{name}</span>
-              {hint ? <span className="text-xs leading-snug text-foreground/60">{hint}</span> : null}
-              <input
-                className="rounded-lg border border-border px-3 py-2"
-                inputMode="decimal"
-                aria-label={researchFeatureLabel(name)}
-                value={values[name] ?? ""}
-                onChange={(event) => setValues((current) => ({ ...current, [name]: event.target.value }))}
-              />
-            </label>
-          );
-        })}
-      </div>
+      <details className="rounded-2xl border border-border/80 bg-brand-muted/20 p-3">
+        <summary className="cursor-pointer text-sm font-medium">
+          Research features ({selected.features.length}) — empty boxes are not filled with defaults
+        </summary>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {selected.features.map((name) => {
+            const hint = researchFeatureHint(name);
+            return (
+              <label key={name} className="grid gap-1 text-sm">
+                <span className="font-medium">{researchFeatureLabel(name)}</span>
+                <span className="font-mono text-xs text-foreground/50">{name}</span>
+                {hint ? <span className="text-xs leading-snug text-foreground/60">{hint}</span> : null}
+                <input
+                  className="rounded-lg border border-border px-3 py-2"
+                  inputMode="decimal"
+                  aria-label={researchFeatureLabel(name)}
+                  value={values[name] ?? ""}
+                  onChange={(event) => setValues((current) => ({ ...current, [name]: event.target.value }))}
+                />
+              </label>
+            );
+          })}
+        </div>
+      </details>
 
       {result ? (
         <article className="rounded-3xl border border-l-4 border-border border-l-brand bg-white p-5" aria-label="Research prediction">

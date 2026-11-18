@@ -13,6 +13,8 @@ AfriCare’s development seed creates six fictional clinics under Harare so mult
 
 The six-month `SYN6M` synthetic clinical dataset remains limited to `AFRI-DEMO-01`. Creating or re-seeding the other clinics does not reseed or relocate that dataset. See [SYNTHETIC_CLINIC_DATASET.md](./SYNTHETIC_CLINIC_DATASET.md).
 
+An optional companion batch (`SYNMC`) can add smaller synthetic volumes to clinics `02`–`06` without touching SYN6M or surveillance alerts. See [MULTI_CLINIC_SYNTHETIC_DATASET.md](./MULTI_CLINIC_SYNTHETIC_DATASET.md).
+
 ## Development user assignments
 
 Every development user has primary membership at `AFRI-DEMO-01`.
@@ -22,3 +24,12 @@ Every development user has primary membership at `AFRI-DEMO-01`.
 - Other development roles: primary clinic only
 
 Catalogue and assignment helpers live in `prisma/demo-facilities.ts` and are applied by `npm run db:seed`.
+
+## How to demonstrate multi-clinic scope
+
+1. Sign in as `admin@africare.local` or `publichealth@africare.local`. The sidebar should show **6 clinics** with AfriCare Demo Clinic as the primary.
+2. On Overview, leave **District** as “All assigned districts” to see pooled counts (SYN6M volume lives under Harare Central clinics).
+3. Set **District** to **Harare Central** and apply filters — visits and cases stay visible.
+4. Set **District** to **Harare East Demonstration** and apply filters — clinical and surveillance counts for that district are zero because SYN6M was never written there. That empty result is intentional scoping, not a missing feature.
+5. Sign in as `clinician@africare.local` to see only three clinics (`01`, `02`, `03`) and no surveillance menu.
+6. Sign in as `nurse@africare.local` to see a single clinic assignment.

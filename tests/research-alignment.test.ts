@@ -54,8 +54,10 @@ describe("research objective presentation", () => {
     expect(serialised).not.toContain("sha256");
   });
 
-  it("renders preparation, comparison, the feature block, and the validation boundary", () => {
+  it("renders a short lab-first page with evidence available but not dominating the first screen", () => {
     const html = renderToStaticMarkup(createElement(ResearchBriefView, { brief: loadResearchBrief() }));
+    expect(html).toContain("Try a research model");
+    expect(html).toContain("Held-out scores");
     expect(html).toContain("Dataset preparation");
     expect(html).toContain("CDC/BRFSS Diabetes Health Indicators");
     expect(html).toContain("BRFSS hypertension (HighBP target)");
@@ -69,7 +71,7 @@ describe("research objective presentation", () => {
     expect(html).toContain("HighBP");
     expect(html).toContain("Safe full mapping: no");
     expect(html).toContain("Local clinical validation in Zimbabwe has not been performed");
-    expect(html).toContain("public-health approval");
+    expect(html).toContain("Confusion matrices");
     expect(html).not.toContain(".joblib");
   });
 

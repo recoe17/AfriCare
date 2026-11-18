@@ -7,7 +7,7 @@ import {
   parseUtcDay,
   periodBounds,
 } from "@/lib/dashboard/period";
-import { resolveDashboardFacilities } from "@/lib/dashboard/scope";
+import { resolveDashboardFacilities, uniqueDistricts } from "@/lib/dashboard/scope";
 import { completenessNote } from "@/lib/dashboard/completeness";
 import { bucketByMonth } from "@/lib/dashboard/series";
 import { FEATURE_COMPATIBILITY } from "@/lib/risk/feature-compatibility";
@@ -95,7 +95,11 @@ export async function getDashboardReport(
         id: facility.id,
         code: facility.code,
         name: facility.name,
+        districtId: facility.districtId,
+        districtCode: facility.districtCode,
+        districtName: facility.districtName,
       })),
+      districts: uniqueDistricts(assigned),
       note: "AfriCare does not grant data outside a user's assigned facilities, including for system administrators.",
     },
     definitions: {

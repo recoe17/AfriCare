@@ -16,6 +16,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "db:seed:synthetic": "tsx prisma/synthetic-clinic.ts",
+    "db:seed:multi-clinic": "tsx prisma/multi-clinic.ts",
     "db:studio": "prisma studio"
   },
   "prisma": {

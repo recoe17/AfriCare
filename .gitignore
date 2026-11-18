@@ -79,3 +79,6 @@ docker/postgres-data/
 
 # Misc
 *.tsbuildinfo
+.venv-docx/
+~$*.docx
+docs/dissertation-figures/.mpl/

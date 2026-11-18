@@ -58,7 +58,13 @@ export function AppNav({
         </nav>
         <div className="mt-4 border-t border-white/15 pt-4">
           <p className="px-2 text-sm font-medium">{user.firstName} {user.lastName}</p>
-          <p className="px-2 text-xs text-white/60">{user.facilities[0]?.name ?? "Assigned clinics"}</p>
+          <p className="px-2 text-xs text-white/60">
+            {user.facilities.length === 0
+              ? "No clinic assigned"
+              : user.facilities.length === 1
+                ? user.facilities[0]?.name
+                : `${user.facilities.length} clinics · ${user.primaryFacility?.name ?? user.facilities[0]?.name}`}
+          </p>
           <div className="mt-3">
             <LogoutButton className="w-full border-white/20 bg-transparent text-white hover:bg-white/10" />
           </div>

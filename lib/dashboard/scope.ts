@@ -5,8 +5,30 @@ export type ScopedFacility = {
   code: string;
   name: string;
   districtId: string;
+  districtCode: string;
+  districtName: string;
   provinceId: string;
 };
+
+export type ScopedDistrict = {
+  id: string;
+  code: string;
+  name: string;
+};
+
+/** Distinct districts from the caller's assigned facilities, sorted by name. */
+export function uniqueDistricts(facilities: ScopedFacility[]): ScopedDistrict[] {
+  const byId = new Map<string, ScopedDistrict>();
+  for (const facility of facilities) {
+    if (byId.has(facility.districtId)) continue;
+    byId.set(facility.districtId, {
+      id: facility.districtId,
+      code: facility.districtCode,
+      name: facility.districtName,
+    });
+  }
+  return [...byId.values()].sort((left, right) => left.name.localeCompare(right.name));
+}
 
 export function resolveDashboardFacilities(
   facilities: ScopedFacility[],

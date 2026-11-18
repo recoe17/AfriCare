@@ -2,7 +2,7 @@
 
 These rows are synthetic development records for AfriCare Demo Clinic. They are not official Zimbabwean health data, not real patients, and not a confirmed outbreak.
 
-The plan covers 1 April 2026 through 30 September 2026 at facility `AFRI-DEMO-01` (AfriCare Demo Clinic, Harare Central). It does not write to any other clinic. Additional demonstration clinics (`AFRI-DEMO-02` through `AFRI-DEMO-06`) are seeded separately for multi-facility demos; see [DEMO_FACILITIES.md](./DEMO_FACILITIES.md).
+The plan covers 1 April 2026 through 30 September 2026 at facility `AFRI-DEMO-01` (AfriCare Demo Clinic, Harare Central). It does not write to any other clinic. Additional demonstration clinics (`AFRI-DEMO-02` through `AFRI-DEMO-06`) are seeded separately for multi-facility demos; see [DEMO_FACILITIES.md](./DEMO_FACILITIES.md). Optional clinical volume on those clinics uses the separate `SYNMC` companion batch; see [MULTI_CLINIC_SYNTHETIC_DATASET.md](./MULTI_CLINIC_SYNTHETIC_DATASET.md).
 
 ## Insert or reset
 

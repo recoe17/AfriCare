@@ -14,7 +14,15 @@ type Report = {
     label: string;
     facilityCount: number;
     note: string;
-    facilities: Array<{ id: string; code: string; name: string }>;
+    facilities: Array<{
+      id: string;
+      code: string;
+      name: string;
+      districtId?: string;
+      districtCode?: string;
+      districtName?: string;
+    }>;
+    districts?: Array<{ id: string; code: string; name: string }>;
   };
   definitions: { zeroMeaning: string; counts: string; signalLabel: string };
   analytics?: {
@@ -112,10 +120,12 @@ function Stat({ title, value, scope, hint }: { title: string; value: number; sco
 export function DashboardHome({
   initial,
   facilities,
+  districts = [],
   canOpenResearch = false,
 }: {
   initial: Report;
-  facilities: Array<{ id: string; name: string }>;
+  facilities: Array<{ id: string; name: string; districtId?: string }>;
+  districts?: Array<{ id: string; code: string; name: string }>;
   canOpenResearch?: boolean;
 }) {
   const [report, setReport] = useState(initial);
@@ -123,15 +133,22 @@ export function DashboardHome({
   const [loading, setLoading] = useState(false);
   const [from, setFrom] = useState(initial.period.from);
   const [to, setTo] = useState(initial.period.to);
+  const [districtId, setDistrictId] = useState("");
   const [facilityId, setFacilityId] = useState("");
   const [disease, setDisease] = useState("");
   const [alertStatus, setAlertStatus] = useState("");
+
+  const districtOptions = districts.length > 0 ? districts : (initial.scope.districts ?? []);
+  const facilityOptions = districtId
+    ? facilities.filter((facility) => !facility.districtId || facility.districtId === districtId)
+    : facilities;
 
   async function onFilter(event: FormEvent) {
     event.preventDefault();
     setLoading(true);
     setError("");
     const params = new URLSearchParams({ from, to });
+    if (districtId) params.set("districtId", districtId);
     if (facilityId) params.set("facilityId", facilityId);
     if (disease) params.set("disease", disease);
     if (alertStatus) params.set("alertStatus", alertStatus);
@@ -146,6 +163,7 @@ export function DashboardHome({
   }
 
   const exportParams = new URLSearchParams({ from: report.period.from, to: report.period.to });
+  if (districtId) exportParams.set("districtId", districtId);
   if (facilityId) exportParams.set("facilityId", facilityId);
   const hasSections = Boolean(report.executive || report.clinical || report.ncd || report.surveillance);
   const visits = report.clinical?.encounters?.recordedInPeriod ?? report.executive?.encounters?.recordedInPeriod;
@@ -203,7 +221,7 @@ export function DashboardHome({
       </section>
 
       <form onSubmit={onFilter} className="grid gap-3 rounded-3xl border border-border bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-3">
-        <p className="text-sm font-medium sm:col-span-2 lg:col-span-3">Dates, clinic, and surveillance filters</p>
+        <p className="text-sm font-medium sm:col-span-2 lg:col-span-3">Dates, district, clinic, and surveillance filters</p>
         <label className="grid gap-1 text-sm">
           From
           <input className="rounded-lg border border-border px-3 py-2" type="date" value={from} onChange={(event) => setFrom(event.target.value)} required />
@@ -213,10 +231,34 @@ export function DashboardHome({
           <input className="rounded-lg border border-border px-3 py-2" type="date" value={to} onChange={(event) => setTo(event.target.value)} required />
         </label>
         <label className="grid gap-1 text-sm">
+          District
+          <select
+            className="rounded-lg border border-border px-3 py-2"
+            value={districtId}
+            onChange={(event) => {
+              const nextDistrict = event.target.value;
+              setDistrictId(nextDistrict);
+              if (nextDistrict && facilityId) {
+                const selected = facilities.find((facility) => facility.id === facilityId);
+                if (selected?.districtId && selected.districtId !== nextDistrict) {
+                  setFacilityId("");
+                }
+              }
+            }}
+          >
+            <option value="">All assigned districts</option>
+            {districtOptions.map((district) => (
+              <option key={district.id} value={district.id}>
+                {district.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-1 text-sm">
           Facility
           <select className="rounded-lg border border-border px-3 py-2" value={facilityId} onChange={(event) => setFacilityId(event.target.value)}>
-            <option value="">Assigned facilities</option>
-            {facilities.map((facility) => (
+            <option value="">{districtId ? "Clinics in this district" : "Assigned facilities"}</option>
+            {facilityOptions.map((facility) => (
               <option key={facility.id} value={facility.id}>
                 {facility.name}
               </option>

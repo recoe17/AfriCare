@@ -159,13 +159,14 @@ describe("AI research prediction lab", () => {
   it("renders disease and model choices from the registered catalogue", () => {
     const catalogue = getLabCatalogue();
     const html = renderToStaticMarkup(createElement(PredictionLab, { catalogue }));
-    expect(html).toContain("AI Prediction Lab");
-    expect(html).toContain("Load prepared research sample");
-    expect(html).toContain("Run research prediction");
+    expect(html).toContain("Prediction Lab");
+    expect(html).toContain("Load sample");
+    expect(html).toContain("Run prediction");
+    expect(html).toContain("Research features");
     expect(html).toContain("LR-DIABETES-001");
     expect(html).toContain("HighBP");
     expect(html).toContain("not a clinic blood-pressure reading");
-    expect(html).toContain("Missing values are not filled in");
+    expect(html).toContain("empty boxes are not filled with defaults");
     expect(html).not.toContain("OpenAI");
   });
 });

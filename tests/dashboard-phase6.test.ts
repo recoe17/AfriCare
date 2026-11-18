@@ -9,7 +9,7 @@ import { GET as exportRoute } from "@/app/api/v1/dashboard/export/route";
 import { defaultDashboardPeriod, detectedDuringPeriod, inclusiveDayCount, overviewDashboardPeriod, parseUtcDay } from "@/lib/dashboard/period";
 import { bucketByMonth } from "@/lib/dashboard/series";
 import { completenessNote } from "@/lib/dashboard/completeness";
-import { resolveDashboardFacilities } from "@/lib/dashboard/scope";
+import { resolveDashboardFacilities, uniqueDistricts } from "@/lib/dashboard/scope";
 import { SESSION_COOKIE_NAME, PERMISSIONS } from "@/lib/auth/constants";
 import { hashPassword } from "@/lib/auth/password";
 import { createSessionToken } from "@/lib/auth/session";
@@ -20,7 +20,15 @@ import { bucketCaseMonths } from "@/server/repositories/dashboard.repository";
 describe("Phase 6 dashboard rules", () => {
   it("rejects an out-of-scope facility or district", () => {
     const facilities = [
-      { id: "fac-a", code: "A", name: "A", districtId: "dist-a", provinceId: "prov-a" },
+      {
+        id: "fac-a",
+        code: "A",
+        name: "A",
+        districtId: "dist-a",
+        districtCode: "HRE-CEN",
+        districtName: "Harare Central",
+        provinceId: "prov-a",
+      },
     ];
     expect(() => resolveDashboardFacilities(facilities, { facilityId: "fac-b" })).toThrow(DashboardServiceError);
     try {
@@ -29,6 +37,42 @@ describe("Phase 6 dashboard rules", () => {
       expect(error).toBeInstanceOf(DashboardServiceError);
       expect((error as DashboardServiceError).status).toBe(404);
     }
+  });
+
+  it("lists unique districts from assigned facilities for multi-clinic filters", () => {
+    const districts = uniqueDistricts([
+      {
+        id: "fac-1",
+        code: "AFRI-DEMO-01",
+        name: "AfriCare Demo Clinic",
+        districtId: "cen",
+        districtCode: "HRE-CEN",
+        districtName: "Harare Central",
+        provinceId: "har",
+      },
+      {
+        id: "fac-5",
+        code: "AFRI-DEMO-05",
+        name: "Riverside Demonstration Polyclinic",
+        districtId: "east",
+        districtCode: "HRE-EAST",
+        districtName: "Harare East Demonstration",
+        provinceId: "har",
+      },
+      {
+        id: "fac-2",
+        code: "AFRI-DEMO-02",
+        name: "AfriCare Second Clinic",
+        districtId: "cen",
+        districtCode: "HRE-CEN",
+        districtName: "Harare Central",
+        provinceId: "har",
+      },
+    ]);
+    expect(districts).toEqual([
+      { id: "cen", code: "HRE-CEN", name: "Harare Central" },
+      { id: "east", code: "HRE-EAST", name: "Harare East Demonstration" },
+    ]);
   });
 
   it("keeps an inclusive date span and excludes discarded cases from trends", () => {
@@ -93,13 +137,19 @@ describe("Phase 6 dashboard rules", () => {
           alerts: { ACTIVE: 0, ACKNOWLEDGED: 0, RESOLVED: 0, DISMISSED: 0, recent: [] },
         },
       },
-      facilities: [{ id: "fac", name: "AfriCare Demo Clinic" }],
+      facilities: [{ id: "fac", name: "AfriCare Demo Clinic", districtId: "cen" }],
+      districts: [
+        { id: "cen", code: "HRE-CEN", name: "Harare Central" },
+        { id: "east", code: "HRE-EAST", name: "Harare East Demonstration" },
+      ],
     }));
     expect(html).toContain("Test data only");
     expect(html).toContain("not official health statistics");
     expect(html).toContain("All time");
     expect(html).toContain("180 were registered in the selected dates");
     expect(html).toContain("Selected dates");
+    expect(html).toContain("District");
+    expect(html).toContain("Harare East Demonstration");
     expect(html).toContain("Cholera eligible");
     expect(html).toContain(">33<");
     expect(html).toContain(">36<");

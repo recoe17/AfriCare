@@ -35,23 +35,29 @@ function Evidence({ title, children }: { title: string; children: ReactNode }) {
 export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; children?: ReactNode }) {
   return (
     <div className="grid gap-8">
-        <header>
-        <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">AI research and risk assessment</p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">Research evidence</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-foreground/75">
-          The browser reads this page from AfriCare. It does not open model files and it does not call the model service. Training artefacts and held-out scores are separate from a result stored on a patient chart.
+      <header>
+        <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">AI research</p>
+        <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">Try a research model</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/75">
+          Run a live demonstration prediction, then open the held-out scores if you need the evidence. These models are not clinically validated for Zimbabwe.
         </p>
       </header>
+
       {children}
-      <MetricComparison rows={brief.heldOut} />
-      <section className="grid gap-4" aria-labelledby="comparison-heading">
-        <h2 id="comparison-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">Held-out comparison</h2>
-        <p className="max-w-3xl text-sm leading-relaxed text-foreground/75">
-          {brief.limitations.zimbabwe} Logistic regression is the further-development candidate for diabetes and hypertension. Cardiovascular disease has no clear winner because the held-out sample is small.
-        </p>
-        <div className="overflow-x-auto">
+
+      <section className="grid gap-4" aria-labelledby="scores-heading">
+        <div>
+          <h2 id="scores-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">
+            Held-out scores
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/75">
+            Saved test metrics only. Not a percentage of AfriCare patients and not Zimbabwean clinical validation.
+          </p>
+        </div>
+        <MetricComparison rows={brief.heldOut} />
+        <div className="overflow-x-auto rounded-3xl border border-border bg-white p-4">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <caption className="mb-2 text-left font-medium">Held-out test metrics at threshold {brief.threshold.toFixed(2)}</caption>
+            <caption className="mb-2 text-left font-medium">Test metrics at threshold {brief.threshold.toFixed(2)}</caption>
             <thead>
               <tr className="border-b border-border">
                 <th className="py-2">Model</th>
@@ -80,12 +86,27 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
             </tbody>
           </table>
         </div>
+        <ul className="grid gap-2 text-sm md:grid-cols-3">
+          {brief.recommendations.map((item) => (
+            <li key={item.disease} className="rounded-2xl border border-border bg-white px-4 py-3">
+              <p className="font-medium">{diseaseName(item.disease)}</p>
+              <p className="mt-1 text-foreground/75">{item.language}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Evidence title="Confusion matrices">
+        <p className="max-w-2xl text-sm text-foreground/75">
+          Saved confusion counts from held-out evaluation. Darker cells are larger counts. These are not live predictions.
+        </p>
         <div className="grid gap-3 md:grid-cols-2">
           {brief.heldOut.map((row) => (
             <article key={`${row.modelId}-matrix`} className="rounded-2xl border border-border bg-white p-4 text-sm">
               <h3 className="font-medium">{row.modelId}</h3>
-              <p className="mt-1 text-foreground/65">{row.label}. Test rows {count(row.nTest)}. Specificity {metric(row.specificity)}.</p>
-              <p className="mt-1 text-xs text-foreground/60">Held-out accuracy {metric(row.accuracy)}. The heatmap uses the saved confusion counts, not a live prediction. Darker cells are the larger counts in this model.</p>
+              <p className="mt-1 text-foreground/65">
+                {row.label}. Test rows {count(row.nTest)}. Held-out accuracy {metric(row.accuracy)}.
+              </p>
               <ConfusionHeatmap modelId={row.modelId} counts={row.confusion} />
               <table className="mt-3 w-full text-left text-sm">
                 <caption className="mb-2 text-left font-medium">Confusion matrix counts</caption>
@@ -112,20 +133,6 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
             </article>
           ))}
         </div>
-        <ul className="grid gap-2 text-sm">
-          {brief.recommendations.map((item) => (
-            <li key={item.disease} className="rounded-2xl border border-border bg-white px-4 py-3">
-              <p className="font-medium">{diseaseName(item.disease)}</p>
-              <p className="mt-1 text-foreground/75">{item.language}. {item.rationale}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <Evidence title="How the system is organised">
-        <p className="max-w-3xl text-sm leading-relaxed text-foreground/75">
-          Next.js keeps the session, the medical record, the surveillance rules, and the saved results in PostgreSQL. When a chart already contains every research feature, Next.js asks the FastAPI service to score that vector. Surveillance never calls the model service, and a risk result never becomes a cholera or typhoid case.
-        </p>
       </Evidence>
 
       <Evidence title="Dataset preparation">
@@ -173,7 +180,8 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
               ))}
             </ul>
             <p className="mt-3 text-sm text-foreground/75">
-              Split: {dataset.splitMethod.replaceAll("_", " ")}, seed {dataset.randomSeed}. Train {count(dataset.nTrain)}, validation {count(dataset.nValidation)}, test {count(dataset.nTest)}.
+              Split: {dataset.splitMethod.replaceAll("_", " ")}, seed {dataset.randomSeed}. Train {count(dataset.nTrain)},
+              validation {count(dataset.nValidation)}, test {count(dataset.nTest)}.
             </p>
             <p className="mt-2 text-sm text-foreground/75">
               Leakage control: {dataset.leakageExcluded.join(", ")} excluded. {dataset.leakageReason}
@@ -188,12 +196,9 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
         ))}
       </Evidence>
 
-      <Evidence title="Model training">
-        <p className="max-w-3xl text-sm leading-relaxed text-foreground/75">
-          Logistic regression estimates the probability of the positive class from the prepared features, then classifies it at the documented threshold of {brief.threshold.toFixed(2)}. A decision tree reaches the same threshold by splitting those features into branches. Neither algorithm was retrained for this page, and neither model file is sent to the browser.
-        </p>
+      <Evidence title="Registered models">
         <table className="w-full text-left text-sm">
-          <caption className="mb-2 text-left font-medium">Registered models</caption>
+          <caption className="mb-2 text-left font-medium">Training artefacts on this page</caption>
           <thead>
             <tr className="border-b border-border">
               <th className="py-2">Model</th>
@@ -215,12 +220,12 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
             ))}
           </tbody>
         </table>
-        <p className="text-sm text-foreground/70">Every registered model is marked not clinically validated. A model id on this table is a training artefact, not a prediction for a named patient.</p>
+        <p className="text-sm text-foreground/70">Every registered model is marked not clinically validated.</p>
       </Evidence>
 
       <Evidence title="Why an ordinary chart cannot be scored">
         <p className="max-w-3xl text-sm leading-relaxed text-foreground/75">
-          None of the three diseases has a safe mapping onto the full research feature list. A request on an ordinary chart stops with missing features. No value is invented, the model service is not called, and no assessment is saved.
+          An ordinary AfriCare chart does not contain the full research feature list. The request stops with missing features. No value is invented and nothing is saved.
         </p>
         {brief.compatibility.map((item) => (
           <article key={item.disease} className="rounded-3xl border border-border bg-white p-5">
@@ -239,12 +244,9 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
         ))}
       </Evidence>
 
-      <Evidence title="Software evaluation for the Zimbabwean setting">
+      <Evidence title="Limits for Zimbabwe">
         <p className="max-w-3xl text-sm leading-relaxed text-foreground/75">
-          Phase 7 checked that sign-in, facility scope, the clinical record, the missing-features stop, surveillance, and dashboard counts still work together. It also reloaded the registered models and compared held-out point metrics with the saved reports. That is software verification.
-        </p>
-        <p className="max-w-3xl text-sm leading-relaxed text-foreground/75">
-          Local clinical validation in Zimbabwe has not been performed. These models were trained on U.S. survey data and a small Cleveland heart-disease sample. The provisional cholera and typhoid thresholds require public-health approval before operational use. They are not official outbreak criteria, and a signal is not a confirmed outbreak.
+          Local clinical validation in Zimbabwe has not been performed. These models were trained on U.S. survey data and a small Cleveland heart-disease sample. {brief.limitations.zimbabwe}
         </p>
       </Evidence>
     </div>
