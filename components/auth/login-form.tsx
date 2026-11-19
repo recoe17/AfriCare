@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -16,7 +16,7 @@ export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [error, setError] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
+  const [pending, setPending] = useState(false);
 
   const {
     register,
@@ -26,6 +26,15 @@ export function LoginForm() {
   } = useForm<LoginFormValues>({
     defaultValues: { email: "", password: "" },
   });
+
+  useEffect(() => {
+    const ping = () => {
+      void fetch("/api/v1/warmup", { cache: "no-store" });
+    };
+    ping();
+    const timer = window.setInterval(ping, 4 * 60 * 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const onSubmit = handleSubmit((values) => {
     setError(null);
@@ -40,12 +49,16 @@ export function LoginForm() {
       return;
     }
 
-    startTransition(async () => {
+    void (async () => {
+      setPending(true);
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 20000);
       try {
         const response = await fetch("/api/v1/auth/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(parsed.data),
+          signal: controller.signal,
         });
         const data = (await response.json()) as { message?: string };
         if (!response.ok) {
@@ -55,10 +68,17 @@ export function LoginForm() {
         const next = searchParams.get("next");
         router.replace(next && next.startsWith("/") ? next : "/dashboard");
         router.refresh();
-      } catch {
-        setError("Unable to sign in. Please try again.");
+      } catch (caught) {
+        if (caught instanceof DOMException && caught.name === "AbortError") {
+          setError("Sign-in is taking too long. Wait a few seconds and try again.");
+        } else {
+          setError("Unable to sign in. Please try again.");
+        }
+      } finally {
+        window.clearTimeout(timer);
+        setPending(false);
       }
-    });
+    })();
   });
 
   return (

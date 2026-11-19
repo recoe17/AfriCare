@@ -109,17 +109,19 @@ export async function getDashboardReport(
     },
   };
 
-  const executive = showExecutive(user)
-    ? await executiveSection(user, facilityIds, facilities, districtIds, provinceIds, range, dateRange)
-    : null;
-  const clinical = clinicalAllowed(user)
-    ? await clinicalSection(user, facilityIds, facilities, range, dateRange)
-    : null;
-  const ncd = has(user, PERMISSIONS.RISK_ASSESSMENT_READ) ? await ncdSection(facilityIds, range) : null;
-  const surveillance = has(user, PERMISSIONS.SURVEILLANCE_READ)
-    ? await surveillanceSection(facilityIds, districtIds, provinceIds, dateRange, range, query)
-    : null;
-  const analytics = await analyticsSection(user, facilityIds, range, dateRange);
+  const [executive, clinical, ncd, surveillance, analytics] = await Promise.all([
+    showExecutive(user)
+      ? executiveSection(user, facilityIds, facilities, districtIds, provinceIds, range, dateRange)
+      : Promise.resolve(null),
+    clinicalAllowed(user)
+      ? clinicalSection(user, facilityIds, facilities, range, dateRange)
+      : Promise.resolve(null),
+    has(user, PERMISSIONS.RISK_ASSESSMENT_READ) ? ncdSection(facilityIds, range) : Promise.resolve(null),
+    has(user, PERMISSIONS.SURVEILLANCE_READ)
+      ? surveillanceSection(facilityIds, districtIds, provinceIds, dateRange, range, query)
+      : Promise.resolve(null),
+    analyticsSection(user, facilityIds, range, dateRange),
+  ]);
 
   const report = {
     ...base,

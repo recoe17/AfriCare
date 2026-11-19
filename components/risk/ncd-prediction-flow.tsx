@@ -1,7 +1,7 @@
 const STEPS = [
   {
-    title: "Working demo is on AI research",
-    body: "To show a model actually scoring, open AI research, load a prepared sample, and run prediction. That uses the trained research models.",
+    title: "Score Tendai DemoChart, or use Prediction lab",
+    body: "Open the patient named Tendai DemoChart (MRN DEMO-CHART-001), choose diabetes or hypertension, and run risk assessment. Prediction lab also scores a prepared sample.",
   },
   {
     title: "This chart does not invent survey answers",

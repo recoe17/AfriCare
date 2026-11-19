@@ -56,7 +56,7 @@ describe("research objective presentation", () => {
 
   it("renders a short lab-first page with evidence available but not dominating the first screen", () => {
     const html = renderToStaticMarkup(createElement(ResearchBriefView, { brief: loadResearchBrief() }));
-    expect(html).toContain("Try a research model");
+    expect(html).toContain("Load a sample and run a model");
     expect(html).toContain("Held-out scores");
     expect(html).toContain("Dataset preparation");
     expect(html).toContain("CDC/BRFSS Diabetes Health Indicators");

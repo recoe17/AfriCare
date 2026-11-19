@@ -75,7 +75,10 @@ function stringList(value: unknown) {
   return value as string[];
 }
 
+let cachedCatalogue: LabModel[] | null = null;
+
 export function getLabCatalogue(): LabModel[] {
+  if (cachedCatalogue) return cachedCatalogue;
   let parsed: unknown;
   try {
     parsed = readMlJson("ml", "models", "model_registry.json");
@@ -84,7 +87,7 @@ export function getLabCatalogue(): LabModel[] {
   }
   const models = record(parsed).models;
   if (!Array.isArray(models)) throw new ResearchLabError(LOAD_ERROR, 500, "RESEARCH_LAB_UNAVAILABLE");
-  return models.map((item) => {
+  cachedCatalogue = models.map((item) => {
     const model = record(item);
     const modelId = String(model.model_id ?? "");
     if (!isRegisteredModelId(modelId)) throw new ResearchLabError(LOAD_ERROR, 500, "RESEARCH_LAB_UNAVAILABLE");
@@ -110,6 +113,7 @@ export function getLabCatalogue(): LabModel[] {
       status: meta.status,
     };
   });
+  return cachedCatalogue;
 }
 
 export function assertResearchLabPermission(permissions: readonly string[]) {

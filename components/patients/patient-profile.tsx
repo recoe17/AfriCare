@@ -392,6 +392,7 @@ export function PatientProfile({
         canCreate={canCreateRisk}
         patientActive={patient.isActive}
         canReadEncounters={canReadEncounters}
+        identifierValues={patient.identifiers.map((item) => item.identifierValue)}
       />
     </div>
   );

@@ -189,7 +189,7 @@ export function DashboardHome({
           </Link>
           {canOpenResearch ? (
             <Link href="/research" className="rounded-full border border-border bg-white px-4 py-2 text-sm font-medium">
-              AI research
+              Prediction lab
             </Link>
           ) : null}
           {report.surveillance ? (

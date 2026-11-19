@@ -45,7 +45,7 @@ const COUNT_NOTE =
 const UNSUPPORTED_MESSAGE: Record<"phi" | "sql" | "prediction" | "conclusion" | "unknown", string> = {
   phi: "Ask AfriCare does not look up individual patients, names, or identifier values.",
   sql: "Ask AfriCare does not run a query you type. Choose one of the listed questions.",
-  prediction: "Risk scores are not produced here. A chart that is missing research features is not scored, and research predictions stay in AI research.",
+  prediction: "Risk scores are not produced here. A chart that is missing research features is not scored, and research predictions stay in Prediction lab.",
   conclusion: "This assistant counts stored rows. It does not decide that people are well, that an outbreak is confirmed, or that the records are complete.",
   unknown: "Ask AfriCare answers a fixed list of count questions. Try one of the examples.",
 };

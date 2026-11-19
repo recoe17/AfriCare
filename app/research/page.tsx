@@ -8,6 +8,8 @@ import { requireCurrentUser } from "@/lib/auth/current-user";
 import { loadResearchBrief } from "@/server/research/brief";
 import { getLabCatalogue } from "@/server/research/lab";
 
+export const preferredRegion = "fra1";
+
 export default async function ResearchPage() {
   let user;
   try {

@@ -8,6 +8,7 @@
 import type { RiskDisease, Sex } from "@prisma/client";
 
 import { ageYearsAt, brfssAgeBucket } from "@/lib/risk/age";
+import { demoResearchFeaturesFor, isDemoScorableChart } from "@/lib/risk/demo-scorable-chart";
 import {
   MODEL_META,
   RESEARCH_FEATURES,
@@ -69,7 +70,7 @@ async function loadClinicalContext(patientId: string, assessedAt: Date) {
   const [patient, vitals, labs, diagnoses] = await Promise.all([
     prisma.patient.findUnique({
       where: { id: patientId },
-      select: { id: true, dateOfBirth: true, sex: true },
+      select: { id: true, dateOfBirth: true, sex: true, identifiers: { select: { identifierValue: true } } },
     }),
     prisma.vitalSign.findMany({
       where: {
@@ -138,6 +139,32 @@ export async function extractFeaturesForModel(
   }
 
   const years = ageYearsAt(ctx.patient.dateOfBirth, assessedAt);
+  if (isDemoScorableChart(ctx.patient.identifiers.map((item) => item.identifierValue))) {
+    const snapshot = demoResearchFeaturesFor(meta.mlDisease);
+    if (!snapshot) {
+      return {
+        modelId,
+        disease: meta.disease,
+        features: null,
+        traces: [{ feature: "*", status: "MISSING", reason: "Demonstration snapshot incomplete" }],
+        missingFeatures: [...required],
+      };
+    }
+    return {
+      modelId,
+      disease: meta.disease,
+      features: snapshot,
+      traces: required.map((feature) => ({
+        feature,
+        status: "AVAILABLE" as const,
+        value: snapshot[feature] as number,
+        source: "DEMO-CHART-001",
+        reason:
+          "Prepared research-coded snapshot on the demonstration chart. Not derived from Zimbabwe clinic observations.",
+      })),
+      missingFeatures: [],
+    };
+  }
   const bmiVital = latestVitalWith(ctx.vitals, (v) => v.bmi != null || (v.heightCm != null && v.weightKg != null));
   const bmi =
     decimalToNumber(bmiVital?.bmi) ??

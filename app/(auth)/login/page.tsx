@@ -7,8 +7,8 @@ import { ActivityChart } from "@/components/charts/activity-chart";
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto grid min-h-screen w-full max-w-6xl items-center gap-10 px-6 py-10 lg:grid-cols-2">
-      <section className="rise hidden flex-col gap-8 lg:flex">
+    <main className="relative mx-auto grid min-h-screen w-full max-w-6xl items-center gap-10 px-6 py-10 lg:grid-cols-2">
+      <section className="rise pointer-events-none hidden flex-col gap-8 lg:flex">
         <Logo />
         <div>
           <h1 className="font-[family-name:var(--font-display)] text-5xl leading-tight font-semibold">
@@ -29,7 +29,7 @@ export default function LoginPage() {
         />
       </section>
 
-      <section className="rise mx-auto w-full max-w-md rounded-[2rem] border border-border bg-white/90 p-8 shadow-sm">
+      <section className="rise relative z-20 mx-auto w-full max-w-md rounded-[2rem] border border-border bg-white/90 p-8 shadow-sm">
         <Link href="/" className="mb-8 inline-flex lg:hidden">
           <Logo />
         </Link>

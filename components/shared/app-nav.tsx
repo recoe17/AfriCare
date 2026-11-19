@@ -28,7 +28,7 @@ export function AppNav({
     { href: "/assistant", id: "assistant" as const, label: "Ask AfriCare" },
     ...(canReviewQuality ? [{ href: "/data-quality", id: "data-quality" as const, label: "Data quality" }] : []),
     ...(canReadPatients ? [{ href: "/patients", id: "patients" as const, label: "Medical records" }] : []),
-    ...(showResearch ? [{ href: "/research", id: "research" as const, label: "AI research" }] : []),
+    ...(showResearch ? [{ href: "/research", id: "research" as const, label: "Prediction lab" }] : []),
     ...(canReadSurveillance ? [{ href: "/surveillance", id: "surveillance" as const, label: "Surveillance" }] : []),
   ];
   const linkClass = (active: boolean, dark: boolean) =>

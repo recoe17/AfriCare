@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, useTransition, type FormEvent
 
 import { RiskAssessmentResults, type RiskAssessmentView } from "@/components/risk/risk-assessment-results";
 import { NcdPredictionFlow } from "@/components/risk/ncd-prediction-flow";
+import { DEMO_SCORABLE_MRN, isDemoScorableChart } from "@/lib/risk/demo-scorable-chart";
 import {
   CLINICAL_DISCLAIMER,
   CVD_CANDIDATE_NOTE,
@@ -43,13 +44,16 @@ export function PatientRiskSection({
   canCreate,
   patientActive,
   canReadEncounters,
+  identifierValues = [],
 }: {
   patientId: string;
   canRead: boolean;
   canCreate: boolean;
   patientActive: boolean;
   canReadEncounters: boolean;
+  identifierValues?: string[];
 }) {
+  const scorableDemo = isDemoScorableChart(identifierValues);
   const [diseases, setDiseases] = useState<RiskDiseaseId[]>([]);
   const [cvdModels, setCvdModels] = useState<string[]>([]);
   const [encounterId, setEncounterId] = useState("");
@@ -181,8 +185,9 @@ export function PatientRiskSection({
       <div>
         <h3 className="text-lg font-medium">Risk assessment</h3>
         <p className="mt-1 text-sm text-foreground/70">
-          This tries to map the chart onto the research models. For a prediction that always completes in the demo, use
-          AI research. This is not a diagnosis.
+          {scorableDemo
+            ? `This demonstration chart (${DEMO_SCORABLE_MRN}) has a complete research-coded snapshot. Choose diabetes or hypertension and run the assessment. Cardiovascular disease needs an explicit model. This is not a diagnosis.`
+            : "Ordinary charts stop when US survey fields are missing. Open Tendai DemoChart (DEMO-CHART-001) to score a chart, or use Prediction lab. This is not a diagnosis."}
         </p>
       </div>
 
@@ -191,7 +196,7 @@ export function PatientRiskSection({
       </p>
       <p className="text-sm">
         <Link href="/research" className="text-brand underline">
-          Research preparation and held-out comparison
+          Open Prediction lab
         </Link>
       </p>
 

@@ -6,6 +6,7 @@ import { loginRequestSchema } from "@/lib/validation/auth";
 import { AuthError, loginWithPassword } from "@/server/services/auth.service";
 
 export const dynamic = "force-dynamic";
+export const preferredRegion = "fra1";
 
 function requestMeta(request: Request) {
   return {

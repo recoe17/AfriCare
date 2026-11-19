@@ -207,7 +207,10 @@ function loadHeldOut(models: ResearchModel[]): HeldOutResult[] {
   });
 }
 
+let cachedBrief: ResearchBrief | null = null;
+
 export function loadResearchBrief(): ResearchBrief {
+  if (cachedBrief) return cachedBrief;
   const summary = record(readJson(["ml", "reports", "evaluation", "phase4e_summary.json"]));
   const limitations = record(summary.limitations);
   const recommendations = record(summary.candidate_recommendations);
@@ -224,7 +227,7 @@ export function loadResearchBrief(): ResearchBrief {
     };
   });
   if (summary.models_retrained !== false) throw new Error(LOAD_ERROR);
-  return {
+  cachedBrief = {
     datasets,
     models,
     heldOut,
@@ -238,4 +241,5 @@ export function loadResearchBrief(): ResearchBrief {
     },
     compatibility: FEATURE_COMPATIBILITY,
   };
+  return cachedBrief;
 }

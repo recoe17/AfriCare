@@ -6,6 +6,7 @@ import { verifySessionToken } from "@/lib/auth/session";
 function isPublicPath(pathname: string): boolean {
   if (pathname === "/" || pathname === "/login") return true;
   if (pathname === "/api/v1/health") return true;
+  if (pathname === "/api/v1/warmup") return true;
   if (pathname === "/api/v1/auth/login") return true;
   if (pathname === "/api/v1/auth/logout") return true;
   return false;

@@ -36,12 +36,14 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
   return (
     <div className="grid gap-8">
       <header>
-        <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">AI research</p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">Try a research model</h1>
+        <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">Prediction lab</p>
+        <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
+          Load a sample and run a model
+        </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/75">
-          This is the working prediction demo. Choose diabetes, hypertension, or heart disease, load a prepared sample,
-          and run logistic regression or a decision tree. Then open the held-out scores. These models were trained on
-          public survey/clinic datasets, not AfriCare patients, and they are not clinically validated for Zimbabwe.
+          Choose diabetes, hypertension, or heart disease, load a prepared sample, and run logistic regression or a
+          decision tree. Held-out scores below are from the public training datasets, not AfriCare patients. These
+          models are not clinically validated for Zimbabwe.
         </p>
       </header>
 
