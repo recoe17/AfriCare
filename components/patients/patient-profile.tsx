@@ -15,6 +15,7 @@ import { PatientMedicationList } from "@/components/clinical/medication-ui";
 import { PatientAllergySection } from "@/components/clinical/allergy-ui";
 import { PatientLaboratoryList } from "@/components/clinical/laboratory-ui";
 import { PatientRiskSection } from "@/components/risk/patient-risk-section";
+import { DEMO_SCORABLE_MRN, isDemoScorableChart } from "@/lib/risk/demo-scorable-chart";
 
 type PatientDetail = {
   id: string;
@@ -211,6 +212,15 @@ export function PatientProfile({
           </div>
         ) : null}
       </div>
+
+      {isDemoScorableChart(patient.identifiers.map((item) => item.identifierValue)) ? (
+        <a
+          href="#risk-assessment"
+          className="block rounded-2xl bg-[#08382b] px-4 py-3 text-sm font-medium text-white"
+        >
+          This is Tendai DemoChart ({DEMO_SCORABLE_MRN}). Jump to risk assessment to score diabetes.
+        </a>
+      ) : null}
 
       {error ? (
         <div

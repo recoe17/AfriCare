@@ -5,7 +5,6 @@ import { useState, type FormEvent } from "react";
 
 import { CompletenessSummary, MonthlyActivity, RankedBars, seriesColors, StatusSplit } from "@/components/charts/analytics";
 import { diseasePresentationLabel } from "@/lib/presentation/disease-label";
-import { NcdPredictionFlow } from "@/components/risk/ncd-prediction-flow";
 
 type Report = {
   period: { from: string; to: string; timezone: string; inclusiveDays: number };
@@ -121,12 +120,10 @@ export function DashboardHome({
   initial,
   facilities,
   districts = [],
-  canOpenResearch = false,
 }: {
   initial: Report;
   facilities: Array<{ id: string; name: string; districtId?: string }>;
   districts?: Array<{ id: string; code: string; name: string }>;
-  canOpenResearch?: boolean;
 }) {
   const [report, setReport] = useState(initial);
   const [error, setError] = useState("");
@@ -174,29 +171,11 @@ export function DashboardHome({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">Your clinics</p>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">What needs attention</h1>
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">Overview</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/75">
-            Test data only. {prettyDate(report.period.from)} to {prettyDate(report.period.to)}. Counts are synthetic demonstration records for{" "}
-            {report.scope.facilities.map((facility) => facility.name).join(", ") || "your assigned clinics"}. They are not official health statistics. A zero means nothing was recorded in these dates.
+            Use the numbered steps above. Test data only. {prettyDate(report.period.from)} to {prettyDate(report.period.to)} for{" "}
+            {report.scope.facilities.map((facility) => facility.name).join(", ") || "your assigned clinics"}. They are not official health statistics.
           </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link href="/assistant" className="rounded-full bg-[#08382b] px-4 py-2 text-sm font-medium text-white">
-            Ask AfriCare
-          </Link>
-          <Link href="/patients" className="rounded-full border border-border bg-white px-4 py-2 text-sm font-medium">
-            Medical records
-          </Link>
-          {canOpenResearch ? (
-            <Link href="/research" className="rounded-full border border-border bg-white px-4 py-2 text-sm font-medium">
-              Prediction lab
-            </Link>
-          ) : null}
-          {report.surveillance ? (
-            <Link href="/surveillance" className="rounded-full border border-border bg-white px-4 py-2 text-sm font-medium">
-              Review signals
-            </Link>
-          ) : null}
         </div>
       </div>
 
@@ -462,12 +441,6 @@ export function DashboardHome({
             empty="No saved estimates in these dates."
             rows={report.ncd.byDisease.map((row) => ({ label: plainDisease(row.disease), value: row.assessmentCount }))}
           />
-          <details className="rounded-2xl border border-border bg-white/80 p-4">
-            <summary className="cursor-pointer text-sm font-medium">How a prediction is produced</summary>
-            <div className="mt-4">
-              <NcdPredictionFlow />
-            </div>
-          </details>
         </section>
       ) : null}
 

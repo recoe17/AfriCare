@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { DashboardHome } from "@/components/dashboard/dashboard-home";
 import { AppShell } from "@/components/shared/app-shell";
 import { requireCurrentUser } from "@/lib/auth/current-user";
-import { canReadResearch } from "@/lib/research/access";
 import { getDashboardReport } from "@/server/services/dashboard.service";
 
 export const preferredRegion = "fra1";
@@ -33,7 +32,6 @@ export default async function DashboardPage() {
           districtId: facility.districtId,
         }))}
         districts={report.scope.districts ?? []}
-        canOpenResearch={canReadResearch(user.permissions)}
       />
     </AppShell>
   );

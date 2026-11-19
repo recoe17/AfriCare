@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 
 import { RiskAssessmentResults, type RiskAssessmentView } from "@/components/risk/risk-assessment-results";
-import { NcdPredictionFlow } from "@/components/risk/ncd-prediction-flow";
 import { DEMO_SCORABLE_MRN, isDemoScorableChart } from "@/lib/risk/demo-scorable-chart";
 import {
   CLINICAL_DISCLAIMER,
@@ -54,7 +53,7 @@ export function PatientRiskSection({
   identifierValues?: string[];
 }) {
   const scorableDemo = isDemoScorableChart(identifierValues);
-  const [diseases, setDiseases] = useState<RiskDiseaseId[]>([]);
+  const [diseases, setDiseases] = useState<RiskDiseaseId[]>(scorableDemo ? ["DIABETES"] : []);
   const [cvdModels, setCvdModels] = useState<string[]>([]);
   const [encounterId, setEncounterId] = useState("");
   const [encounters, setEncounters] = useState<EncounterOption[]>([]);
@@ -186,21 +185,25 @@ export function PatientRiskSection({
         <h3 className="text-lg font-medium">Risk assessment</h3>
         <p className="mt-1 text-sm text-foreground/70">
           {scorableDemo
-            ? `This demonstration chart (${DEMO_SCORABLE_MRN}) has a complete research-coded snapshot. Choose diabetes or hypertension and run the assessment. Cardiovascular disease needs an explicit model. This is not a diagnosis.`
-            : "Ordinary charts stop when US survey fields are missing. Open Tendai DemoChart (DEMO-CHART-001) to score a chart, or use Prediction lab. This is not a diagnosis."}
+            ? "Diabetes is already selected. Press Run risk assessment. This is demonstration data, not a diagnosis."
+            : "This ordinary chart cannot be scored. The models need US survey fields AfriCare does not store. Use Tendai DemoChart or Prediction lab instead."}
         </p>
       </div>
 
-      <p className="rounded-lg border border-border bg-white px-3 py-2 text-sm" role="note">
-        {CLINICAL_DISCLAIMER}
-      </p>
-      <p className="text-sm">
-        <Link href="/research" className="text-brand underline">
-          Open Prediction lab
-        </Link>
-      </p>
-
-      <NcdPredictionFlow />
+      {scorableDemo ? (
+        <p className="rounded-lg border border-border bg-white px-3 py-2 text-sm" role="note">
+          {CLINICAL_DISCLAIMER}
+        </p>
+      ) : (
+        <p className="flex flex-wrap gap-3 text-sm">
+          <Link href={`/patients?q=${DEMO_SCORABLE_MRN}`} className="rounded-full bg-[#08382b] px-4 py-2 font-medium text-white">
+            Open Tendai DemoChart
+          </Link>
+          <Link href="/research" className="rounded-full border border-border bg-white px-4 py-2 font-medium">
+            Open Prediction lab
+          </Link>
+        </p>
+      )}
 
       {error ? (
         <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">

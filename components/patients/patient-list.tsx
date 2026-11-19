@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, useTransition } from "react";
 
+import { DEMO_SCORABLE_MRN } from "@/lib/risk/demo-scorable-chart";
+
 type Facility = { id: string; code: string; name: string; isPrimary: boolean };
 
 type PatientListItem = {
@@ -193,20 +195,30 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
                 </td>
               </tr>
             ) : null}
-            {data?.items.map((patient) => (
-              <tr key={patient.id} className="border-b border-border/70 transition hover:bg-brand-muted/40 last:border-0">
+            {[...(data?.items ?? [])]
+              .sort((left, right) => Number(right.facilityMrn === DEMO_SCORABLE_MRN) - Number(left.facilityMrn === DEMO_SCORABLE_MRN))
+              .map((patient) => {
+              const scorable = patient.facilityMrn === DEMO_SCORABLE_MRN;
+              return (
+              <tr key={patient.id} className={`border-b border-border/70 transition last:border-0 ${scorable ? "bg-[#e8f6ee]" : "hover:bg-brand-muted/40"}`}>
                 <td className="px-4 py-3">
-                  <Link href={`/patients/${patient.id}`} className="font-medium text-brand hover:underline">
+                  <Link href={`/patients/${patient.id}#risk-assessment`} className="font-medium text-brand hover:underline">
                     {patient.surname}, {patient.firstName}
                     {patient.middleName ? ` ${patient.middleName}` : ""}
                   </Link>
+                  {scorable ? (
+                    <span className="ml-2 rounded-full bg-[#08382b] px-2 py-0.5 text-[11px] font-medium text-white">
+                      Score this chart
+                    </span>
+                  ) : null}
                 </td>
                 <td className="px-4 py-3 font-mono text-xs">{patient.facilityMrn ?? "—"}</td>
                 <td className="px-4 py-3">{patient.dateOfBirth}</td>
                 <td className="px-4 py-3">{patient.registeredFacility.name}</td>
                 <td className="px-4 py-3">{patient.isActive ? "Active" : "Inactive"}</td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>
