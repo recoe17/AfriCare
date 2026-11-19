@@ -114,5 +114,14 @@ describe("synthetic clinic seed safeguards", () => {
         DATABASE_URL: "postgresql://africare:secret@example.com:5432/africare",
       }),
     ).toThrow(/local development database/);
+
+    expect(() =>
+      assertSyntheticSeedAllowed({
+        CONFIRM_SYNTHETIC_SEED: "AFRI-DEMO-01",
+        CONFIRM_CLOUD_DEMO: "AFRI-DEMO-CLOUD",
+        NODE_ENV: "production",
+        DATABASE_URL: "postgresql://africare:secret@ep-demo-pooler.c-10.eu-central-1.aws.neon.tech/africare?sslmode=require",
+      }),
+    ).not.toThrow();
   });
 });

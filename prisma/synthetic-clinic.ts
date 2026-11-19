@@ -12,6 +12,7 @@ loadEnvFile(resolve(process.cwd(), ".env"));
 
 assertSyntheticSeedAllowed({
   CONFIRM_SYNTHETIC_SEED: process.env.CONFIRM_SYNTHETIC_SEED,
+  CONFIRM_CLOUD_DEMO: process.env.CONFIRM_CLOUD_DEMO,
   NODE_ENV: process.env.NODE_ENV,
   DATABASE_URL: process.env.DATABASE_URL,
 });

@@ -82,3 +82,4 @@ docker/postgres-data/
 .venv-docx/
 ~$*.docx
 docs/dissertation-figures/.mpl/
+.vercel

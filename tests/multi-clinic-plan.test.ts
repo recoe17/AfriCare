@@ -176,5 +176,14 @@ describe("multi-clinic seed safeguards", () => {
         DATABASE_URL: "postgresql://africare:secret@example.com:5432/africare",
       }),
     ).toThrow(/local development database/);
+
+    expect(() =>
+      assertMultiClinicSeedAllowed({
+        CONFIRM_MULTI_CLINIC_SEED: MULTI_CLINIC_CONFIRM,
+        CONFIRM_CLOUD_DEMO: "AFRI-DEMO-CLOUD",
+        NODE_ENV: "production",
+        DATABASE_URL: "postgresql://africare:secret@ep-demo-pooler.c-10.eu-central-1.aws.neon.tech/africare?sslmode=require",
+      }),
+    ).not.toThrow();
   });
 });

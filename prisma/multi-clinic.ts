@@ -12,6 +12,7 @@ loadEnvFile(resolve(process.cwd(), ".env"));
 
 assertMultiClinicSeedAllowed({
   CONFIRM_MULTI_CLINIC_SEED: process.env.CONFIRM_MULTI_CLINIC_SEED,
+  CONFIRM_CLOUD_DEMO: process.env.CONFIRM_CLOUD_DEMO,
   NODE_ENV: process.env.NODE_ENV,
   DATABASE_URL: process.env.DATABASE_URL,
 });
