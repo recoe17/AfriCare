@@ -181,7 +181,8 @@ export function PatientRiskSection({
       <div>
         <h3 className="text-lg font-medium">Risk assessment</h3>
         <p className="mt-1 text-sm text-foreground/70">
-          Model-estimated risk classification for decision support. This is not a diagnosis.
+          This tries to map the chart onto the research models. For a prediction that always completes in the demo, use
+          AI research. This is not a diagnosis.
         </p>
       </div>
 

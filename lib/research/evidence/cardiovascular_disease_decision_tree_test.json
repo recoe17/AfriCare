@@ -1,0 +1,357 @@
+{
+  "algorithm": "decision_tree",
+  "artifact": {
+    "metadata_dataset_id": "uci_heart_disease_cleveland",
+    "metadata_path": "models/decision_tree/cardiovascular_disease/metadata.json",
+    "metadata_phase": "4D",
+    "model_path": "models/decision_tree/cardiovascular_disease/model.joblib",
+    "model_version": "0.1.0-phase4d-baseline"
+  },
+  "calibration": {
+    "bin_counts": [
+      25,
+      0,
+      2,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      31
+    ],
+    "brier_score": 0.22643317373345184,
+    "clinical_note": "Descriptive research calibration only \u2014 not Zimbabwean clinical calibration.",
+    "mean_predicted_probability": [
+      0.016496384418007933,
+      0.23757852655625358,
+      0.3687943262411348,
+      0.538860103626943,
+      0.7780548628428929,
+      1.0
+    ],
+    "method": "uniform",
+    "n_bins": 10,
+    "observed_fraction_positive": [
+      0.16,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.7096774193548387
+    ]
+  },
+  "clinical_boundary": {
+    "disclaimer_code": "DECISION_SUPPORT_NOT_DIAGNOSIS",
+    "language": [
+      "model-estimated risk",
+      "predicted risk probability",
+      "risk classification",
+      "held-out test performance",
+      "classification performance"
+    ],
+    "not_a_diagnosis": true,
+    "output_type": "model_estimated_risk"
+  },
+  "confusion_matrix": {
+    "fn": 5,
+    "fp": 10,
+    "tn": 23,
+    "tp": 23
+  },
+  "cvd_limitations": {
+    "limited_generalizability": true,
+    "metric_instability_risk": "HIGH",
+    "no_zimbabwean_external_validation": true,
+    "note": "Cleveland CVD cohort is small; wide confidence intervals and unstable point estimates are expected. Do not overstate precision.",
+    "small_sample_size": true,
+    "test_rows": 61
+  },
+  "cvd_small_sample_warning": true,
+  "dataset_id": "uci_heart_disease_cleveland",
+  "dataset_version": "phase4b-prepared",
+  "deferred": [
+    "threshold_optimization",
+    "hyperparameter_tuning",
+    "zimbabwe_external_validation",
+    "fastapi_inference",
+    "nextjs_integration"
+  ],
+  "disclaimer_code": "DECISION_SUPPORT_NOT_DIAGNOSIS",
+  "disease": "cardiovascular_disease",
+  "evaluated_at_utc": "2026-10-10T11:12:46.689590+00:00",
+  "evaluation_phase": "4E",
+  "experiment_id": "DT-CVD-001",
+  "feature_schema_version": "0.1.0-research",
+  "interpretability": {
+    "features": [
+      {
+        "feature": "cat__thal_3.0",
+        "importance": 0.37327624726188613
+      },
+      {
+        "feature": "num__age",
+        "importance": 0.1652868918433638
+      },
+      {
+        "feature": "num__ca",
+        "importance": 0.09564083363433384
+      },
+      {
+        "feature": "num__oldpeak",
+        "importance": 0.07995886831594484
+      },
+      {
+        "feature": "num__chol",
+        "importance": 0.07554576834743285
+      },
+      {
+        "feature": "cat__cp_4.0",
+        "importance": 0.05412801064482038
+      },
+      {
+        "feature": "num__trestbps",
+        "importance": 0.04305632177459864
+      },
+      {
+        "feature": "cat__cp_1.0",
+        "importance": 0.040298609736007775
+      },
+      {
+        "feature": "cat__sex_1.0",
+        "importance": 0.03693923191710371
+      },
+      {
+        "feature": "cat__fbs_0.0",
+        "importance": 0.024884020104715725
+      },
+      {
+        "feature": "cat__exang_0.0",
+        "importance": 0.0109851964197923
+      },
+      {
+        "feature": "num__thalach",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__sex_0.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__cp_2.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__cp_3.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__fbs_1.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__restecg_0.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__restecg_1.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__restecg_2.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__exang_1.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__slope_1.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__slope_2.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__slope_3.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__thal_6.0",
+        "importance": 0.0
+      },
+      {
+        "feature": "cat__thal_7.0",
+        "importance": 0.0
+      }
+    ],
+    "method": "impurity_based_feature_importance",
+    "note": "Descriptive research interpretability only. Do not interpret as clinical causation. Feature names reflect post-preprocessing transformed columns where available."
+  },
+  "metrics": {
+    "accuracy": 0.7540983606557377,
+    "brier_score": 0.22643317373345184,
+    "f1": 0.7540983606557377,
+    "npv": 0.8214285714285714,
+    "pr_auc": 0.6745101025815373,
+    "precision": 0.696969696969697,
+    "recall": 0.8214285714285714,
+    "roc_auc": 0.7516233766233766,
+    "sensitivity": 0.8214285714285714,
+    "specificity": 0.696969696969697
+  },
+  "metrics_label": "HELD-OUT TEST EVALUATION",
+  "model_complexity": {
+    "actual_depth": 5,
+    "algorithm": "decision_tree",
+    "max_depth_param": 5,
+    "n_features_in_classifier": 25,
+    "n_leaves": 25,
+    "n_nodes": 49
+  },
+  "models_retrained": false,
+  "negative_count": 33,
+  "population_limitation": "UCI Cleveland historical clinical dataset (n\u2248303); small sample; not Zimbabwean.",
+  "positive_class_prevalence": 0.45901639344262296,
+  "positive_count": 28,
+  "pr_curve": {
+    "n_raw_points": 8,
+    "pr_auc": 0.6745101025815373,
+    "precision": [
+      0.45901639344262296,
+      0.4716981132075472,
+      0.6666666666666666,
+      0.7058823529411765,
+      0.696969696969697,
+      0.71875,
+      0.7096774193548387,
+      1.0
+    ],
+    "recall": [
+      1.0,
+      0.8928571428571429,
+      0.8571428571428571,
+      0.8571428571428571,
+      0.8214285714285714,
+      0.8214285714285714,
+      0.7857142857142857,
+      0.0
+    ],
+    "stored_points": 8,
+    "subsampled": false,
+    "thresholds": [
+      0.0,
+      0.02425938885001167,
+      0.23757852655625358,
+      0.3687943262411348,
+      0.538860103626943,
+      0.7780548628428929,
+      1.0
+    ]
+  },
+  "preprocessing_fitted_on_test": false,
+  "prisma_algorithm": "DECISION_TREE",
+  "prisma_disease": "CARDIOVASCULAR_DISEASE",
+  "reproducibility": {
+    "bootstrap_n_resamples": 1000,
+    "evaluation_config": "configs/evaluation/phase4e.yaml",
+    "random_state": 42,
+    "threshold": 0.5
+  },
+  "roc_curve": {
+    "fpr": [
+      0.0,
+      0.2727272727272727,
+      0.2727272727272727,
+      0.30303030303030304,
+      0.30303030303030304,
+      0.36363636363636365,
+      0.8484848484848485,
+      1.0
+    ],
+    "n_raw_points": 8,
+    "roc_auc": 0.7516233766233766,
+    "stored_points": 8,
+    "subsampled": false,
+    "thresholds": [
+      null,
+      1.0,
+      0.7780548628428929,
+      0.538860103626943,
+      0.3687943262411348,
+      0.23757852655625358,
+      0.02425938885001167,
+      0.0
+    ],
+    "tpr": [
+      0.0,
+      0.7857142857142857,
+      0.8214285714285714,
+      0.8214285714285714,
+      0.8571428571428571,
+      0.8571428571428571,
+      0.8928571428571429,
+      1.0
+    ]
+  },
+  "split": "held_out_test",
+  "target_definition": {
+    "dropped_rows": 0,
+    "negative_class": 0,
+    "negative_meaning": "angiographic disease absent (original num == 0)",
+    "negative_rule": "num == 0",
+    "not_a_clinical_diagnosis": true,
+    "positive_class": 1,
+    "positive_meaning": "angiographic disease present (original num in 1-4)",
+    "positive_rule": "num > 0",
+    "schema_id": "cvd_num_binary_v1",
+    "source_column": "num",
+    "terminology": "cardiovascular disease-related classification target",
+    "unknown_handling": "rows with missing num dropped"
+  },
+  "test_rows": 61,
+  "threshold": 0.5,
+  "threshold_optimized": false,
+  "uncertainty": {
+    "confidence_level": 0.95,
+    "intervals": {
+      "accuracy": {
+        "ci_high": 0.8688524590163934,
+        "ci_low": 0.639344262295082,
+        "estimate": 0.7540983606557377,
+        "n_valid_resamples": 1000
+      },
+      "recall": {
+        "ci_high": 0.9565217391304348,
+        "ci_low": 0.6666666666666666,
+        "estimate": 0.8214285714285714,
+        "n_valid_resamples": 1000
+      },
+      "roc_auc": {
+        "ci_high": 0.8648509959539369,
+        "ci_low": 0.6303040332512315,
+        "estimate": 0.7516233766233766,
+        "n_valid_resamples": 1000
+      },
+      "sensitivity": {
+        "ci_high": 0.9565217391304348,
+        "ci_low": 0.6666666666666666,
+        "estimate": 0.8214285714285714,
+        "n_valid_resamples": 1000
+      },
+      "specificity": {
+        "ci_high": 0.8500462962962962,
+        "ci_low": 0.5427472527472528,
+        "estimate": 0.696969696969697,
+        "n_valid_resamples": 1000
+      }
+    },
+    "method": "nonparametric_bootstrap",
+    "n_resamples": 1000,
+    "random_state": 42,
+    "sampled_from": "held_out_test_observations_only",
+    "used_for_tuning": false
+  },
+  "zimbabwe_limitation": "This evaluation is NOT external validation on Zimbabwean patients. Performance \u2260 Zimbabwean clinical validity."
+}

@@ -1,0 +1,23 @@
+{
+  "HighChol": 0.0,
+  "CholCheck": 1.0,
+  "BMI": 28.0,
+  "Smoker": 0.0,
+  "Stroke": 1.0,
+  "HeartDiseaseorAttack": 0.0,
+  "PhysActivity": 1.0,
+  "Fruits": 0.0,
+  "Veggies": 1.0,
+  "HvyAlcoholConsump": 0.0,
+  "AnyHealthcare": 1.0,
+  "NoDocbcCost": 0.0,
+  "GenHlth": 2.0,
+  "MentHlth": 0.0,
+  "PhysHlth": 0.0,
+  "DiffWalk": 0.0,
+  "Sex": 0.0,
+  "Age": 6.0,
+  "Education": 6.0,
+  "Income": 6.0,
+  "Diabetes_binary": 0.0
+}

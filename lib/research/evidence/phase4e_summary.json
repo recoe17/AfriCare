@@ -1,0 +1,72 @@
+{
+  "candidate_recommendations": {
+    "cardiovascular_disease": {
+      "algorithm": "no clear winner",
+      "language": "no clear winner",
+      "not_clinically_validated": true,
+      "rationale": "CVD Cleveland test set is small (n_test\u224861); metric estimates are unstable and must not be over-interpreted. Logistic Regression leads on a majority of primary discrimination/calibration metrics (ROC-AUC, PR-AUC, F1, Brier) with a non-trivial ROC-AUC gap. Because of small-sample uncertainty, CVD recommendation is forced to 'no clear winner' pending larger / local validation.",
+      "status": "inconclusive"
+    },
+    "diabetes": {
+      "algorithm": "logistic_regression",
+      "language": "logistic_regression is a candidate model for further development",
+      "not_clinically_validated": true,
+      "rationale": "Logistic Regression leads on a majority of primary discrimination/calibration metrics (ROC-AUC, PR-AUC, F1, Brier) with a non-trivial ROC-AUC gap.",
+      "status": "candidate_model_for_further_development"
+    },
+    "hypertension": {
+      "algorithm": "logistic_regression",
+      "language": "logistic_regression is a candidate model for further development",
+      "not_clinically_validated": true,
+      "rationale": "Logistic Regression leads on a majority of primary discrimination/calibration metrics (ROC-AUC, PR-AUC, F1, Brier) with a non-trivial ROC-AUC gap.",
+      "status": "candidate_model_for_further_development"
+    }
+  },
+  "comparison_reports": {
+    "cardiovascular_disease": "reports/evaluation/cardiovascular_disease_comparison.json",
+    "diabetes": "reports/evaluation/diabetes_comparison.json",
+    "hypertension": "reports/evaluation/hypertension_comparison.json"
+  },
+  "deferred": [
+    "threshold_optimization",
+    "hyperparameter_tuning",
+    "zimbabwe_external_validation",
+    "fastapi_inference",
+    "nextjs_integration"
+  ],
+  "diseases_evaluated": [
+    "diabetes",
+    "hypertension",
+    "cardiovascular_disease"
+  ],
+  "evaluated_at_utc": "2026-09-15T08:12:29.864774+00:00",
+  "evaluation_label": "HELD-OUT TEST EVALUATION",
+  "fastapi_inference": "NO",
+  "limitations": {
+    "cardiovascular_disease": "UCI Cleveland historical clinical dataset (n\u2248303); small sample; not Zimbabwean.",
+    "diabetes": "BRFSS-derived U.S. survey population; not Zimbabwean clinical data.",
+    "hypertension": "BRFSS-derived U.S. survey population (HighBP self-report); not Zimbabwean clinical data.",
+    "zimbabwe": "This evaluation is NOT external validation on Zimbabwean patients. Performance \u2260 Zimbabwean clinical validity."
+  },
+  "model_reports": {
+    "cardiovascular_disease": {
+      "decision_tree": "reports/evaluation/cardiovascular_disease_decision_tree_test.json",
+      "logistic_regression": "reports/evaluation/cardiovascular_disease_logistic_regression_test.json"
+    },
+    "diabetes": {
+      "decision_tree": "reports/evaluation/diabetes_decision_tree_test.json",
+      "logistic_regression": "reports/evaluation/diabetes_logistic_regression_test.json"
+    },
+    "hypertension": {
+      "decision_tree": "reports/evaluation/hypertension_decision_tree_test.json",
+      "logistic_regression": "reports/evaluation/hypertension_logistic_regression_test.json"
+    }
+  },
+  "models_retrained": false,
+  "nextjs_integration": "NO",
+  "phase": "4E",
+  "risk_records_created": "NONE",
+  "schema_changed": false,
+  "threshold": 0.5,
+  "threshold_optimization": "DEFERRED FUTURE EXPERIMENT"
+}

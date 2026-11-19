@@ -1,23 +1,15 @@
 const STEPS = [
   {
-    title: "Choose the disease",
-    body: "Diabetes and hypertension use logistic regression by default. Cardiovascular disease has no winner, so the clinician must choose LR-CVD-001, DT-CVD-001, or both.",
+    title: "Working demo is on AI research",
+    body: "To show a model actually scoring, open AI research, load a prepared sample, and run prediction. That uses the trained research models.",
   },
   {
-    title: "Read the chart on the server",
-    body: "Next.js builds the feature list from the record. Age, sex, and BMI can be used when they are actually recorded. Missing research questions are left missing.",
+    title: "This chart does not invent survey answers",
+    body: "Diabetes and hypertension models were trained on US BRFSS questions AfriCare does not collect. If those fields are missing here, the run stops. Nothing is guessed.",
   },
   {
-    title: "Stop if the model cannot be scored",
-    body: "The registered models need a full research feature set. An ordinary chart usually cannot supply it. The request then ends with a missing-features message, the model is not called, and nothing is saved.",
-  },
-  {
-    title: "Score only a complete vector",
-    body: "When every required feature is present, the server sends that vector to the FastAPI service. The browser never calls the model and never sends a probability of its own.",
-  },
-  {
-    title: "Store and show the estimate",
-    body: "The saved result names the model, the probability, and a low or high classification. It is decision support. It does not diagnose, prescribe, or create a surveillance case.",
+    title: "A saved result is decision support only",
+    body: "When a complete vector exists, the estimate is stored on the chart. It is not a diagnosis and not Zimbabwean clinical validation.",
   },
 ] as const;
 

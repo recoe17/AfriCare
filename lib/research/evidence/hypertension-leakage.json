@@ -1,0 +1,38 @@
+{
+  "dataset": "brfss2015_highbp_candidate",
+  "excluded_features": [
+    "HighBP"
+  ],
+  "findings": [
+    {
+      "dataset": "brfss2015_highbp_candidate",
+      "decision": "exclude",
+      "feature": "HighBP",
+      "leakage_type": "direct",
+      "reason": "Target column must never be used as a feature."
+    }
+  ],
+  "retained_features": [
+    "HighChol",
+    "CholCheck",
+    "BMI",
+    "Smoker",
+    "Stroke",
+    "HeartDiseaseorAttack",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "AnyHealthcare",
+    "NoDocbcCost",
+    "GenHlth",
+    "MentHlth",
+    "PhysHlth",
+    "DiffWalk",
+    "Sex",
+    "Age",
+    "Education",
+    "Income",
+    "Diabetes_binary"
+  ]
+}

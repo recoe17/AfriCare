@@ -1,0 +1,678 @@
+{
+  "approval_rationale": [
+    "Documented binary HighBP target in public BRFSS indicators table",
+    "Sufficient non-target predictors after excluding HighBP",
+    "Leakage-controlled feature list",
+    "Same CC BY 4.0 public source lineage as diabetes research table",
+    "Limitations (self-report, US population, sparse AfriCare mapping) documented \u2014 not hidden"
+  ],
+  "class_imbalance_strategy_future": [
+    "class_weight='balanced' (Phase 4C/4D)",
+    "threshold review in Phase 4E"
+  ],
+  "dataset_id": "brfss2015_highbp_candidate",
+  "disease": "hypertension",
+  "duplicate_rows_dropped_before_split": 24206,
+  "feature_schema_version": "0.1.0-research",
+  "features": {
+    "africare_mapping": {
+      "deployment_candidate_feature_set": [
+        "HighChol",
+        "BMI",
+        "Stroke",
+        "HeartDiseaseorAttack",
+        "Sex",
+        "Age",
+        "Diabetes_binary"
+      ],
+      "excluded_from_deployment": [
+        {
+          "feature": "CholCheck",
+          "reason": "No Phase 3 structured chol-check-in-5-years field",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "Smoker",
+          "reason": "No Phase 3 structured smoking field",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "PhysActivity",
+          "reason": "No Phase 3 structured physical-activity field",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "Fruits",
+          "reason": "No Phase 3 diet fields",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "Veggies",
+          "reason": "No Phase 3 diet fields",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "HvyAlcoholConsump",
+          "reason": "No Phase 3 alcohol field",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "AnyHealthcare",
+          "reason": "No insurance/coverage field in Phase 3",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "NoDocbcCost",
+          "reason": "No cost-barrier field in Phase 3",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "GenHlth",
+          "reason": "No general-health rating field",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "MentHlth",
+          "reason": "No mental-health days field",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "PhysHlth",
+          "reason": "No physical-health days field",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "DiffWalk",
+          "reason": "No mobility field",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "Education",
+          "reason": "No education field in Phase 3",
+          "status": "NOT_AVAILABLE"
+        },
+        {
+          "feature": "Income",
+          "reason": "No income field in Phase 3",
+          "status": "NOT_AVAILABLE"
+        }
+      ],
+      "note": "Phase 4B trains/prepares research matrices on the full research feature set. Phase 4H must not silently assume unavailable EMR fields exist.",
+      "research_feature_set": [
+        "HighChol",
+        "CholCheck",
+        "BMI",
+        "Smoker",
+        "Stroke",
+        "HeartDiseaseorAttack",
+        "PhysActivity",
+        "Fruits",
+        "Veggies",
+        "HvyAlcoholConsump",
+        "AnyHealthcare",
+        "NoDocbcCost",
+        "GenHlth",
+        "MentHlth",
+        "PhysHlth",
+        "DiffWalk",
+        "Sex",
+        "Age",
+        "Education",
+        "Income",
+        "Diabetes_binary"
+      ]
+    },
+    "categorical": [],
+    "numeric": [
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income",
+      "Diabetes_binary"
+    ],
+    "research": [
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income",
+      "Diabetes_binary"
+    ]
+  },
+  "ingestion": {
+    "columns": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income",
+      "Diabetes_binary"
+    ],
+    "dataset_id": "brfss2015_highbp_candidate",
+    "dtypes": {
+      "Age": "int64",
+      "AnyHealthcare": "int64",
+      "BMI": "int64",
+      "CholCheck": "int64",
+      "Diabetes_binary": "int64",
+      "DiffWalk": "int64",
+      "Education": "int64",
+      "Fruits": "int64",
+      "GenHlth": "int64",
+      "HeartDiseaseorAttack": "int64",
+      "HighBP": "int64",
+      "HighChol": "int64",
+      "HvyAlcoholConsump": "int64",
+      "Income": "int64",
+      "MentHlth": "int64",
+      "NoDocbcCost": "int64",
+      "PhysActivity": "int64",
+      "PhysHlth": "int64",
+      "Sex": "int64",
+      "Smoker": "int64",
+      "Stroke": "int64",
+      "Veggies": "int64"
+    },
+    "duplicate_rows": 24206,
+    "missing_counts": {
+      "Age": 0,
+      "AnyHealthcare": 0,
+      "BMI": 0,
+      "CholCheck": 0,
+      "Diabetes_binary": 0,
+      "DiffWalk": 0,
+      "Education": 0,
+      "Fruits": 0,
+      "GenHlth": 0,
+      "HeartDiseaseorAttack": 0,
+      "HighBP": 0,
+      "HighChol": 0,
+      "HvyAlcoholConsump": 0,
+      "Income": 0,
+      "MentHlth": 0,
+      "NoDocbcCost": 0,
+      "PhysActivity": 0,
+      "PhysHlth": 0,
+      "Sex": 0,
+      "Smoker": 0,
+      "Stroke": 0,
+      "Veggies": 0
+    },
+    "n_cols": 22,
+    "n_rows": 253680,
+    "notes": [
+      "Hypertension research uses HighBP as target from the same BRFSS indicators file.",
+      "Not a separate download."
+    ],
+    "sha256": "0f8ff13c40c0908fc6e9bf43dc05b3be706c6195481ac595b8e0adb256a79774",
+    "source_path": "data/raw/cdc_diabetes_health_indicators.csv"
+  },
+  "leakage_audit": {
+    "dataset": "brfss2015_highbp_candidate",
+    "excluded_features": [
+      "HighBP"
+    ],
+    "findings": [
+      {
+        "dataset": "brfss2015_highbp_candidate",
+        "decision": "exclude",
+        "feature": "HighBP",
+        "leakage_type": "direct",
+        "reason": "Target column must never be used as a feature."
+      }
+    ],
+    "retained_features": [
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income",
+      "Diabetes_binary"
+    ]
+  },
+  "model_artefacts": "NONE",
+  "phase_4b_decision": "APPROVED",
+  "preprocessing": {
+    "policy": {
+      "categorical_encoding": "one-hot with handle_unknown=ignore",
+      "categorical_imputation": "most_frequent (fit on training split only)",
+      "decision_tree_scaling": "not required; scaler omitted",
+      "logistic_regression_scaling": "StandardScaler on numeric features",
+      "numeric_imputation": "median (fit on training split only in Phase 4C/4D)",
+      "phase_4b_note": "Pipelines are constructed and may be fit_transform'd on split data for schema validation only \u2014 no classifier is trained.",
+      "version": "phase4b-0.1.0"
+    },
+    "validation_transform_shapes": {
+      "decision_tree": {
+        "n_features_out": 21,
+        "scale_numeric": false,
+        "test_rows": 45895,
+        "train_rows": 146863,
+        "val_rows": 36716
+      },
+      "logistic_regression": {
+        "n_features_out": 21,
+        "scale_numeric": true,
+        "test_rows": 45895,
+        "train_rows": 146863,
+        "val_rows": 36716
+      }
+    }
+  },
+  "profile": {
+    "numerical": {
+      "Age": {
+        "max": 13.0,
+        "mean": 8.085068460914963,
+        "median": 8.0,
+        "min": 1.0,
+        "std": 3.0944513703576284
+      },
+      "AnyHealthcare": {
+        "max": 1.0,
+        "mean": 0.9460113128284686,
+        "median": 1.0,
+        "min": 0.0,
+        "std": 0.2259958658902321
+      },
+      "BMI": {
+        "max": 98.0,
+        "mean": 28.687507081412274,
+        "median": 27.0,
+        "min": 12.0,
+        "std": 6.789204221543286
+      },
+      "CholCheck": {
+        "max": 1.0,
+        "mean": 0.9594812484203004,
+        "median": 1.0,
+        "min": 0.0,
+        "std": 0.19717289815963482
+      },
+      "Diabetes_binary": {
+        "max": 1.0,
+        "mean": 0.1529454317264701,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 0.3599356764875284
+      },
+      "DiffWalk": {
+        "max": 1.0,
+        "mean": 0.18575089116849838,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 0.3889063598176813
+      },
+      "Education": {
+        "max": 6.0,
+        "mean": 4.97974062421015,
+        "median": 5.0,
+        "min": 1.0,
+        "std": 0.9929894498827153
+      },
+      "Fruits": {
+        "max": 1.0,
+        "mean": 0.6126750743003565,
+        "median": 1.0,
+        "min": 0.0,
+        "std": 0.48713998168786776
+      },
+      "GenHlth": {
+        "max": 5.0,
+        "mean": 2.6018198140094304,
+        "median": 3.0,
+        "min": 1.0,
+        "std": 1.0649620814999694
+      },
+      "HeartDiseaseorAttack": {
+        "max": 1.0,
+        "mean": 0.10333632568395548,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 0.30439831350362956
+      },
+      "HighChol": {
+        "max": 1.0,
+        "mean": 0.44164044728378815,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 0.49658356519075136
+      },
+      "HvyAlcoholConsump": {
+        "max": 1.0,
+        "mean": 0.06079120074605402,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 0.23894744081049155
+      },
+      "Income": {
+        "max": 8.0,
+        "mean": 5.888614832181424,
+        "median": 6.0,
+        "min": 1.0,
+        "std": 2.092887904781605
+      },
+      "MentHlth": {
+        "max": 30.0,
+        "mean": 3.5098660414687504,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 7.717643069178909
+      },
+      "NoDocbcCost": {
+        "max": 1.0,
+        "mean": 0.09292120240201504,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 0.29032261340165244
+      },
+      "PhysActivity": {
+        "max": 1.0,
+        "mean": 0.7330416517775434,
+        "median": 1.0,
+        "min": 0.0,
+        "std": 0.442371383934113
+      },
+      "PhysHlth": {
+        "max": 30.0,
+        "mean": 4.681218787313595,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 9.050877330337048
+      },
+      "Sex": {
+        "max": 1.0,
+        "mean": 0.43908678107323706,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 0.4962767907563875
+      },
+      "Smoker": {
+        "max": 1.0,
+        "mean": 0.4658000470641554,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 0.49883007885944425
+      },
+      "Stroke": {
+        "max": 1.0,
+        "mean": 0.04481553465752111,
+        "median": 0.0,
+        "min": 0.0,
+        "std": 0.2068992243971703
+      },
+      "Veggies": {
+        "max": 1.0,
+        "mean": 0.7945867505686919,
+        "median": 1.0,
+        "min": 0.0,
+        "std": 0.4040041555051357
+      }
+    },
+    "quality": {
+      "constant_columns": [],
+      "duplicate_rows": 0,
+      "missing": {
+        "Age": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "AnyHealthcare": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "BMI": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "CholCheck": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "Diabetes_binary": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "DiffWalk": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "Education": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "Fruits": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "GenHlth": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "HeartDiseaseorAttack": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "HighChol": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "HvyAlcoholConsump": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "Income": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "MentHlth": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "NoDocbcCost": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "PhysActivity": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "PhysHlth": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "Sex": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "Smoker": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "Stroke": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "Veggies": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "target": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "near_constant_columns": []
+    },
+    "structural": {
+      "dtypes": {
+        "Age": "int64",
+        "AnyHealthcare": "int64",
+        "BMI": "int64",
+        "CholCheck": "int64",
+        "Diabetes_binary": "int64",
+        "DiffWalk": "int64",
+        "Education": "int64",
+        "Fruits": "int64",
+        "GenHlth": "int64",
+        "HeartDiseaseorAttack": "int64",
+        "HighChol": "int64",
+        "HvyAlcoholConsump": "int64",
+        "Income": "int64",
+        "MentHlth": "int64",
+        "NoDocbcCost": "int64",
+        "PhysActivity": "int64",
+        "PhysHlth": "int64",
+        "Sex": "int64",
+        "Smoker": "int64",
+        "Stroke": "int64",
+        "Veggies": "int64",
+        "target": "int64"
+      },
+      "feature_names": [
+        "HighChol",
+        "CholCheck",
+        "BMI",
+        "Smoker",
+        "Stroke",
+        "HeartDiseaseorAttack",
+        "PhysActivity",
+        "Fruits",
+        "Veggies",
+        "HvyAlcoholConsump",
+        "AnyHealthcare",
+        "NoDocbcCost",
+        "GenHlth",
+        "MentHlth",
+        "PhysHlth",
+        "DiffWalk",
+        "Sex",
+        "Age",
+        "Education",
+        "Income",
+        "Diabetes_binary"
+      ],
+      "n_features": 21,
+      "n_observations": 229474,
+      "target_column": "target"
+    },
+    "target": {
+      "class_counts": {
+        "0": 125214,
+        "1": 104260
+      },
+      "class_percentages": {
+        "0": 54.565658854597906,
+        "1": 45.434341145402094
+      },
+      "imbalance_ratio_majority_over_minority": 1.2009783234222138,
+      "majority_pct": 54.565658854597906,
+      "minority_pct": 45.434341145402094,
+      "negative_count": 125214,
+      "positive_count": 104260,
+      "substantially_imbalanced": false
+    }
+  },
+  "split": {
+    "class_counts": {
+      "test": {
+        "0": 25043,
+        "1": 20852
+      },
+      "train": {
+        "0": 80137,
+        "1": 66726
+      },
+      "val": {
+        "0": 20034,
+        "1": 16682
+      }
+    },
+    "method": "stratified_holdout",
+    "n_test": 45895,
+    "n_train": 146863,
+    "n_val": 36716,
+    "random_seed": 42,
+    "shuffle": true,
+    "subject_id": null,
+    "subject_id_note": "No participant/subject identifier is available in this dataset; row-level stratified split used. Duplicate-row risk documented separately.",
+    "test_size": 0.2,
+    "validation_size": 0.2
+  },
+  "status": "prepared",
+  "target_definition": {
+    "dropped_rows": 0,
+    "negative_class": 0,
+    "negative_meaning": "no high BP (BRFSS/survey-coded)",
+    "not_a_clinical_diagnosis": true,
+    "positive_class": 1,
+    "positive_meaning": "high BP (BRFSS/survey-coded)",
+    "schema_id": "hypertension_highbp_v1",
+    "source_column": "HighBP",
+    "terminology": "hypertension-related survey classification target",
+    "unknown_handling": "rows with values outside {0,1} dropped"
+  },
+  "training_runs": "NONE"
+}

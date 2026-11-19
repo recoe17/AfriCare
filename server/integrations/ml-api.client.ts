@@ -215,8 +215,17 @@ export async function callMlPredict(
   }
 }
 
-/** Injectable for tests. */
-let predictImpl: typeof callMlPredict = callMlPredict;
+async function defaultPredict(
+  request: MlPredictRequest,
+  expectedMlDisease: string,
+  options?: { correlationId?: string },
+): Promise<MlPredictResponse> {
+  const { predictWithBundledModel } = await import("@/server/integrations/local-predict");
+  return predictWithBundledModel(request, expectedMlDisease, options);
+}
+
+/** Injectable for tests. Local bundled models are the proof-of-concept default. */
+let predictImpl: typeof callMlPredict = defaultPredict;
 
 export function setMlPredictImpl(impl: typeof callMlPredict | null) {
   predictImpl = impl ?? callMlPredict;

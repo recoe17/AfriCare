@@ -22,7 +22,8 @@ export default async function ResearchPage() {
   let brief;
   try {
     brief = loadResearchBrief();
-  } catch {
+  } catch (error) {
+    console.error("Research evidence load failed", error);
     return (
       <AppShell user={user} current="research">
         <p className="text-sm" role="alert">Research evidence could not be loaded.</p>

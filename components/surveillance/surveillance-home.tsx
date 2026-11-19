@@ -148,10 +148,16 @@ export function SurveillanceHome({
     <div className="space-y-6">
       <section className="rounded-2xl border border-border bg-surface/90 p-6">
         <h1 className="text-2xl font-semibold tracking-tight">Cholera and typhoid surveillance</h1>
+        <p className="mt-2 text-sm text-foreground/75">
+          This page counts clinic-reported cholera and typhoid cases. If a district or province count crosses a
+          provisional rule, an alert is raised for a person to review. It does not confirm an outbreak and it does not
+          use the NCD research models.
+        </p>
         <p className="mt-2 text-sm text-foreground/75">{SIGNAL_LABEL}</p>
         <p className="mt-1 text-xs text-foreground/60">
-          Thresholds are provisional ({SURVEILLANCE_APPROVAL.replaceAll("_", " ").toLowerCase()}). They are not official
-          Zimbabwe outbreak criteria.
+          Keep the demonstration dates (April–September 2026), read the charts, then click Evaluate rules. Thresholds
+          are provisional ({SURVEILLANCE_APPROVAL.replaceAll("_", " ").toLowerCase()}) — not official Zimbabwe outbreak
+          criteria.
         </p>
       </section>
 

@@ -1,0 +1,487 @@
+{
+  "algorithm": "decision_tree",
+  "artifact": {
+    "metadata_dataset_id": "cdc_diabetes_health_indicators_brfss2015",
+    "metadata_path": "models/decision_tree/diabetes/metadata.json",
+    "metadata_phase": "4D",
+    "model_path": "models/decision_tree/diabetes/model.joblib",
+    "model_version": "0.1.0-phase4d-baseline"
+  },
+  "calibration": {
+    "bin_counts": [
+      7944,
+      4610,
+      4754,
+      5274,
+      4483,
+      7140,
+      2577,
+      6467,
+      2646,
+      0
+    ],
+    "brier_score": 0.19318410852692325,
+    "clinical_note": "Descriptive research calibration only \u2014 not Zimbabwean clinical calibration.",
+    "mean_predicted_probability": [
+      0.06543991898599463,
+      0.15772504777050803,
+      0.23470992246153669,
+      0.3354167308768628,
+      0.4707479173569166,
+      0.5468846770580361,
+      0.6693409339335304,
+      0.7340877625967972,
+      0.852238950398011
+    ],
+    "method": "uniform",
+    "n_bins": 10,
+    "observed_fraction_positive": [
+      0.013469284994964753,
+      0.03709327548806941,
+      0.04753891459823307,
+      0.08210087220326129,
+      0.13026990854338613,
+      0.1799719887955182,
+      0.2464105549088087,
+      0.336322869955157,
+      0.5302343159486017
+    ]
+  },
+  "clinical_boundary": {
+    "disclaimer_code": "DECISION_SUPPORT_NOT_DIAGNOSIS",
+    "language": [
+      "model-estimated risk",
+      "predicted risk probability",
+      "risk classification",
+      "held-out test performance",
+      "classification performance"
+    ],
+    "not_a_diagnosis": true,
+    "output_type": "model_estimated_risk"
+  },
+  "confusion_matrix": {
+    "fn": 1521,
+    "fp": 13332,
+    "tn": 25544,
+    "tp": 5498
+  },
+  "cvd_small_sample_warning": false,
+  "dataset_id": "cdc_diabetes_health_indicators_brfss2015",
+  "dataset_version": "phase4b-prepared",
+  "deferred": [
+    "threshold_optimization",
+    "hyperparameter_tuning",
+    "zimbabwe_external_validation",
+    "fastapi_inference",
+    "nextjs_integration"
+  ],
+  "disclaimer_code": "DECISION_SUPPORT_NOT_DIAGNOSIS",
+  "disease": "diabetes",
+  "evaluated_at_utc": "2026-09-15T08:12:20.479123+00:00",
+  "evaluation_phase": "4E",
+  "experiment_id": "DT-DIABETES-001",
+  "feature_schema_version": "0.1.0-research",
+  "interpretability": {
+    "features": [
+      {
+        "feature": "num__HighBP",
+        "importance": 0.48764617600091176
+      },
+      {
+        "feature": "num__GenHlth",
+        "importance": 0.27636721964951605
+      },
+      {
+        "feature": "num__Age",
+        "importance": 0.09853085926465728
+      },
+      {
+        "feature": "num__BMI",
+        "importance": 0.09708507909254147
+      },
+      {
+        "feature": "num__HighChol",
+        "importance": 0.040370665992373635
+      },
+      {
+        "feature": "num__CholCheck",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__Smoker",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__Stroke",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__HeartDiseaseorAttack",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__PhysActivity",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__Fruits",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__Veggies",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__HvyAlcoholConsump",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__AnyHealthcare",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__NoDocbcCost",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__MentHlth",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__PhysHlth",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__DiffWalk",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__Sex",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__Education",
+        "importance": 0.0
+      },
+      {
+        "feature": "num__Income",
+        "importance": 0.0
+      }
+    ],
+    "method": "impurity_based_feature_importance",
+    "note": "Descriptive research interpretability only. Do not interpret as clinical causation. Feature names reflect post-preprocessing transformed columns where available."
+  },
+  "metrics": {
+    "accuracy": 0.6763699749428043,
+    "brier_score": 0.19318410852692325,
+    "f1": 0.42539363224882976,
+    "npv": 0.9438019582486606,
+    "pr_auc": 0.37738323125838774,
+    "precision": 0.2919808815719596,
+    "recall": 0.7833024647385668,
+    "roc_auc": 0.7919502308207254,
+    "sensitivity": 0.7833024647385668,
+    "specificity": 0.6570634838975203
+  },
+  "metrics_label": "HELD-OUT TEST EVALUATION",
+  "model_complexity": {
+    "actual_depth": 5,
+    "algorithm": "decision_tree",
+    "max_depth_param": 5,
+    "n_features_in_classifier": 21,
+    "n_leaves": 32,
+    "n_nodes": 63
+  },
+  "models_retrained": false,
+  "negative_count": 38876,
+  "population_limitation": "BRFSS-derived U.S. survey population; not Zimbabwean clinical data.",
+  "positive_class_prevalence": 0.15293604967861424,
+  "positive_count": 7019,
+  "pr_curve": {
+    "n_raw_points": 33,
+    "pr_auc": 0.37738323125838774,
+    "precision": [
+      0.15293604967861424,
+      0.16574834940388544,
+      0.18212958815314484,
+      0.18454832326041612,
+      0.18560585670452712,
+      0.1944365355048118,
+      0.20218349779550704,
+      0.21935826745499237,
+      0.2215482088093553,
+      0.22291284559472863,
+      0.22790079406723335,
+      0.22979958926421643,
+      0.23778150009305787,
+      0.25220680958385877,
+      0.2554107179805504,
+      0.2576792523991116,
+      0.26088448505125894,
+      0.27612724493695073,
+      0.2806793010091066,
+      0.2919808815719596,
+      0.3050857411322528,
+      0.31338943200098995,
+      0.3214145639952935,
+      0.3346151107313252,
+      0.3415282392026578,
+      0.3427398282941396,
+      0.360393498716852,
+      0.3778307508939213,
+      0.3926259190167892,
+      0.40477711074211264,
+      0.4732423924449108,
+      0.5302343159486017,
+      1.0
+    ],
+    "recall": [
+      1.0,
+      0.9943011825046303,
+      0.984755663199886,
+      0.9831884883886594,
+      0.9824761362017381,
+      0.9729306168969939,
+      0.9603932184071805,
+      0.9408747684855393,
+      0.9366006553640119,
+      0.9350334805527853,
+      0.9281948995583417,
+      0.9246331386237355,
+      0.9101011540105428,
+      0.8833167117823052,
+      0.8793275395355463,
+      0.8760507194757088,
+      0.8665052001709646,
+      0.8236215985183074,
+      0.8123664339649522,
+      0.7833024647385668,
+      0.7401339222111412,
+      0.7216127653511897,
+      0.7005271406183217,
+      0.6694685852685568,
+      0.6590682433395071,
+      0.6540817780310586,
+      0.6002279526998148,
+      0.5419575438096595,
+      0.5097592249608206,
+      0.4514888160706653,
+      0.257016669041174,
+      0.19988602365009261,
+      0.0
+    ],
+    "stored_points": 33,
+    "subsampled": false,
+    "thresholds": [
+      0.03590279984259455,
+      0.09237521247199969,
+      0.13389854170920226,
+      0.14417633412017433,
+      0.14861304580602994,
+      0.17739862617819802,
+      0.21109837800187511,
+      0.2696567106914505,
+      0.28053335654109784,
+      0.2939686052112718,
+      0.3052537151944851,
+      0.32452198415096484,
+      0.32465116883864414,
+      0.35570739188771616,
+      0.3818943965366557,
+      0.3853395815883065,
+      0.46993481060043363,
+      0.4712825113486613,
+      0.4718258782264644,
+      0.5069698969149908,
+      0.5303219309031606,
+      0.5329803441988974,
+      0.5454345555050975,
+      0.5597232307046814,
+      0.5738268745546647,
+      0.5994759314783273,
+      0.6585759866338639,
+      0.6876244360487883,
+      0.719810315812169,
+      0.733419998779573,
+      0.7521106175927513,
+      0.8522389503980266
+    ]
+  },
+  "preprocessing_fitted_on_test": false,
+  "prisma_algorithm": "DECISION_TREE",
+  "prisma_disease": "DIABETES",
+  "reproducibility": {
+    "bootstrap_n_resamples": 200,
+    "evaluation_config": "configs/evaluation/phase4e.yaml",
+    "random_state": 42,
+    "threshold": 0.5
+  },
+  "roc_curve": {
+    "fpr": [
+      0.0,
+      0.031973454059059575,
+      0.051651404465479986,
+      0.11986829920773742,
+      0.14237575882292416,
+      0.16112768803374833,
+      0.19232945776314436,
+      0.22646362794526187,
+      0.22942175120897212,
+      0.24035394587920567,
+      0.2670285008745756,
+      0.28544603354254555,
+      0.30437802243029116,
+      0.34293651610247966,
+      0.3758874369791131,
+      0.38982920053503445,
+      0.44322975614775184,
+      0.4556538738553349,
+      0.4628305381212059,
+      0.47286243440683196,
+      0.5267260006173474,
+      0.5595225846280482,
+      0.5677538841444593,
+      0.5885121926124087,
+      0.5941712110299413,
+      0.6045375038584216,
+      0.6842267723016772,
+      0.7277754913056899,
+      0.7783208148986521,
+      0.7843656754810165,
+      0.7984103302808931,
+      0.9035651816030456,
+      1.0
+    ],
+    "n_raw_points": 33,
+    "roc_auc": 0.7919502308207254,
+    "stored_points": 33,
+    "subsampled": false,
+    "thresholds": [
+      null,
+      0.8522389503980266,
+      0.7521106175927513,
+      0.733419998779573,
+      0.719810315812169,
+      0.6876244360487883,
+      0.6585759866338639,
+      0.5994759314783273,
+      0.5738268745546647,
+      0.5597232307046814,
+      0.5454345555050975,
+      0.5329803441988974,
+      0.5303219309031606,
+      0.5069698969149908,
+      0.4718258782264644,
+      0.4712825113486613,
+      0.46993481060043363,
+      0.3853395815883065,
+      0.3818943965366557,
+      0.35570739188771616,
+      0.32465116883864414,
+      0.32452198415096484,
+      0.3052537151944851,
+      0.2939686052112718,
+      0.28053335654109784,
+      0.2696567106914505,
+      0.21109837800187511,
+      0.17739862617819802,
+      0.14861304580602994,
+      0.14417633412017433,
+      0.13389854170920226,
+      0.09237521247199969,
+      0.03590279984259455
+    ],
+    "tpr": [
+      0.0,
+      0.19988602365009261,
+      0.257016669041174,
+      0.4514888160706653,
+      0.5097592249608206,
+      0.5419575438096595,
+      0.6002279526998148,
+      0.6540817780310586,
+      0.6590682433395071,
+      0.6694685852685568,
+      0.7005271406183217,
+      0.7216127653511897,
+      0.7401339222111412,
+      0.7833024647385668,
+      0.8123664339649522,
+      0.8236215985183074,
+      0.8665052001709646,
+      0.8760507194757088,
+      0.8793275395355463,
+      0.8833167117823052,
+      0.9101011540105428,
+      0.9246331386237355,
+      0.9281948995583417,
+      0.9350334805527853,
+      0.9366006553640119,
+      0.9408747684855393,
+      0.9603932184071805,
+      0.9729306168969939,
+      0.9824761362017381,
+      0.9831884883886594,
+      0.984755663199886,
+      0.9943011825046303,
+      1.0
+    ]
+  },
+  "split": "held_out_test",
+  "target_definition": {
+    "dropped_rows": 0,
+    "negative_class": 0,
+    "negative_meaning": "no diabetes (survey-coded)",
+    "not_a_clinical_diagnosis": true,
+    "positive_class": 1,
+    "positive_meaning": "prediabetes or diabetes (survey-coded)",
+    "schema_id": "diabetes_binary_v1",
+    "source_column": "Diabetes_binary",
+    "terminology": "diabetes-related classification target",
+    "unknown_handling": "rows with values outside {0,1} dropped"
+  },
+  "test_rows": 45895,
+  "threshold": 0.5,
+  "threshold_optimized": false,
+  "uncertainty": {
+    "confidence_level": 0.95,
+    "intervals": {
+      "accuracy": {
+        "ci_high": 0.6806073646366707,
+        "ci_low": 0.6725117115154157,
+        "estimate": 0.6763699749428043,
+        "n_valid_resamples": 200
+      },
+      "recall": {
+        "ci_high": 0.7928962235377418,
+        "ci_low": 0.7761489375958994,
+        "estimate": 0.7833024647385668,
+        "n_valid_resamples": 200
+      },
+      "roc_auc": {
+        "ci_high": 0.7965458884792518,
+        "ci_low": 0.7871630606139082,
+        "estimate": 0.7919502308207254,
+        "n_valid_resamples": 200
+      },
+      "sensitivity": {
+        "ci_high": 0.7928962235377418,
+        "ci_low": 0.7761489375958994,
+        "estimate": 0.7833024647385668,
+        "n_valid_resamples": 200
+      },
+      "specificity": {
+        "ci_high": 0.6615916803886164,
+        "ci_low": 0.6524333206367701,
+        "estimate": 0.6570634838975203,
+        "n_valid_resamples": 200
+      }
+    },
+    "method": "nonparametric_bootstrap",
+    "n_resamples": 200,
+    "random_state": 42,
+    "sampled_from": "held_out_test_observations_only",
+    "used_for_tuning": false
+  },
+  "zimbabwe_limitation": "This evaluation is NOT external validation on Zimbabwean patients. Performance \u2260 Zimbabwean clinical validity."
+}

@@ -1,7 +1,5 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-
 import { canReadResearch } from "@/lib/research/access";
+import { readMlJson } from "@/lib/research/ml-files";
 import { assertRiskCreateNotRateLimited, RiskRateLimitError } from "@/lib/risk/rate-limit";
 import { isRegisteredModelId, MODEL_META, type RegisteredModelId } from "@/lib/risk/model-policy";
 import { MlApiClientError, mlPredict, type MlPredictResponse } from "@/server/integrations/ml-api.client";
@@ -80,8 +78,7 @@ function stringList(value: unknown) {
 export function getLabCatalogue(): LabModel[] {
   let parsed: unknown;
   try {
-    const full = path.join(process.cwd(), "ml", "models", "model_registry.json");
-    parsed = JSON.parse(readFileSync(full, "utf8")) as unknown;
+    parsed = readMlJson("ml", "models", "model_registry.json");
   } catch {
     throw new ResearchLabError(LOAD_ERROR, 500, "RESEARCH_LAB_UNAVAILABLE");
   }
@@ -168,50 +165,32 @@ export function loadPreparedSample(modelId: string, catalogue = getLabCatalogue(
     throw new ResearchLabError("That model is not registered.", 404, "RESEARCH_LAB_MODEL_UNAVAILABLE");
   }
   const folder = MODEL_META[model.modelId].mlDisease;
-  let text: string;
   try {
-    text = readFileSync(path.join(process.cwd(), "ml", "data", "processed", folder, "X_test.csv"), "utf8");
+    const parsed = readMlJson("ml", "data", "processed", folder, "sample_row.json");
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      const features: Record<string, number> = {};
+      let complete = true;
+      for (const name of model.features) {
+        const value = (parsed as Record<string, unknown>)[name];
+        if (typeof value !== "number" || !Number.isFinite(value)) {
+          complete = false;
+          break;
+        }
+        features[name] = value;
+      }
+      if (complete) {
+        return {
+          modelId: model.modelId,
+          features,
+          notice: SAMPLE_ORIGIN[model.disease],
+          origin: "prepared_research_evaluation_row" as const,
+        };
+      }
+    }
   } catch {
     throw new ResearchLabError("A prepared research sample could not be loaded.", 500, "RESEARCH_LAB_UNAVAILABLE");
   }
-  const lines = text.split(/\r?\n/).filter((line) => line.length > 0);
-  const header = lines[0]?.split(",") ?? [];
-  const indexes = model.features.map((name) => header.indexOf(name));
-  if (indexes.some((index) => index < 0)) {
-    throw new ResearchLabError("The prepared table does not match this model schema.", 500, "RESEARCH_LAB_UNAVAILABLE");
-  }
-  for (const line of lines.slice(1)) {
-    const cells = line.split(",");
-    const features: Record<string, number> = {};
-    let complete = true;
-    for (let i = 0; i < model.features.length; i += 1) {
-      const name = model.features[i];
-      const index = indexes[i];
-      if (!name || index == null) {
-        complete = false;
-        break;
-      }
-      const raw = cells[index]?.trim() ?? "";
-      if (raw.length === 0) {
-        complete = false;
-        break;
-      }
-      const value = Number(raw);
-      if (!Number.isFinite(value)) {
-        complete = false;
-        break;
-      }
-      features[name] = value;
-    }
-    if (complete) {
-      return {
-        modelId: model.modelId,
-        features,
-        notice: SAMPLE_ORIGIN[model.disease],
-        origin: "prepared_research_evaluation_row" as const,
-      };
-    }
-  }
+  throw new ResearchLabError("A prepared research sample could not be loaded.", 500, "RESEARCH_LAB_UNAVAILABLE");
   throw new ResearchLabError("No complete prepared row was found for this model.", 500, "RESEARCH_LAB_UNAVAILABLE");
 }
 

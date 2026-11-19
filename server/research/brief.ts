@@ -1,7 +1,5 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-
 import { FEATURE_COMPATIBILITY } from "@/lib/risk/feature-compatibility";
+import { readMlJson } from "@/lib/research/ml-files";
 
 const LOAD_ERROR = "Research evidence could not be loaded.";
 
@@ -81,9 +79,7 @@ const EVALUATION_FILES: Array<{ disease: string; algorithm: HeldOutResult["algor
 
 function readJson(parts: string[]): unknown {
   try {
-    const full = path.join(process.cwd(), ...parts);
-    const text = readFileSync(full, "utf8").replace(/\b-?Infinity\b/g, "null").replace(/\bNaN\b/g, "null");
-    return JSON.parse(text) as unknown;
+    return readMlJson(...parts);
   } catch {
     throw new Error(LOAD_ERROR);
   }

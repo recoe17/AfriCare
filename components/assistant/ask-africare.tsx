@@ -100,7 +100,8 @@ export function AskAfriCare({
       <header className="border-b border-border px-5 py-4">
         <p className="font-[family-name:var(--font-display)] text-lg font-semibold">Ask AfriCare</p>
         <p className="mt-1 text-sm text-foreground/70">
-          A conversation about stored clinic counts. Names and identifier values are not returned. A zero means no matching stored row.
+          This is a clinic-count assistant, not ChatGPT and not a diagnosis engine. Ask how many visits, alerts, or
+          incomplete records are stored. Names are never returned. A zero means no matching row.
         </p>
       </header>
 
@@ -110,7 +111,7 @@ export function AskAfriCare({
             <article className="mr-auto max-w-[90%] rounded-3xl rounded-tl-md bg-[#f3f7f4] px-4 py-3">
               <p className="text-xs font-medium text-brand">Ask AfriCare</p>
               <p className="mt-1 text-sm leading-relaxed">
-                Ask a count question about your clinics. I look up the same stored totals as the overview. I do not search names, and I do not run a sentence as a database query.
+                Ask a count question about your clinics. I look up the same stored totals as the overview. I do not search names, and I do not diagnose.
               </p>
             </article>
             {examples.length > 0 ? (

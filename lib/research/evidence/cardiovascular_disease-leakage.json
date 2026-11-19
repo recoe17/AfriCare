@@ -1,0 +1,30 @@
+{
+  "dataset": "uci_heart_disease_cleveland",
+  "excluded_features": [
+    "num"
+  ],
+  "findings": [
+    {
+      "dataset": "uci_heart_disease_cleveland",
+      "decision": "exclude",
+      "feature": "num",
+      "leakage_type": "direct",
+      "reason": "Target column must never be used as a feature."
+    }
+  ],
+  "retained_features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ]
+}

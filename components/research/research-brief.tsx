@@ -39,7 +39,9 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
         <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">AI research</p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">Try a research model</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/75">
-          Run a live demonstration prediction, then open the held-out scores if you need the evidence. These models are not clinically validated for Zimbabwe.
+          This is the working prediction demo. Choose diabetes, hypertension, or heart disease, load a prepared sample,
+          and run logistic regression or a decision tree. Then open the held-out scores. These models were trained on
+          public survey/clinic datasets, not AfriCare patients, and they are not clinically validated for Zimbabwe.
         </p>
       </header>
 
