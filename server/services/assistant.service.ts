@@ -347,9 +347,9 @@ async function runOperation(id: AssistantOperationId, context: RunContext): Prom
     appliesToCount: true,
     rows: [
       { label: "Stored rows", value: quality.recorded },
-      { label: "Incomplete rows", value: quality.incomplete },
+      { label: "Rows missing a field", value: quality.incomplete },
     ],
-    caveats: [ZERO_MEANING, "Incomplete means a stored row is missing a detail. Nothing was changed."],
+    caveats: [ZERO_MEANING, "A missing field means the stored visit still lacks a detail such as vitals. Nothing was changed."],
   };
 }
 
