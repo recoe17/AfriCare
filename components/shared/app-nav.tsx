@@ -28,8 +28,6 @@ export function AppNav({
     ...(canReadPatients ? [{ href: "/patients", id: "patients" as const, label: "Records" }] : []),
     ...(showResearch ? [{ href: "/research", id: "research" as const, label: "Prediction lab" }] : []),
     ...(canReadSurveillance ? [{ href: "/surveillance", id: "surveillance" as const, label: "Surveillance" }] : []),
-  ];
-  const more = [
     { href: "/assistant", id: "assistant" as const, label: "Ask AfriCare" },
     ...(canReviewQuality ? [{ href: "/data-quality", id: "data-quality" as const, label: "Incomplete records" }] : []),
   ];
@@ -61,10 +59,6 @@ export function AppNav({
         <nav className="mt-8 flex flex-1 flex-col gap-1" aria-label="Primary">
           {links(primary, true)}
         </nav>
-        <nav className="mt-4 border-t border-white/15 pt-3" aria-label="More">
-          <p className="px-3 pb-1 text-[11px] font-medium tracking-[0.14em] text-white/45 uppercase">More</p>
-          {links(more, true)}
-        </nav>
         <div className="mt-4 border-t border-white/15 pt-4">
           <p className="px-2 text-sm font-medium">{user.firstName} {user.lastName}</p>
           <p className="px-2 text-xs text-white/60">
@@ -75,7 +69,7 @@ export function AppNav({
                 : `${user.facilities.length} clinics · ${user.primaryFacility?.name ?? user.facilities[0]?.name}`}
           </p>
           <div className="mt-3">
-            <LogoutButton className="w-full border-white/20 bg-transparent text-white hover:bg-white/10" />
+            <LogoutButton className="w-full border-0 bg-white py-2.5 font-semibold text-[#08382b] hover:bg-[#e8f6ee]" />
           </div>
         </div>
       </aside>
@@ -85,7 +79,7 @@ export function AppNav({
           <LogoutButton />
         </div>
         <nav className="mt-3 flex gap-1 overflow-x-auto whitespace-nowrap text-sm" aria-label="Primary">
-          {links([...primary, ...more], false)}
+          {links(primary, false)}
         </nav>
       </header>
     </>

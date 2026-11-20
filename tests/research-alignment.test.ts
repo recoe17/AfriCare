@@ -54,24 +54,15 @@ describe("research objective presentation", () => {
     expect(serialised).not.toContain("sha256");
   });
 
-  it("renders a short lab-first page with evidence available but not dominating the first screen", () => {
-    const html = renderToStaticMarkup(createElement(ResearchBriefView, { brief: loadResearchBrief() }));
+  it("renders the prediction lab without the evaluation appendix on screen", () => {
+    const html = renderToStaticMarkup(createElement(ResearchBriefView));
     expect(html).toContain("Likely diabetes, hypertension, and heart disease");
-    expect(html).toContain("Held-out scores");
-    expect(html).toContain("Dataset preparation");
-    expect(html).toContain("CDC/BRFSS Diabetes Health Indicators");
-    expect(html).toContain("BRFSS hypertension (HighBP target)");
-    expect(html).toContain("UCI Cleveland cardiovascular disease");
-    expect(html).toContain("LR-DIABETES-001");
-    expect(html).toContain("DT-CVD-001");
-    expect(html).toContain("0.7138");
-    expect(html).toContain("True negative");
-    expect(html).toContain("Held-out accuracy");
-    expect(html).toContain("no clear winner");
-    expect(html).toContain("HighBP");
-    expect(html).toContain("Safe full mapping: no");
-    expect(html).toContain("Local clinical validation in Zimbabwe has not been performed");
-    expect(html).toContain("Confusion matrices");
+    expect(html).not.toContain("Held-out scores");
+    expect(html).not.toContain("Confusion matrices");
+    expect(html).not.toContain("Dataset preparation");
+    expect(html).not.toContain("Registered models");
+    expect(html).not.toContain("Why an ordinary chart cannot be scored");
+    expect(html).not.toContain("Limits for Zimbabwe");
     expect(html).not.toContain(".joblib");
   });
 
