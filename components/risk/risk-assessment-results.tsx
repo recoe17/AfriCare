@@ -1,4 +1,5 @@
-import { summarizeIndividualScores } from "@/lib/research/individual-prediction";
+import type { DemoDiseaseId } from "@/lib/research/demo-prediction-overview";
+import { summarizeIndividualScores, type IndividualConditionScore } from "@/lib/research/individual-prediction";
 import { DEMONSTRATION_BANNER, isInsertedDemonstration } from "@/lib/risk/demonstration";
 import {
   CLINICAL_DISCLAIMER,
@@ -142,7 +143,7 @@ export function RiskAssessmentResults({
   );
 }
 
-function asDemoDisease(value: string) {
+function asDemoDisease(value: string): DemoDiseaseId | null {
   if (value === "DIABETES" || value === "HYPERTENSION" || value === "CARDIOVASCULAR_DISEASE") return value;
   return null;
 }
@@ -155,7 +156,7 @@ function predictedClassFromAssessment(classification: string, probability: numbe
 }
 
 function PersonConditionSummary({ assessment }: { assessment: RiskAssessmentView }) {
-  const scores = assessment.predictions.flatMap((prediction) => {
+  const scores: IndividualConditionScore[] = assessment.predictions.flatMap((prediction) => {
     const disease = asDemoDisease(prediction.disease);
     if (!disease) return [];
     return [
