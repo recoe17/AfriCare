@@ -82,8 +82,8 @@ describe("AI research prediction lab", () => {
     const sample = loadPreparedSample("LR-DIABETES-001", catalogue);
     expect(Object.keys(sample.features)).toEqual(diabetes?.features);
     expect(Object.values(sample.features).every((value) => Number.isFinite(value))).toBe(true);
-    expect(sample.notice).toContain("CDC BRFSS");
-    expect(sample.notice).toContain("Not an AfriCare patient");
+    expect(sample.notice).toContain("BRFSS");
+    expect(sample.notice).toContain("Not a clinic patient");
     expect(sample.origin).toBe("prepared_research_evaluation_row");
     const cvdSample = loadPreparedSample("DT-CVD-001", catalogue);
     expect(Object.keys(cvdSample.features)).toEqual(cvd?.features);

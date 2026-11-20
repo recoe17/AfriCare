@@ -38,26 +38,34 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
       <header>
         <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">Prediction lab</p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
-          Load a sample and run a model
+          Yes or no on a research sample
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/75">
-          Choose diabetes, hypertension, or heart disease, load a prepared sample, and run logistic regression or a
-          decision tree. Held-out scores below are from the public training datasets, not AfriCare patients. These
-          models are not clinically validated for Zimbabwe.
+          The model does not diagnose a Zimbabwean patient. It classifies a complete research row as class 1 (yes) or
+          class 0 (no) at threshold 0.50.
         </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          <li className="rounded-2xl border border-border bg-white p-4 text-sm">
+            <p className="font-medium">Diabetes</p>
+            <p className="mt-1 text-foreground/70">Yes means survey-coded prediabetes or diabetes.</p>
+          </li>
+          <li className="rounded-2xl border border-border bg-white p-4 text-sm">
+            <p className="font-medium">Hypertension</p>
+            <p className="mt-1 text-foreground/70">Yes means survey-coded high blood pressure.</p>
+          </li>
+          <li className="rounded-2xl border border-border bg-white p-4 text-sm">
+            <p className="font-medium">Heart disease</p>
+            <p className="mt-1 text-foreground/70">Yes means angiographic disease present on Cleveland data.</p>
+          </li>
+        </ul>
       </header>
 
       {children}
 
-      <section className="grid gap-4" aria-labelledby="scores-heading">
-        <div>
-          <h2 id="scores-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">
-            Held-out scores
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/75">
-            Saved test metrics only. Not a percentage of AfriCare patients and not Zimbabwean clinical validation.
-          </p>
-        </div>
+      <Evidence title="Held-out scores">
+        <p className="max-w-2xl text-sm leading-relaxed text-foreground/75">
+          Saved test metrics only. Not a percentage of AfriCare patients and not Zimbabwean clinical validation.
+        </p>
         <MetricComparison rows={brief.heldOut} />
         <div className="overflow-x-auto rounded-3xl border border-border bg-white p-4">
           <table className="w-full min-w-[720px] text-left text-sm">
@@ -98,7 +106,7 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
             </li>
           ))}
         </ul>
-      </section>
+      </Evidence>
 
       <Evidence title="Confusion matrices">
         <p className="max-w-2xl text-sm text-foreground/75">

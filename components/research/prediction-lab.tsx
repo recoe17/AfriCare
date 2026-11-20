@@ -19,6 +19,12 @@ type ErrorBody = {
   details?: { missingFeatures?: string[]; unexpectedFeatures?: string[] };
 };
 
+const QUESTION: Record<string, string> = {
+  DIABETES: "Does this survey row look like prediabetes or diabetes?",
+  HYPERTENSION: "Does this survey row look like high blood pressure?",
+  CARDIOVASCULAR_DISEASE: "Does this Cleveland row look like angiographic heart disease?",
+};
+
 export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
   const [disease, setDisease] = useState(catalogue[0]?.disease ?? "DIABETES");
   const models = useMemo(
@@ -142,8 +148,9 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
         <h2 id="prediction-lab-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">
           Prediction Lab
         </h2>
+        <p className="mt-2 max-w-2xl text-lg font-medium leading-snug">{QUESTION[disease]}</p>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/75">
-          Choose a disease, load a prepared sample, run the model. The result is a research demonstration only — it is not saved to a patient chart.
+          Load a prepared sample, then run. The answer is not saved to a patient chart.
         </p>
       </div>
 
@@ -233,51 +240,14 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
 
       {result ? (
         <article className="rounded-3xl border border-l-4 border-border border-l-brand bg-white p-5" aria-label="Research prediction">
-          <h3 className="text-lg font-semibold">Research demonstration result</h3>
-          <p className="mt-2 text-sm text-foreground/75">{result.disclaimer}</p>
-          {result.clinicalBoundary ? (
-            <p className="mt-2 text-sm text-foreground/75">Research limitation from the model service: {result.clinicalBoundary}</p>
-          ) : null}
-          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-foreground/60">Model</dt>
-              <dd className="font-mono text-xs">{result.modelId}</dd>
-            </div>
-            <div>
-              <dt className="text-foreground/60">Algorithm</dt>
-              <dd>{result.algorithm}</dd>
-            </div>
-            <div>
-              <dt className="text-foreground/60">Disease target</dt>
-              <dd>{result.disease}</dd>
-            </div>
-            <div>
-              <dt className="text-foreground/60">Predicted class</dt>
-              <dd>
-                {result.predictedClass} — {result.classMeaning}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-foreground/60">Model-estimated probability</dt>
-              <dd>{result.probability.toFixed(4)}</dd>
-            </div>
-            <div>
-              <dt className="text-foreground/60">Classification threshold</dt>
-              <dd>{result.threshold.toFixed(2)}</dd>
-            </div>
-            {result.modelVersion ? (
-              <div>
-                <dt className="text-foreground/60">Model version</dt>
-                <dd className="font-mono text-xs">{result.modelVersion}</dd>
-              </div>
-            ) : null}
-            <div>
-              <dt className="text-foreground/60">Feature schema</dt>
-              <dd className="font-mono text-xs">{result.featureSchemaVersion}</dd>
-            </div>
-          </dl>
-          <p className="mt-4 rounded-lg border border-border bg-brand-muted/50 px-3 py-2 text-sm font-medium" role="status">
-            Saved to a patient record: no. This research demonstration was not stored as a clinical assessment.
+          <p className="text-sm text-foreground/60">Answer</p>
+          <h3 className="mt-1 font-[family-name:var(--font-display)] text-4xl font-semibold">
+            {result.predictedClass === 1 ? "Yes" : "No"}
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-foreground/80">{result.classMeaning}</p>
+          <p className="mt-3 text-sm text-foreground/75">
+            Probability {result.probability.toFixed(2)} against threshold {result.threshold.toFixed(2)}. Model {result.modelId}.
+            Not saved to a chart. Not a diagnosis.
           </p>
         </article>
       ) : null}

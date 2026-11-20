@@ -306,8 +306,8 @@ export function MetricComparison({
   return (
     <ChartFrame
       title="Held-out comparison"
-      caption="Held-out accuracy and the other saved scores between 0 and 1. These are not a percentage of patients and are not clinical validation in Zimbabwe."
-      legend="Legend: six metrics share the same 0 to 1 scale. Brier stays in the table because a lower Brier is better."
+      caption="These scores are from the public test set, not AfriCare patients."
+      legend="Each bar is a score from 0 to 1. Higher is better except Brier, which stays in the table."
     >
       {rows.length === 0 ? <p className="text-sm">No saved scores to plot.</p> : (
         <div className="overflow-x-auto">

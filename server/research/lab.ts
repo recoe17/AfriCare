@@ -55,12 +55,9 @@ const DISCLAIMER =
   "Research demonstration from a registered model. This is not a clinical diagnosis, not a patient risk assessment, and not clinical validation in Zimbabwe.";
 
 const SAMPLE_ORIGIN: Record<"DIABETES" | "HYPERTENSION" | "CARDIOVASCULAR_DISEASE", string> = {
-  DIABETES:
-    "Prepared held-out research evaluation row from the CDC BRFSS diabetes indicators table. Not an AfriCare patient, not synthetic clinic chart data, and not Zimbabwean clinical data.",
-  HYPERTENSION:
-    "Prepared held-out research evaluation row from the BRFSS high-blood-pressure research table. Not an AfriCare patient, not synthetic clinic chart data, and not Zimbabwean clinical data.",
-  CARDIOVASCULAR_DISEASE:
-    "Prepared held-out research evaluation row from the UCI Cleveland heart-disease table. Not an AfriCare patient, not synthetic clinic chart data, and not Zimbabwean clinical data.",
+  DIABETES: "Sample loaded: one US BRFSS diabetes survey row. Not a clinic patient.",
+  HYPERTENSION: "Sample loaded: one US BRFSS high-blood-pressure survey row. Not a clinic patient.",
+  CARDIOVASCULAR_DISEASE: "Sample loaded: one UCI Cleveland heart-disease row. Not a clinic patient.",
 };
 
 function record(value: unknown): Record<string, unknown> {
