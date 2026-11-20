@@ -42,7 +42,10 @@ export function AppNav({
         ? "text-white/75 hover:bg-white/10 hover:text-white"
         : "text-foreground/70 hover:bg-white";
 
-  const links = (items: typeof primary, dark: boolean) =>
+  const links = (
+    items: Array<{ href: string; id: NonNullable<typeof current>; label: string }>,
+    dark: boolean,
+  ) =>
     items.map((item) => (
       <Link key={item.href} href={item.href} className={`rounded-xl px-3 py-2 text-sm font-medium ${linkClass(current === item.id, dark)}`}>
         {item.label}
