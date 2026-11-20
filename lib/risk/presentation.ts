@@ -181,7 +181,7 @@ export function clinicianFacingRiskError(input: {
     const missing = input.details?.missingFeatures?.filter(Boolean) ?? [];
     const model = input.details?.modelId ? ` (${input.details.modelId})` : "";
     const list = missing.length > 0 ? ` Missing information: ${missing.join(", ")}.` : "";
-    return `Required clinical information is missing${model}, so no prediction was generated and no assessment was saved.${list} Missing values are not filled in.`;
+    return `Required clinical information is missing${model}, so no prediction was generated and no assessment was saved.${list} If every required field is recorded, this person can be scored. Missing values are not filled in.`;
   }
   if (input.status === 401) {
     return "Your session has ended. Sign in again to request a risk assessment.";

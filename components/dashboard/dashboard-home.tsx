@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 import { CompletenessSummary, MonthlyActivity, RankedBars, seriesColors, StatusSplit } from "@/components/charts/analytics";
+import { SurveillanceAreaBoard } from "@/components/surveillance/area-board";
 import { diseasePresentationLabel } from "@/lib/presentation/disease-label";
 
 type Report = {
@@ -316,6 +317,9 @@ export function DashboardHome({
             <h2 id="surveillance-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">Cholera and typhoid</h2>
             <p className="mt-1 max-w-3xl text-sm leading-relaxed text-foreground/70">{report.surveillance.signalLabel} Counts are recorded rows, not cases per population. An alert is not a confirmed outbreak.</p>
           </div>
+          <div className="lg:col-span-2">
+            <SurveillanceAreaBoard rows={report.surveillance.byArea} />
+          </div>
           <RankedBars
             title="Eligible and recorded cases"
             caption="Eligible counts leave discarded cases out. Recorded counts keep every stored case."
@@ -406,9 +410,9 @@ export function DashboardHome({
       {report.clinical?.dataQuality ? (
         <section className="grid gap-4" aria-labelledby="quality-heading">
           <div>
-            <h2 id="quality-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">Record completeness</h2>
+            <h2 id="quality-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">Incomplete records</h2>
             <p className="mt-1 max-w-3xl text-sm leading-relaxed text-foreground/70">{report.clinical.dataQuality.meaning}</p>
-            <Link href="/data-quality" className="mt-2 inline-block text-sm text-brand hover:underline">Open the review centre</Link>
+            <Link href="/data-quality" className="mt-2 inline-block text-sm text-brand hover:underline">Open the list of missing details</Link>
           </div>
           <p className="text-sm text-foreground/70">The completeness chart above compares checked rows with incomplete rows. This list is not repeated as separate totals.</p>
         </section>

@@ -1,5 +1,13 @@
 import type { PrismaClient } from "@prisma/client";
 
+import {
+  NCD_OVERVIEW_NOTE,
+  NCD_OVERVIEW_SNAPSHOT_FLAG,
+  NCD_OVERVIEW_TARGET,
+  attachPatternsToRegister,
+  ncdOverviewScorePatterns,
+} from "../lib/research/demo-prediction-overview";
+
 const DEMO_NOTE =
   "DEMONSTRATION ONLY. This stored result was inserted so the screen can show a completed estimate. It was not calculated from this patient's chart, and the model service was not called.";
 
@@ -163,15 +171,102 @@ export async function seedDemonstrationData(
   });
 }
 
+export async function assignNcdOverviewToExistingPatients(
+  prisma: PrismaClient,
+  input: { clinicianId: string; facilityId: string },
+) {
+  const poc = await prisma.patient.findMany({
+    where: { identifiers: { some: { identifierValue: { startsWith: "POC-" } } } },
+    select: { id: true },
+  });
+  await deletePatientsByIds(prisma, poc.map((patient) => patient.id));
+
+  const previous = await prisma.riskPrediction.findMany({
+    where: { featureSnapshot: { path: [NCD_OVERVIEW_SNAPSHOT_FLAG], equals: true } },
+    select: { riskAssessmentId: true, patientId: true },
+  });
+  const previousAssessmentIds = [...new Set(previous.map((row) => row.riskAssessmentId))];
+  if (previousAssessmentIds.length > 0) {
+    await prisma.riskPrediction.deleteMany({ where: { riskAssessmentId: { in: previousAssessmentIds } } });
+    await prisma.riskAssessmentDisease.deleteMany({ where: { riskAssessmentId: { in: previousAssessmentIds } } });
+    await prisma.riskAssessment.deleteMany({ where: { id: { in: previousAssessmentIds } } });
+  }
+
+  const register = await prisma.patient.findMany({
+    where: {
+      registeredFacilityId: input.facilityId,
+      isActive: true,
+      identifiers: {
+        some: {
+          identifierType: "FACILITY_MRN",
+          identifierValue: { startsWith: "SYN6M-" },
+        },
+      },
+    },
+    include: { identifiers: { where: { identifierType: "FACILITY_MRN", isPrimary: true } } },
+    orderBy: [{ surname: "asc" }, { firstName: "asc" }],
+    take: NCD_OVERVIEW_TARGET,
+  });
+  if (register.length === 0) {
+    throw new Error("No SYN6M clinic records were found. Seed the synthetic clinic dataset first.");
+  }
+
+  const people = attachPatternsToRegister(
+    register.map((patient) => ({
+      code: patient.identifiers[0]?.identifierValue ?? patient.id,
+      firstName: patient.firstName,
+      surname: patient.surname,
+      sex: patient.sex === "MALE" ? "MALE" : "FEMALE",
+    })),
+  );
+  const assessedAt = new Date("2026-06-15T09:00:00.000Z");
+  const patterns = ncdOverviewScorePatterns();
+  for (const [index, patient] of register.entries()) {
+    const person = people[index];
+    const scores = person?.scores ?? patterns[index];
+    if (!scores) continue;
+    const assessment = await prisma.riskAssessment.create({
+      data: {
+        patientId: patient.id,
+        requestedById: input.clinicianId,
+        assessedAt,
+        status: "COMPLETED",
+        notes: NCD_OVERVIEW_NOTE,
+      },
+    });
+    const diseases = ["DIABETES", "HYPERTENSION", "CARDIOVASCULAR_DISEASE"] as const;
+    await prisma.riskAssessmentDisease.createMany({
+      data: diseases.map((disease) => ({ riskAssessmentId: assessment.id, disease })),
+    });
+    await prisma.riskPrediction.createMany({
+      data: diseases.map((disease) =>
+        prediction(
+          assessment.id,
+          patient.id,
+          disease,
+          "LOGISTIC_REGRESSION",
+          scores[disease].modelId,
+          scores[disease].predictedClass === 1 ? "HIGH" : "LOW",
+          scores[disease].probability.toFixed(6),
+          assessedAt,
+          true,
+        ),
+      ),
+    });
+  }
+  return register.length;
+}
+
 function prediction(
   riskAssessmentId: string,
   patientId: string,
-  disease: "DIABETES" | "HYPERTENSION",
+  disease: "DIABETES" | "HYPERTENSION" | "CARDIOVASCULAR_DISEASE",
   algorithm: "LOGISTIC_REGRESSION",
   modelName: string,
   riskClassification: "HIGH" | "LOW",
   probabilityScore: string,
   predictedAt: Date,
+  ncdOverviewAssignment = false,
 ) {
   return {
     riskAssessmentId,
@@ -186,10 +281,27 @@ function prediction(
     featureSnapshot: {
       demonstration: true,
       notice: "Not extracted from the AfriCare chart and not sent to the model service.",
+      ...(ncdOverviewAssignment ? { [NCD_OVERVIEW_SNAPSHOT_FLAG]: true } : {}),
     },
     featureSchemaVersion: "demonstration",
     disclaimerCode: "DECISION_SUPPORT_NOT_DIAGNOSIS",
   };
+}
+
+async function deletePatientsByIds(prisma: PrismaClient, ids: string[]) {
+  if (ids.length === 0) return;
+  await prisma.riskPrediction.deleteMany({ where: { patientId: { in: ids } } });
+  await prisma.riskAssessmentDisease.deleteMany({ where: { riskAssessment: { patientId: { in: ids } } } });
+  await prisma.riskAssessment.deleteMany({ where: { patientId: { in: ids } } });
+  await prisma.laboratoryResult.deleteMany({ where: { patientId: { in: ids } } });
+  await prisma.medication.deleteMany({ where: { patientId: { in: ids } } });
+  await prisma.diagnosis.deleteMany({ where: { patientId: { in: ids } } });
+  await prisma.vitalSign.deleteMany({ where: { patientId: { in: ids } } });
+  await prisma.patientAllergy.deleteMany({ where: { patientId: { in: ids } } });
+  await prisma.surveillanceCase.deleteMany({ where: { patientId: { in: ids } } });
+  await prisma.encounter.deleteMany({ where: { patientId: { in: ids } } });
+  await prisma.patientIdentifier.deleteMany({ where: { patientId: { in: ids } } });
+  await prisma.patient.deleteMany({ where: { id: { in: ids } } });
 }
 
 async function createPatient(
@@ -247,24 +359,19 @@ async function createVisit(
 
 async function removePreviousDemo(prisma: PrismaClient) {
   const patients = await prisma.patient.findMany({
-    where: { identifiers: { some: { identifierValue: { in: [CHART_MRN, SCORE_MRN] } } } },
+    where: {
+      identifiers: {
+        some: {
+          OR: [
+            { identifierValue: { in: [CHART_MRN, SCORE_MRN] } },
+            { identifierValue: { startsWith: "POC-" } },
+          ],
+        },
+      },
+    },
     select: { id: true },
   });
-  const ids = patients.map((patient) => patient.id);
-  if (ids.length > 0) {
-    await prisma.riskPrediction.deleteMany({ where: { patientId: { in: ids } } });
-    await prisma.riskAssessmentDisease.deleteMany({ where: { riskAssessment: { patientId: { in: ids } } } });
-    await prisma.riskAssessment.deleteMany({ where: { patientId: { in: ids } } });
-    await prisma.laboratoryResult.deleteMany({ where: { patientId: { in: ids } } });
-    await prisma.medication.deleteMany({ where: { patientId: { in: ids } } });
-    await prisma.diagnosis.deleteMany({ where: { patientId: { in: ids } } });
-    await prisma.vitalSign.deleteMany({ where: { patientId: { in: ids } } });
-    await prisma.patientAllergy.deleteMany({ where: { patientId: { in: ids } } });
-    await prisma.surveillanceCase.deleteMany({ where: { patientId: { in: ids } } });
-    await prisma.encounter.deleteMany({ where: { patientId: { in: ids } } });
-    await prisma.patientIdentifier.deleteMany({ where: { patientId: { in: ids } } });
-    await prisma.patient.deleteMany({ where: { id: { in: ids } } });
-  }
+  await deletePatientsByIds(prisma, patients.map((patient) => patient.id));
   await prisma.surveillanceCase.deleteMany({
     where: { notes: { contains: "Dummy" }, facility: { code: "AFRI-DEMO-01" } },
   });

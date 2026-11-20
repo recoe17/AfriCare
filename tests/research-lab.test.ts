@@ -13,6 +13,7 @@ import {
   getLabCatalogue,
   loadPreparedSample,
   ResearchLabError,
+  runResearchLabPersonScore,
   runResearchLabPrediction,
   validateLabFeatures,
 } from "@/server/research/lab";
@@ -162,11 +163,42 @@ describe("AI research prediction lab", () => {
     expect(html).toContain("Prediction Lab");
     expect(html).toContain("Load sample");
     expect(html).toContain("Run prediction");
+    expect(html).toContain("Score this person on all three");
     expect(html).toContain("Research features");
     expect(html).toContain("LR-DIABETES-001");
     expect(html).toContain("HighBP");
     expect(html).toContain("not a clinic blood-pressure reading");
     expect(html).toContain("empty boxes are not filled with defaults");
     expect(html).not.toContain("OpenAI");
+  });
+
+  it("scores a complete person on all three and skips incomplete diseases without filling values", async () => {
+    const diabetes = loadPreparedSample("LR-DIABETES-001");
+    const hypertension = loadPreparedSample("LR-HYPERTENSION-001");
+    setMlPredictImpl(async (request) =>
+      response(String(request.model_id), "research", "logistic_regression", request.model_id === "LR-CVD-001" ? 0.77 : 0.22),
+    );
+
+    const complete = await runResearchLabPersonScore({
+      permissions: [PERMISSIONS.RISK_ASSESSMENT_READ],
+      userId: "lab-person",
+    });
+    expect(complete.savedToClinicalRecord).toBe(false);
+    expect(complete.scores).toHaveLength(3);
+    expect(complete.scores.every((score) => score.scored)).toBe(true);
+    expect(complete.scores.find((score) => score.disease === "CARDIOVASCULAR_DISEASE")?.predictedClass).toBe(1);
+
+    const partial = await runResearchLabPersonScore({
+      permissions: [PERMISSIONS.RISK_ASSESSMENT_READ],
+      userId: "lab-person-partial",
+      featuresByDisease: {
+        DIABETES: { BMI: diabetes.features.BMI },
+        HYPERTENSION: hypertension.features,
+      },
+    });
+    expect(partial.scores.find((score) => score.disease === "DIABETES")?.scored).toBe(false);
+    expect(partial.scores.find((score) => score.disease === "DIABETES")?.missingFeatures).toContain("HighBP");
+    expect(partial.scores.find((score) => score.disease === "HYPERTENSION")?.scored).toBe(true);
+    expect(partial.scores.find((score) => score.disease === "CARDIOVASCULAR_DISEASE")?.scored).toBe(false);
   });
 });

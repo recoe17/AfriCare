@@ -31,7 +31,7 @@ export function AppNav({
   ];
   const more = [
     { href: "/assistant", id: "assistant" as const, label: "Ask AfriCare" },
-    ...(canReviewQuality ? [{ href: "/data-quality", id: "data-quality" as const, label: "Data quality" }] : []),
+    ...(canReviewQuality ? [{ href: "/data-quality", id: "data-quality" as const, label: "Incomplete records" }] : []),
   ];
   const linkClass = (active: boolean, dark: boolean) =>
     active

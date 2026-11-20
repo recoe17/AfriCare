@@ -149,9 +149,9 @@ export function SurveillanceHome({
       <section className="rounded-2xl border border-border bg-surface/90 p-6">
         <h1 className="text-2xl font-semibold tracking-tight">Cholera and typhoid surveillance</h1>
         <p className="mt-2 text-sm text-foreground/75">
-          This page counts clinic-reported cholera and typhoid cases. If a district or province count crosses a
-          provisional rule, an alert is raised for a person to review. It does not confirm an outbreak and it does not
-          use the NCD research models.
+          Clinics report cases. AfriCare counts those reports by district and province. If a short window reaches a
+          provisional threshold, a person is asked to review. This is not a map of Zimbabwe, not a confirmed outbreak,
+          and not the diabetes models.
         </p>
         <p className="mt-2 text-sm text-foreground/75">{SIGNAL_LABEL}</p>
         <p className="mt-1 text-xs text-foreground/60">
@@ -182,7 +182,7 @@ export function SurveillanceHome({
         </button>
       </form>
 
-      <SurveillanceCharts from={applied.from} to={applied.to} />
+      <SurveillanceCharts from={applied.from} to={applied.to} alerts={alerts} files={cases} />
 
       {error ? (
         <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">

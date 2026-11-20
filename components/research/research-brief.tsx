@@ -38,11 +38,11 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
       <header>
         <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">Prediction lab</p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
-          Yes or no on a research sample
+          Likely diabetes, hypertension, and heart disease
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/75">
-          The model does not diagnose a Zimbabwean patient. It classifies a complete research row as class 1 (yes) or
-          class 0 (no) at threshold 0.50.
+          The board below groups demonstration people as class 1 (likely) or class 0 at threshold 0.50. One person can
+          appear under more than one condition. This is not a diagnosis and not the ordinary clinic register.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           <li className="rounded-2xl border border-border bg-white p-4 text-sm">
@@ -237,7 +237,9 @@ export function ResearchBriefView({ brief, children }: { brief: ResearchBrief; c
 
       <Evidence title="Why an ordinary chart cannot be scored">
         <p className="max-w-3xl text-sm leading-relaxed text-foreground/75">
-          An ordinary AfriCare chart does not contain the full research feature list. The request stops with missing features. No value is invented and nothing is saved.
+          An ordinary AfriCare chart is scored only when every required research field is recorded. Until then the request
+          stops, no value is invented, and nothing is saved. A complete person can be classed for diabetes, hypertension,
+          and cardiovascular disease, including more than one condition.
         </p>
         {brief.compatibility.map((item) => (
           <article key={item.disease} className="rounded-3xl border border-border bg-white p-5">

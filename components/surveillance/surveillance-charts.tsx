@@ -4,16 +4,27 @@ import { useEffect, useState } from "react";
 
 import { MonthlyActivity, RankedBars, seriesColors, StatusSplit } from "@/components/charts/analytics";
 import { diseasePresentationLabel } from "@/lib/presentation/disease-label";
+import { SurveillanceAreaBoard, type AreaAlertRow, type AreaCaseFile } from "@/components/surveillance/area-board";
 
 type SurveillanceReport = {
   signalLabel: string;
   byDisease: Array<{ disease: string; eligibleCount: number; recordedCount: number }>;
-  byArea: Array<{ disease: string; district: string; eligibleCount: number; recordedCount: number }>;
+  byArea: Array<{ disease: string; district: string; province?: string; eligibleCount: number; recordedCount: number }>;
   trends: Array<{ month: string; disease: string; eligibleCount: number }>;
   alerts: { ACTIVE: number; ACKNOWLEDGED: number; RESOLVED: number; DISMISSED: number };
 };
 
-export function SurveillanceCharts({ from, to }: { from: string; to: string }) {
+export function SurveillanceCharts({
+  from,
+  to,
+  alerts = [],
+  files = [],
+}: {
+  from: string;
+  to: string;
+  alerts?: AreaAlertRow[];
+  files?: AreaCaseFile[];
+}) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [report, setReport] = useState<SurveillanceReport | null>(null);
@@ -56,6 +67,7 @@ export function SurveillanceCharts({ from, to }: { from: string; to: string }) {
           <p className="rounded-xl border border-border bg-amber-50 px-3 py-2 text-sm">
             {report.signalLabel} Threshold-triggered alerts are potential signals, not confirmed outbreaks.
           </p>
+          <SurveillanceAreaBoard rows={report.byArea} alerts={alerts} files={files} />
           <RankedBars
             title="Eligible and recorded cases"
             caption="Eligible counts leave discarded cases out. Recorded counts keep every stored case. These are not population rates."

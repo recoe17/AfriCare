@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 
+import { summarizeIndividualScores } from "@/lib/research/individual-prediction";
 import { researchFeatureHint, researchFeatureLabel } from "@/lib/research/feature-labels";
-import type { LabModel, LabPrediction } from "@/server/research/lab";
+import type { LabModel, LabPersonResult, LabPrediction } from "@/server/research/lab";
 
 type SampleResponse = {
   features?: Record<string, number>;
@@ -38,6 +39,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<LabPrediction | null>(null);
+  const [person, setPerson] = useState<LabPersonResult | null>(null);
   const [pending, setPending] = useState(false);
 
   function chooseDisease(next: string) {
@@ -47,6 +49,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
     setModelId(first?.modelId ?? "");
     setValues({});
     setResult(null);
+    setPerson(null);
     setNotice(null);
     setError(null);
   }
@@ -55,6 +58,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
     setModelId(next);
     setValues({});
     setResult(null);
+    setPerson(null);
     setNotice(null);
     setError(null);
   }
@@ -64,6 +68,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
     setPending(true);
     setError(null);
     setResult(null);
+    setPerson(null);
     try {
       const response = await fetch(`/api/v1/research/lab/sample?modelId=${encodeURIComponent(selected.modelId)}`);
       const body = (await response.json()) as SampleResponse;
@@ -94,6 +99,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
     setPending(true);
     setError(null);
     setResult(null);
+    setPerson(null);
     const features: Record<string, number> = {};
     for (const name of selected.features) {
       const raw = values[name]?.trim() ?? "";
@@ -138,6 +144,31 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
     }
   }
 
+  async function scorePerson() {
+    setPending(true);
+    setError(null);
+    setResult(null);
+    setPerson(null);
+    try {
+      const response = await fetch("/api/v1/research/lab/person", { method: "POST" });
+      const body = (await response.json()) as LabPersonResult & ErrorBody;
+      if (!response.ok) {
+        setError(body.message ?? "This person could not be scored.");
+        return;
+      }
+      if (body.savedToClinicalRecord !== false) {
+        setError("Unexpected response from the prediction lab. Nothing was shown as a clinical save.");
+        return;
+      }
+      setPerson(body);
+      setNotice(body.notice);
+    } catch {
+      setError("The model service is unavailable. Nothing was saved.");
+    } finally {
+      setPending(false);
+    }
+  }
+
   if (!selected) {
     return <p className="text-sm">No registered models are available for the prediction lab.</p>;
   }
@@ -150,7 +181,8 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
         </h2>
         <p className="mt-2 max-w-2xl text-lg font-medium leading-snug">{QUESTION[disease]}</p>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/75">
-          Load a prepared sample, then run. The answer is not saved to a patient chart.
+          If every required field is recorded, this person can be scored for diabetes, hypertension, and cardiovascular
+          disease in one pass. Incomplete conditions are skipped. Nothing is filled in. The answer is not saved to a chart.
         </p>
       </div>
 
@@ -199,6 +231,14 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
           onClick={() => void predict()}
         >
           {pending ? "Working…" : "Run prediction"}
+        </button>
+        <button
+          type="button"
+          className="rounded-lg bg-[#08382b] px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
+          disabled={pending}
+          onClick={() => void scorePerson()}
+        >
+          {pending ? "Working…" : "Score this person on all three"}
         </button>
       </div>
 
@@ -251,6 +291,54 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
           </p>
         </article>
       ) : null}
+
+      {person ? <PersonScoreCard person={person} /> : null}
     </section>
+  );
+}
+
+function PersonScoreCard({ person }: { person: LabPersonResult }) {
+  const summary = summarizeIndividualScores(
+    person.scores.map((score) => ({
+      disease: score.disease,
+      modelId: score.modelId,
+      probability: score.probability,
+      predictedClass: score.predictedClass,
+      missingFeatures: score.missingFeatures,
+    })),
+  );
+  return (
+    <article className="rounded-3xl border border-l-4 border-border border-l-brand bg-white p-5" aria-label="Person score">
+      <p className="text-sm text-foreground/60">This person</p>
+      <h3 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold">
+        {summary.likelyLabels.length === 0
+          ? "No likely condition at 0.50"
+          : summary.likelyLabels.join(" + ")}
+      </h3>
+      <p className="mt-2 text-sm text-foreground/75">
+        {summary.moreThanOne
+          ? "More than one condition is class 1 for this person."
+          : "This person is on at most one likely list."}{" "}
+        Threshold {person.threshold.toFixed(2)}. Not saved to a chart. Not a diagnosis.
+      </p>
+      <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+        {person.scores.map((score) => (
+          <li key={score.disease} className="rounded-2xl border border-border px-3 py-2 text-sm">
+            <p className="font-medium">{score.diseaseLabel}</p>
+            {score.scored ? (
+              <p className="mt-1">
+                {score.predictedClass === 1 ? "Likely (class 1)" : "Not likely (class 0)"} ·{" "}
+                {score.probability != null ? score.probability.toFixed(2) : "—"}
+              </p>
+            ) : (
+              <p className="mt-1 text-foreground/70">
+                Not scored. Missing {score.missingFeatures.length} required field
+                {score.missingFeatures.length === 1 ? "" : "s"}.
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }

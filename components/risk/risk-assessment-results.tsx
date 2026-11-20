@@ -1,3 +1,4 @@
+import { summarizeIndividualScores } from "@/lib/research/individual-prediction";
 import { DEMONSTRATION_BANNER, isInsertedDemonstration } from "@/lib/risk/demonstration";
 import {
   CLINICAL_DISCLAIMER,
@@ -68,6 +69,10 @@ export function RiskAssessmentResults({
         {assessment.clinicalDisclaimer ?? CLINICAL_DISCLAIMER}
       </p>
 
+      {assessment.predictions.length > 0 ? (
+        <PersonConditionSummary assessment={assessment} />
+      ) : null}
+
       <ul className="space-y-3">
         {assessment.predictions.map((prediction) => (
           <li key={prediction.id} className="rounded-xl border border-border bg-white p-4">
@@ -134,5 +139,43 @@ export function RiskAssessmentResults({
         Historical record. Opening this assessment does not rerun the model.
       </p>
     </article>
+  );
+}
+
+function asDemoDisease(value: string) {
+  if (value === "DIABETES" || value === "HYPERTENSION" || value === "CARDIOVASCULAR_DISEASE") return value;
+  return null;
+}
+
+function predictedClassFromAssessment(classification: string, probability: number | null): 0 | 1 {
+  if (classification === "HIGH") return 1;
+  if (classification === "LOW") return 0;
+  if (probability != null && probability >= 0.5) return 1;
+  return 0;
+}
+
+function PersonConditionSummary({ assessment }: { assessment: RiskAssessmentView }) {
+  const scores = assessment.predictions.flatMap((prediction) => {
+    const disease = asDemoDisease(prediction.disease);
+    if (!disease) return [];
+    return [
+      {
+        disease,
+        modelId: prediction.modelName,
+        probability: prediction.probabilityScore,
+        predictedClass: predictedClassFromAssessment(prediction.riskClassification, prediction.probabilityScore),
+        missingFeatures: [] as string[],
+      },
+    ];
+  });
+  if (scores.length === 0) return null;
+  const summary = summarizeIndividualScores(scores);
+  return (
+    <p className="rounded-xl border border-brand/30 bg-brand-muted/40 px-3 py-2 text-sm">
+      {summary.likelyLabels.length === 0
+        ? "This person is not class 1 for the scored conditions at threshold 0.50."
+        : `This person is classed as likely: ${summary.likelyLabels.join(", ")}.`}
+      {summary.moreThanOne ? " More than one condition can be positive for the same person." : ""}
+    </p>
   );
 }

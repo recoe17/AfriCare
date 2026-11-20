@@ -53,8 +53,10 @@ export function PatientRiskSection({
   identifierValues?: string[];
 }) {
   const scorableDemo = isDemoScorableChart(identifierValues);
-  const [diseases, setDiseases] = useState<RiskDiseaseId[]>(scorableDemo ? ["DIABETES"] : []);
-  const [cvdModels, setCvdModels] = useState<string[]>([]);
+  const [diseases, setDiseases] = useState<RiskDiseaseId[]>(
+    scorableDemo ? ["DIABETES", "HYPERTENSION", "CARDIOVASCULAR_DISEASE"] : [],
+  );
+  const [cvdModels, setCvdModels] = useState<string[]>(scorableDemo ? ["LR-CVD-001"] : []);
   const [encounterId, setEncounterId] = useState("");
   const [encounters, setEncounters] = useState<EncounterOption[]>([]);
   const [history, setHistory] = useState<RiskAssessmentView[]>([]);
@@ -170,8 +172,8 @@ export function PatientRiskSection({
         );
       }
       idempotencyKey.current = newIdempotencyKey();
-      setDiseases([]);
-      setCvdModels([]);
+      setDiseases(scorableDemo ? ["DIABETES", "HYPERTENSION", "CARDIOVASCULAR_DISEASE"] : []);
+      setCvdModels(scorableDemo ? ["LR-CVD-001"] : []);
       setEncounterId("");
       loadHistory();
     });
@@ -185,8 +187,8 @@ export function PatientRiskSection({
         <h3 className="text-lg font-medium">Risk assessment</h3>
         <p className="mt-1 text-sm text-foreground/70">
           {scorableDemo
-            ? "Diabetes is already selected. Press Run risk assessment. This is demonstration data, not a diagnosis."
-            : "This ordinary chart cannot be scored. The models need US survey fields AfriCare does not store. Use Tendai DemoChart or Prediction lab instead."}
+            ? "All three conditions are selected because this demonstration chart has a complete research vector. Press Run risk assessment. Incomplete ordinary charts are not filled in."
+            : "This ordinary chart cannot be scored until every required research field is recorded. Missing values are not filled in. Use Tendai DemoChart or Prediction lab to show a complete person."}
         </p>
       </div>
 

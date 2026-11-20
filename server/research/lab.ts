@@ -200,6 +200,132 @@ function classMeaning(response: MlPredictResponse) {
   return response.negative_class_meaning ?? "Negative research class";
 }
 
+/** Explicit demonstration models for a complete person vector. CVD still has no automatic primary in chart policy. */
+export const PERSON_SCORE_MODELS = {
+  DIABETES: "LR-DIABETES-001",
+  HYPERTENSION: "LR-HYPERTENSION-001",
+  CARDIOVASCULAR_DISEASE: "LR-CVD-001",
+} as const;
+
+export type LabPersonScore = {
+  disease: LabModel["disease"];
+  diseaseLabel: string;
+  modelId: string;
+  probability: number | null;
+  predictedClass: 0 | 1 | null;
+  classMeaning: string | null;
+  missingFeatures: string[];
+  scored: boolean;
+};
+
+export type LabPersonResult = {
+  threshold: number;
+  disclaimer: string;
+  savedToClinicalRecord: false;
+  notice: string;
+  scores: LabPersonScore[];
+};
+
+function numericFeatureRecord(value: unknown): Record<string, number> | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const cleaned: Record<string, number> = {};
+  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+    if (typeof entry !== "number" || !Number.isFinite(entry)) return null;
+    cleaned[key] = entry;
+  }
+  return cleaned;
+}
+
+function missingLabFeatures(model: LabModel, features: Record<string, number> | null) {
+  if (!features) return [...model.features];
+  return model.features.filter((name) => typeof features[name] !== "number" || !Number.isFinite(features[name]));
+}
+
+/**
+ * Scores one person on all three conditions when each disease has a complete vector.
+ * Incomplete diseases are skipped. Missing values are not filled in.
+ */
+export async function runResearchLabPersonScore(input: {
+  permissions: readonly string[];
+  userId: string;
+  featuresByDisease?: Partial<Record<LabModel["disease"], unknown>>;
+}): Promise<LabPersonResult> {
+  assertResearchLabPermission(input.permissions);
+  try {
+    assertRiskCreateNotRateLimited(`research-lab:${input.userId}`);
+  } catch (error) {
+    if (error instanceof RiskRateLimitError) {
+      throw new ResearchLabError("Too many prediction lab requests. Wait a minute and try again.", 429, "RESEARCH_LAB_RATE_LIMITED");
+    }
+    throw error;
+  }
+
+  const catalogue = getLabCatalogue();
+  const supplied = input.featuresByDisease;
+  const usePreparedSamples = !supplied;
+  const scores: LabPersonScore[] = [];
+
+  for (const disease of ["DIABETES", "HYPERTENSION", "CARDIOVASCULAR_DISEASE"] as const) {
+    const modelId = PERSON_SCORE_MODELS[disease];
+    const model = findLabModel(modelId, catalogue);
+    if (!model) {
+      throw new ResearchLabError("That model is not registered.", 404, "RESEARCH_LAB_MODEL_UNAVAILABLE");
+    }
+    let features: Record<string, number> | null = null;
+    if (usePreparedSamples) {
+      features = loadPreparedSample(modelId, catalogue).features;
+    } else if (supplied && disease in supplied) {
+      features = numericFeatureRecord(supplied[disease]);
+    }
+    const missingFeatures = missingLabFeatures(model, features);
+    if (missingFeatures.length > 0 || !features) {
+      scores.push({
+        disease,
+        diseaseLabel: model.diseaseLabel,
+        modelId,
+        probability: null,
+        predictedClass: null,
+        classMeaning: null,
+        missingFeatures: missingFeatures.length > 0 ? missingFeatures : model.features,
+        scored: false,
+      });
+      continue;
+    }
+    let response: MlPredictResponse;
+    try {
+      response = await mlPredict(
+        { model_id: model.modelId, features },
+        MODEL_META[model.modelId].mlDisease,
+      );
+    } catch (error) {
+      if (error instanceof MlApiClientError) {
+        throw new ResearchLabError(error.message, error.status, error.code);
+      }
+      throw new ResearchLabError("The model service is unavailable. Nothing was saved.", 503, "RISK_ML_SERVICE_UNAVAILABLE");
+    }
+    scores.push({
+      disease,
+      diseaseLabel: model.diseaseLabel,
+      modelId,
+      probability: response.risk_probability,
+      predictedClass: response.risk_class === 1 ? 1 : 0,
+      classMeaning: classMeaning(response),
+      missingFeatures: [],
+      scored: true,
+    });
+  }
+
+  return {
+    threshold: 0.5,
+    disclaimer: DISCLAIMER,
+    savedToClinicalRecord: false,
+    notice: usePreparedSamples
+      ? "Demonstration person with a complete prepared vector for each condition. Not an ordinary clinic chart."
+      : "Scored only where every required field was present. Incomplete conditions were skipped.",
+    scores,
+  };
+}
+
 export async function runResearchLabPrediction(input: {
   permissions: readonly string[];
   userId: string;

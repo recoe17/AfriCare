@@ -279,7 +279,7 @@ async function clinicalSection(
 }
 
 const QUALITY_MEANING =
-  "Incomplete means a stored row is missing a detail. A recorded count of zero means nothing was stored in these dates. Neither number is a clinical finding, and nothing is changed automatically.";
+  "Incomplete means a stored row is missing a detail such as vitals or a diagnosis code. A recorded count of zero means nothing was stored in these dates. Neither number is a clinical finding, and nothing is filled in automatically.";
 
 async function dataQuality(
   user: AuthenticatedUser,

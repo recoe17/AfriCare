@@ -56,7 +56,6 @@ async function main() {
       },
     },
   });
-
   console.log(
     `TEST DATA ONLY. Synthetic multi-clinic companion rows (${MULTI_CLINIC_MARKER}) for ${MULTI_CLINIC_RANGE_START} through ${MULTI_CLINIC_RANGE_END}.`,
   );
