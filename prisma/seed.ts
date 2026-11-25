@@ -14,7 +14,7 @@ import {
 const prisma = new PrismaClient();
 
 /** Development-only default password. Override with SEED_DEV_PASSWORD. Never use in production. */
-const DEV_PASSWORD = process.env.SEED_DEV_PASSWORD ?? "AfriCare-Dev-Only-2026!";
+const DEV_PASSWORD = process.env.SEED_DEV_PASSWORD ?? "AfriCare2026";
 
 const permissionDefs: Array<{ code: string; name: string }> = Object.values(PERMISSIONS).map(
   (code) => ({
