@@ -28,7 +28,7 @@ describe("demonstration navigation", () => {
     expect(html).toContain("Run an AI score");
     expect(html).toContain("Compare the models");
     expect(html).toContain("Check outbreak signals");
-    expect(html).toContain("Ten DEMO-CHART");
+    expect(html).toContain("Ten demonstration patients");
     expect(html).toContain("scoring=ready");
   });
 });

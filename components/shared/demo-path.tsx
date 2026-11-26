@@ -19,7 +19,7 @@ const STEPS: Array<{
     n: "1",
     href: `/patients?scoring=ready`,
     title: "Run an AI score",
-    hint: "Ten DEMO-CHART patients ready to score",
+    hint: "Ten demonstration patients. Every research field is present.",
     show: (user) => user.permissions.includes(PERMISSIONS.PATIENT_READ),
   },
   {
