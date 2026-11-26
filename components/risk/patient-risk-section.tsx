@@ -188,7 +188,7 @@ export function PatientRiskSection({
         <p className="mt-1 text-sm text-foreground/70">
           {scorableDemo
             ? "All three conditions are selected because this demonstration chart has a complete research vector. Press Run risk assessment. Incomplete ordinary charts are not filled in."
-            : "This ordinary chart cannot be scored until every required research field is recorded. Missing values are not filled in. Use Tendai DemoChart or Prediction lab to show a complete person."}
+            : "This ordinary patient cannot be scored until every required research field is recorded. Missing values are not filled in. Open the demonstration patient or Prediction lab to show a complete score."}
         </p>
       </div>
 
@@ -199,7 +199,7 @@ export function PatientRiskSection({
       ) : (
         <p className="flex flex-wrap gap-3 text-sm">
           <Link href={`/patients?q=${DEMO_SCORABLE_MRN}`} className="rounded-full bg-[#08382b] px-4 py-2 font-medium text-white">
-            Open Tendai DemoChart
+            Open demonstration patient
           </Link>
           <Link href="/research" className="rounded-full border border-border bg-white px-4 py-2 font-medium">
             Open Prediction lab

@@ -218,7 +218,7 @@ export function PatientProfile({
           href="#risk-assessment"
           className="block rounded-2xl bg-[#08382b] px-4 py-3 text-sm font-medium text-white"
         >
-          This is Tendai DemoChart ({DEMO_SCORABLE_MRN}). Jump to risk assessment to score diabetes.
+          This is the demonstration patient ({DEMO_SCORABLE_MRN}). Jump to risk assessment to run the AI score.
         </a>
       ) : null}
 

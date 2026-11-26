@@ -1,7 +1,7 @@
 const STEPS = [
   {
-    title: "Score Tendai DemoChart, or use Prediction lab",
-    body: "Open the patient named Tendai DemoChart (MRN DEMO-CHART-001), choose diabetes or hypertension, and run risk assessment. Prediction lab also scores a prepared sample.",
+    title: "Run an AI score on the demonstration patient, or use Prediction lab",
+    body: "Open the demonstration patient (number DEMO-CHART-001), choose diabetes or hypertension, and press Run risk assessment. Prediction lab scores a prepared research sample the same way.",
   },
   {
     title: "This chart does not invent survey answers",

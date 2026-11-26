@@ -24,9 +24,9 @@ export default async function PatientsPage() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Records</h1>
         <p className="mt-2 text-foreground/75">
-          Open Tendai DemoChart ({DEMO_SCORABLE_MRN}) to live-score a chart. A sample of existing dummy clinic records also
-          have inserted NCD labels for the Prediction lab board. Ordinary charts still stop a live run if research fields
-          are missing.
+          To show the AI, open the demonstration patient ({DEMO_SCORABLE_MRN}) and run risk assessment. Ordinary patients
+          stop if research fields are missing — those values are not invented. Some dummy records also have inserted NCD
+          labels for the Prediction lab board.
         </p>
       </div>
       <Suspense fallback={<p className="text-sm text-foreground/60">Loading patients…</p>}>
