@@ -1,7 +1,7 @@
 const STEPS = [
   {
     title: "Open a DEMO-CHART patient",
-    body: "Ten demonstration charts are ready. Run risk assessment, or use Prediction lab for logistic regression and the decision tree.",
+    body: "Open a ready patient and run risk assessment, or use Prediction lab for logistic regression and the decision tree.",
   },
   {
     title: "Missing fields stop the run",

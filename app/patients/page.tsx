@@ -5,7 +5,6 @@ import { PatientList } from "@/components/patients/patient-list";
 import { AppShell } from "@/components/shared/app-shell";
 import { PERMISSIONS } from "@/lib/auth/constants";
 import { requireCurrentUser } from "@/lib/auth/current-user";
-import { DEMO_SCORABLE_MRN } from "@/lib/risk/demo-scorable-chart";
 
 export default async function PatientsPage() {
   let user;
@@ -24,8 +23,8 @@ export default async function PatientsPage() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Records</h1>
         <p className="mt-2 text-foreground/75">
-          Ten demonstration charts ({DEMO_SCORABLE_MRN} to DEMO-CHART-010) have every research field and can be scored.
-          Ordinary clinic records do not have those fields, so a live score stops.
+          Click a green name, then Run risk assessment. Ordinary records cannot be scored because required research
+          fields are missing.
         </p>
       </div>
       <Suspense fallback={<p className="text-sm text-foreground/60">Loading patients…</p>}>

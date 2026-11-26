@@ -188,7 +188,7 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
           className="rounded-2xl border border-brand bg-[#e8f6ee] px-4 py-3 text-left"
         >
           <p className="text-sm font-medium text-[#08382b]">Ready to score</p>
-          <p className="mt-1 text-sm text-foreground/70">Ten demonstration patients have every research field. Run the AI here.</p>
+          <p className="mt-1 text-sm text-foreground/70">These patients have every research field. Run the AI here.</p>
         </button>
         <button
           type="button"

@@ -25,10 +25,11 @@ const clinician: AuthenticatedUser = {
 describe("demonstration navigation", () => {
   it("shows a three-step demonstration path", () => {
     const html = renderToStaticMarkup(createElement(DemoPath, { user: clinician, current: "patients" }));
-    expect(html).toContain("Run an AI score");
+    expect(html).toContain("How to show AfriCare");
+    expect(html).toContain("Score a patient");
     expect(html).toContain("Compare the models");
     expect(html).toContain("Check outbreak signals");
-    expect(html).toContain("Ten demonstration patients");
+    expect(html).toContain("Click a name, then Run risk assessment");
     expect(html).toContain("scoring=ready");
   });
 });
