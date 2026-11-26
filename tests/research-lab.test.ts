@@ -163,6 +163,8 @@ describe("AI research prediction lab", () => {
     const html = renderToStaticMarkup(createElement(PredictionLab, { catalogue }));
     expect(html).toContain("Prediction Lab");
     expect(html).toContain("Load sample");
+    expect(html).toContain("First name");
+    expect(html).toContain("Surname");
     expect(html).toContain("Run prediction");
     expect(html).toContain("Score this person on all three");
     expect(html).toContain("Research features");

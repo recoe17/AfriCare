@@ -15,23 +15,25 @@ const DEMO_NOTE =
 const CHART_MRN = DEMO_SCORABLE_MRN;
 const SCORE_MRN = "DEMO-SCORE-001";
 
-const EXTRA_DEMO_CHARTS: Array<{
+const DEMO_CHART_PEOPLE: Array<{
   firstName: string;
-  surname: "DemoChart";
+  surname: string;
   sex: "FEMALE" | "MALE";
   dateOfBirth: Date;
   mrn: string;
 }> = [
-  { firstName: "Tafadzwa", surname: "DemoChart", sex: "MALE", dateOfBirth: new Date("1979-07-21T00:00:00.000Z"), mrn: "DEMO-CHART-002" },
-  { firstName: "Nyasha", surname: "DemoChart", sex: "FEMALE", dateOfBirth: new Date("1991-01-09T00:00:00.000Z"), mrn: "DEMO-CHART-003" },
-  { firstName: "Farai", surname: "DemoChart", sex: "MALE", dateOfBirth: new Date("1984-11-30T00:00:00.000Z"), mrn: "DEMO-CHART-004" },
-  { firstName: "Chipo", surname: "DemoChart", sex: "FEMALE", dateOfBirth: new Date("1972-05-18T00:00:00.000Z"), mrn: "DEMO-CHART-005" },
-  { firstName: "Tinashe", surname: "DemoChart", sex: "MALE", dateOfBirth: new Date("1968-09-04T00:00:00.000Z"), mrn: "DEMO-CHART-006" },
-  { firstName: "Rumbidzai", surname: "DemoChart", sex: "FEMALE", dateOfBirth: new Date("1995-12-12T00:00:00.000Z"), mrn: "DEMO-CHART-007" },
-  { firstName: "Kudzai", surname: "DemoChart", sex: "MALE", dateOfBirth: new Date("1982-02-28T00:00:00.000Z"), mrn: "DEMO-CHART-008" },
-  { firstName: "Precious", surname: "DemoChart", sex: "FEMALE", dateOfBirth: new Date("1977-08-07T00:00:00.000Z"), mrn: "DEMO-CHART-009" },
-  { firstName: "Blessing", surname: "DemoChart", sex: "MALE", dateOfBirth: new Date("1965-04-16T00:00:00.000Z"), mrn: "DEMO-CHART-010" },
+  { firstName: "Tendai", surname: "Moyo", sex: "FEMALE", dateOfBirth: new Date("1988-03-14T00:00:00.000Z"), mrn: "DEMO-CHART-001" },
+  { firstName: "Tafadzwa", surname: "Ndlovu", sex: "MALE", dateOfBirth: new Date("1979-07-21T00:00:00.000Z"), mrn: "DEMO-CHART-002" },
+  { firstName: "Nyasha", surname: "Sibanda", sex: "FEMALE", dateOfBirth: new Date("1991-01-09T00:00:00.000Z"), mrn: "DEMO-CHART-003" },
+  { firstName: "Farai", surname: "Ncube", sex: "MALE", dateOfBirth: new Date("1984-11-30T00:00:00.000Z"), mrn: "DEMO-CHART-004" },
+  { firstName: "Chipo", surname: "Dube", sex: "FEMALE", dateOfBirth: new Date("1972-05-18T00:00:00.000Z"), mrn: "DEMO-CHART-005" },
+  { firstName: "Tinashe", surname: "Mpofu", sex: "MALE", dateOfBirth: new Date("1968-09-04T00:00:00.000Z"), mrn: "DEMO-CHART-006" },
+  { firstName: "Rumbidzai", surname: "Khumalo", sex: "FEMALE", dateOfBirth: new Date("1995-12-12T00:00:00.000Z"), mrn: "DEMO-CHART-007" },
+  { firstName: "Kudzai", surname: "Zhou", sex: "MALE", dateOfBirth: new Date("1982-02-28T00:00:00.000Z"), mrn: "DEMO-CHART-008" },
+  { firstName: "Precious", surname: "Nyathi", sex: "FEMALE", dateOfBirth: new Date("1977-08-07T00:00:00.000Z"), mrn: "DEMO-CHART-009" },
+  { firstName: "Blessing", surname: "Phiri", sex: "MALE", dateOfBirth: new Date("1965-04-16T00:00:00.000Z"), mrn: "DEMO-CHART-010" },
 ];
+const EXTRA_DEMO_CHARTS = DEMO_CHART_PEOPLE.filter((chart) => chart.mrn !== CHART_MRN);
 
 export async function seedDemonstrationData(
   prisma: PrismaClient,
@@ -44,16 +46,12 @@ export async function seedDemonstrationData(
 ) {
   await removePreviousDemo(prisma);
 
-  const chart = await createPatient(prisma, input, {
-    firstName: "Tendai",
-    surname: "DemoChart",
-    sex: "FEMALE",
-    dateOfBirth: new Date("1988-03-14T00:00:00.000Z"),
-    mrn: CHART_MRN,
-  });
+  const chartPerson = DEMO_CHART_PEOPLE[0];
+  if (!chartPerson) throw new Error("DEMO-CHART-001 identity is missing.");
+  const chart = await createPatient(prisma, input, chartPerson);
   const scored = await createPatient(prisma, input, {
     firstName: "Rudo",
-    surname: "DemoScore",
+    surname: "Chari",
     sex: "MALE",
     dateOfBirth: new Date("1976-11-02T00:00:00.000Z"),
     mrn: SCORE_MRN,
@@ -387,6 +385,16 @@ export async function ensureExtraDemoCharts(
     select: { identifierValue: true },
   });
   const have = new Set(existing.map((row) => row.identifierValue));
+  for (const person of DEMO_CHART_PEOPLE) {
+    await prisma.patient.updateMany({
+      where: { identifiers: { some: { identifierValue: person.mrn } } },
+      data: { firstName: person.firstName, surname: person.surname, sex: person.sex },
+    });
+  }
+  await prisma.patient.updateMany({
+    where: { identifiers: { some: { identifierValue: SCORE_MRN } } },
+    data: { firstName: "Rudo", surname: "Chari" },
+  });
   for (const chart of EXTRA_DEMO_CHARTS) {
     if (have.has(chart.mrn)) continue;
     const patient = await createPatient(prisma, input, chart);

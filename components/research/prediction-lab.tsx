@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 
+import { pickDummyClinicPerson } from "@/lib/demo/clinic-placeholders";
 import { summarizeIndividualScores } from "@/lib/research/individual-prediction";
 import { researchFeatureHint, researchFeatureLabel } from "@/lib/research/feature-labels";
 import { demoResearchFeaturesForModel } from "@/lib/risk/demo-scorable-chart";
@@ -42,6 +43,9 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
   const [result, setResult] = useState<LabPrediction | null>(null);
   const [person, setPerson] = useState<LabPersonResult | null>(null);
   const [pending, setPending] = useState(false);
+  const [firstName, setFirstName] = useState("");
+  const [surname, setSurname] = useState("");
+  const personLabel = [firstName.trim(), surname.trim()].filter(Boolean).join(" ");
 
   function chooseDisease(next: string) {
     const nextDisease = next as LabModel["disease"];
@@ -87,7 +91,12 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
         next[name] = String(value);
       }
       setValues(next);
-      setNotice(body.notice ?? "Prepared research evaluation row. This is not an AfriCare patient.");
+      if (!firstName.trim() || !surname.trim()) {
+        const dummy = pickDummyClinicPerson();
+        setFirstName(dummy.firstName);
+        setSurname(dummy.surname);
+      }
+      setNotice("Prepared research row. The name is a label only. It is not sent to the model.");
     } catch {
       setError("A prepared sample could not be loaded.");
     } finally {
@@ -162,7 +171,12 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
         return;
       }
       setPerson(body);
-      setNotice(body.notice);
+      if (!firstName.trim() || !surname.trim()) {
+        const dummy = pickDummyClinicPerson();
+        setFirstName(dummy.firstName);
+        setSurname(dummy.surname);
+      }
+      setNotice("Name is a label only. It is not sent to the model. Not saved to a chart.");
     } catch {
       setError("The model service is unavailable. Nothing was saved.");
     } finally {
@@ -188,6 +202,24 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
+        <label className="grid gap-1 text-sm">
+          First name
+          <input
+            className="rounded-lg border border-border px-3 py-2"
+            value={firstName}
+            onChange={(event) => setFirstName(event.target.value)}
+            autoComplete="off"
+          />
+        </label>
+        <label className="grid gap-1 text-sm">
+          Surname
+          <input
+            className="rounded-lg border border-border px-3 py-2"
+            value={surname}
+            onChange={(event) => setSurname(event.target.value)}
+            autoComplete="off"
+          />
+        </label>
         <label className="grid gap-1 text-sm">
           Disease
           <select
@@ -284,7 +316,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
 
       {result ? (
         <article className="rounded-3xl border border-l-4 border-border border-l-brand bg-white p-5" aria-label="Research prediction">
-          <p className="text-sm text-foreground/60">Answer</p>
+          <p className="text-sm text-foreground/60">{personLabel ? `Answer for ${personLabel}` : "Answer"}</p>
           <h3 className="mt-1 font-[family-name:var(--font-display)] text-4xl font-semibold">
             {result.predictedClass === 1 ? "Yes" : "No"}
           </h3>
@@ -296,12 +328,12 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
         </article>
       ) : null}
 
-      {person ? <PersonScoreCard person={person} /> : null}
+      {person ? <PersonScoreCard person={person} label={personLabel} /> : null}
     </section>
   );
 }
 
-function PersonScoreCard({ person }: { person: LabPersonResult }) {
+function PersonScoreCard({ person, label }: { person: LabPersonResult; label: string }) {
   const summary = summarizeIndividualScores(
     person.scores.map((score) => ({
       disease: score.disease,
@@ -313,7 +345,7 @@ function PersonScoreCard({ person }: { person: LabPersonResult }) {
   );
   return (
     <article className="rounded-3xl border border-l-4 border-border border-l-brand bg-white p-5" aria-label="Person score">
-      <p className="text-sm text-foreground/60">This person</p>
+      <p className="text-sm text-foreground/60">{label ? label : "This person"}</p>
       <h3 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold">
         {summary.likelyLabels.length === 0
           ? "No likely condition at 0.50"

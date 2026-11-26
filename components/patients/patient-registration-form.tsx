@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 
-import { CLINIC_PLACEHOLDERS } from "@/lib/demo/clinic-placeholders";
+import { CLINIC_PLACEHOLDERS, pickDummyClinicPerson } from "@/lib/demo/clinic-placeholders";
 
 type Facility = { id: string; code: string; name: string; isPrimary: boolean };
 
@@ -110,19 +110,20 @@ export function PatientRegistrationForm() {
     "w-full rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none ring-brand focus:ring-2";
 
   function fillDummy() {
-    setValue("firstName", CLINIC_PLACEHOLDERS.firstName);
-    setValue("middleName", CLINIC_PLACEHOLDERS.middleName);
-    setValue("surname", CLINIC_PLACEHOLDERS.surname);
-    setValue("dateOfBirth", CLINIC_PLACEHOLDERS.dateOfBirth);
-    setValue("sex", "FEMALE");
-    setValue("phone", CLINIC_PLACEHOLDERS.phone);
-    setValue("email", CLINIC_PLACEHOLDERS.email);
-    setValue("addressLine", CLINIC_PLACEHOLDERS.addressLine);
-    setValue("cityOrVillage", CLINIC_PLACEHOLDERS.cityOrVillage);
-    setValue("nationalId", CLINIC_PLACEHOLDERS.nationalId);
-    setValue("emergencyContactName", CLINIC_PLACEHOLDERS.emergencyContactName);
-    setValue("emergencyContactPhone", CLINIC_PLACEHOLDERS.emergencyContactPhone);
-    setValue("otherIdentifier", CLINIC_PLACEHOLDERS.otherIdentifier);
+    const person = pickDummyClinicPerson();
+    setValue("firstName", person.firstName);
+    setValue("middleName", person.middleName);
+    setValue("surname", person.surname);
+    setValue("dateOfBirth", person.dateOfBirth);
+    setValue("sex", person.sex);
+    setValue("phone", person.phone);
+    setValue("email", person.email);
+    setValue("addressLine", person.addressLine);
+    setValue("cityOrVillage", person.cityOrVillage);
+    setValue("nationalId", person.nationalId);
+    setValue("emergencyContactName", person.emergencyContactName);
+    setValue("emergencyContactPhone", person.emergencyContactPhone);
+    setValue("otherIdentifier", person.otherIdentifier);
   }
 
   return (
