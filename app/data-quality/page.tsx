@@ -20,9 +20,7 @@ export default async function DataQualityPage() {
           Visits still missing a stored field
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/75">
-          If a visit was saved without vitals, a diagnosis, a reason for visit, blood pressure, a diagnosis code, or a
-          medicine dosage, it appears here. Repeated identifiers appear here too. Open the chart and type the field in
-          only if it was actually collected. This is not prediction, and AfriCare does not fill, delete, or merge records.
+          Visits missing a stored field, such as vitals or a diagnosis. Open the visit and add it only if it was collected.
         </p>
       </div>
       <DataQualityCentre facilities={user.facilities.map((facility) => ({ id: facility.id, name: facility.name }))} />

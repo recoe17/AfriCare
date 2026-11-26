@@ -143,10 +143,9 @@ describe("Phase 6 dashboard rules", () => {
         { id: "east", code: "HRE-EAST", name: "Harare East Demonstration" },
       ],
     }));
-    expect(html).toContain("Test data only");
-    expect(html).toContain("not official health statistics");
+    expect(html).toContain("Clinic counts for");
     expect(html).toContain("All time");
-    expect(html).toContain("180 were registered in the selected dates");
+    expect(html).toContain("180 registered in these dates");
     expect(html).toContain("Selected dates");
     expect(html).toContain("District");
     expect(html).toContain("Harare East Demonstration");

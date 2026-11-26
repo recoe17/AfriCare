@@ -90,8 +90,15 @@ export const ASSISTANT_OPERATIONS = {
 
 export type AssistantOperationId = keyof typeof ASSISTANT_OPERATIONS;
 
+const PINNED_EXAMPLES = ["encounters", "surveillance_cases", "visits_without_vitals"] as const;
+
 export function assistantExamplesFor(permissions: readonly string[]) {
-  return Object.entries(ASSISTANT_OPERATIONS)
+  const allowed = Object.entries(ASSISTANT_OPERATIONS)
     .filter(([, operation]) => operation.permissions.every((permission) => permissions.includes(permission)))
     .map(([id, operation]) => ({ id, title: operation.title, example: operation.example }));
+  const pinned = PINNED_EXAMPLES.map((id) => allowed.find((item) => item.id === id)).filter(
+    (item): item is (typeof allowed)[number] => Boolean(item),
+  );
+  const rest = allowed.filter((item) => !PINNED_EXAMPLES.includes(item.id as (typeof PINNED_EXAMPLES)[number]));
+  return [...pinned, ...rest];
 }

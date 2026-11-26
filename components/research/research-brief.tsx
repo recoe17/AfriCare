@@ -9,8 +9,7 @@ export function ResearchBriefView({ children }: { children?: ReactNode }) {
           Likely diabetes, hypertension, and heart disease
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/75">
-          The board below groups demonstration people as class 1 (likely) or class 0 at threshold 0.50. One person can
-          appear under more than one condition. This is not a diagnosis.
+          Yes or no for diabetes, hypertension, and heart disease. One person can have more than one. This is an estimate, not a diagnosis.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           <li className="rounded-2xl border border-border bg-white p-4 text-sm">

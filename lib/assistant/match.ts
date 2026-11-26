@@ -95,18 +95,20 @@ export function matchAssistantQuestion(question: string): AssistantMatch {
     },
     {
       id: "patient_register_total",
-      test: (value) => has(value, "on the register", "all patients"),
+      test: (value) =>
+        has(value, "on the register", "all patients", "total patients") ||
+        (has(value, "patient", "people") && has(value, "register") && !has(value, "registered")),
     },
     {
       id: "patient_registrations",
       test: (value) =>
-        has(value, "patient", "registration") &&
+        has(value, "patient", "people", "registration") &&
         !has(value, "on the register", "all patients", "vital", "diagnos", "medicine", "medication", "lab", "cholera", "typhoid", "alert", "duplicate"),
     },
     {
       id: "encounters",
       test: (value) =>
-        has(value, "visit", "encounter") &&
+        has(value, "visit", "encounter", "attendance") &&
         !has(value, "vital", "diagnos", "complaint", "reason for", "by clinic", "each clinic", "per clinic", "compare", "missing", "without", "no "),
     },
     {

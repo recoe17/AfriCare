@@ -99,10 +99,7 @@ export function AskAfriCare({
     <section className="flex h-[min(52rem,calc(100dvh-8.5rem))] min-h-[28rem] flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-sm">
       <header className="border-b border-border px-5 py-4">
         <p className="font-[family-name:var(--font-display)] text-lg font-semibold">Ask AfriCare</p>
-        <p className="mt-1 text-sm text-foreground/70">
-          This is a clinic-count assistant, not ChatGPT and not a diagnosis engine. Ask how many visits, alerts, or
-          incomplete records are stored. Names are never returned. A zero means no matching row.
-        </p>
+        <p className="mt-1 text-sm text-foreground/70">Ask a clinic question. AfriCare looks up the stored counts.</p>
       </header>
 
       <div ref={threadRef} role="log" aria-live="polite" aria-relevant="additions" className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5">
@@ -111,13 +108,13 @@ export function AskAfriCare({
             <article className="mr-auto max-w-[90%] rounded-3xl rounded-tl-md bg-[#f3f7f4] px-4 py-3">
               <p className="text-xs font-medium text-brand">Ask AfriCare</p>
               <p className="mt-1 text-sm leading-relaxed">
-                Ask a count question about your clinics. I look up the same stored totals as the overview. I do not search names, and I do not diagnose.
+                Ask in ordinary language. I will read the clinic records and answer with a count.
               </p>
             </article>
             {examples.length > 0 ? (
               <div className="grid gap-2">
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {examples.slice(0, 4).map((example) => (
+                <div className="grid gap-2 sm:grid-cols-3">
+                  {examples.slice(0, 3).map((example) => (
                     <button
                       key={example.id}
                       type="button"
@@ -131,26 +128,6 @@ export function AskAfriCare({
                     </button>
                   ))}
                 </div>
-                {examples.length > 4 ? (
-                  <details>
-                    <summary className="cursor-pointer text-sm text-foreground/70">More questions</summary>
-                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                      {examples.slice(4).map((example) => (
-                        <button
-                          key={example.id}
-                          type="button"
-                          onClick={() => {
-                            setQuestion(example.example);
-                            inputRef.current?.focus();
-                          }}
-                          className="rounded-2xl border border-border bg-white px-3 py-3 text-left text-sm hover:border-brand"
-                        >
-                          {example.example}
-                        </button>
-                      ))}
-                    </div>
-                  </details>
-                ) : null}
               </div>
             ) : (
               <p className="text-sm">Your account has no count questions available.</p>
@@ -181,39 +158,23 @@ export function AskAfriCare({
         ) : (
           <article key={turn.id} className="mr-auto grid w-full max-w-[92%] gap-3 rounded-3xl rounded-tl-md border border-border bg-white px-4 py-3">
             <p className="text-xs font-medium text-brand">Ask AfriCare</p>
-            <p className="text-sm text-foreground/60">{turn.answer.operation.title}</p>
             <p className="font-[family-name:var(--font-display)] text-xl font-semibold leading-snug">{turn.answer.answer}</p>
-            <dl className="grid gap-2 text-sm sm:grid-cols-3">
-              <div className="rounded-xl bg-[#f3f7f4] px-3 py-2">
-                <dt className="text-xs text-foreground/60">Dates</dt>
-                <dd>{turn.answer.period.from} to {turn.answer.period.to}{turn.answer.period.appliesToCount ? "" : " (not applied to this count)"}</dd>
-              </div>
-              <div className="rounded-xl bg-[#f3f7f4] px-3 py-2">
-                <dt className="text-xs text-foreground/60">Clinics</dt>
-                <dd>{turn.answer.scope.facilityCount} assigned {turn.answer.scope.facilityCount === 1 ? "clinic" : "clinics"}{turn.answer.scope.facilities.length > 0 ? `: ${turn.answer.scope.facilities.map((facility) => facility.name).join(", ")}` : ""}</dd>
-              </div>
-              <div className="rounded-xl bg-[#f3f7f4] px-3 py-2">
-                <dt className="text-xs text-foreground/60">Recorded</dt>
-                <dd className="font-medium">{turn.answer.counts.recorded}{turn.answer.counts.incomplete !== null ? ` · ${turn.answer.counts.incomplete} incomplete` : ""}</dd>
-              </div>
-            </dl>
+            <p className="text-sm text-foreground/70">
+              {turn.answer.period.from} to {turn.answer.period.to}
+              {turn.answer.scope.facilityCount ? ` · ${turn.answer.scope.facilityCount} clinics` : ""}
+            </p>
             {turn.answer.rows.length > 0 ? (
               <RankedBars
                 title={turn.answer.operation.title}
-                caption="Counts from stored rows in the scope above."
+                caption="Stored counts"
                 rows={turn.answer.rows.map((row) => ({ label: diseasePresentationLabel(row.label), value: row.value }))}
               />
             ) : (
               <p className="rounded-2xl border border-border bg-[#f3f7f4] px-4 py-3 text-sm">No chart rows were returned for this question.</p>
             )}
-            <ul className="grid gap-1 text-sm text-foreground/75">
-              {turn.answer.caveats.map((caveat) => (
-                <li key={caveat}>{caveat}</li>
-              ))}
-            </ul>
-            {examples.some((example) => example.id !== turn.answer.operation.id) ? (
+            {examples.filter((example) => example.id !== turn.answer.operation.id).slice(0, 2).length > 0 ? (
               <div className="flex flex-wrap gap-2">
-                {examples.filter((example) => example.id !== turn.answer.operation.id).slice(0, 3).map((example) => (
+                {examples.filter((example) => example.id !== turn.answer.operation.id).slice(0, 2).map((example) => (
                   <button key={example.id} type="button" onClick={() => { setQuestion(example.example); inputRef.current?.focus(); }} className="rounded-full border border-border bg-white px-3 py-1 text-left text-xs">
                     {example.example}
                   </button>
@@ -252,7 +213,7 @@ export function AskAfriCare({
               </select>
             </label>
           </div>
-          <p className="mt-2 text-xs text-foreground/60">Leave the dates empty to use the last 30 days. The answer uses these boxes, not a date typed only in the sentence.</p>
+          <p className="mt-2 text-xs text-foreground/60">Empty dates use the last 30 days.</p>
         </details>
         <div className="flex items-end gap-2">
           <textarea

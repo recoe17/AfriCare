@@ -27,6 +27,9 @@ describe("Ask AfriCare question matching", () => {
     expect(matchAssistantQuestion("Are there duplicate patient identifiers?")).toEqual({ kind: "operation", id: "duplicate_identifiers" });
     expect(matchAssistantQuestion("How many cholera cases were recorded?")).toEqual({ kind: "operation", id: "surveillance_cases" });
     expect(matchAssistantQuestion("How many surveillance alerts are active?")).toEqual({ kind: "operation", id: "surveillance_alerts" });
+    expect(matchAssistantQuestion("What's the visit count?")).toEqual({ kind: "operation", id: "encounters" });
+    expect(matchAssistantQuestion("Any cholera cases?")).toEqual({ kind: "operation", id: "surveillance_cases" });
+    expect(matchAssistantQuestion("How many people are on the register?")).toEqual({ kind: "operation", id: "patient_register_total" });
   });
 
   it("rejects unsupported, misleading, and ambiguous questions without choosing a query", () => {

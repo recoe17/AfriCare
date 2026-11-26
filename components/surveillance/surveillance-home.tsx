@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState, useTransition, type FormEvent } from 
 import { SurveillanceCharts } from "@/components/surveillance/surveillance-charts";
 import { OVERVIEW_DEMONSTRATION_PERIOD } from "@/lib/dashboard/period";
 import { diseasePresentationLabel } from "@/lib/presentation/disease-label";
-import { PROVISIONAL_RULES, SIGNAL_LABEL, SURVEILLANCE_APPROVAL } from "@/lib/surveillance/rules";
+import { PROVISIONAL_RULES, SIGNAL_LABEL } from "@/lib/surveillance/rules";
 
 type CaseItem = {
   id: string;
@@ -149,15 +149,7 @@ export function SurveillanceHome({
       <section className="rounded-2xl border border-border bg-surface/90 p-6">
         <h1 className="text-2xl font-semibold tracking-tight">Cholera and typhoid surveillance</h1>
         <p className="mt-2 text-sm text-foreground/75">
-          Clinics report cases. AfriCare counts those reports by district and province. If a short window reaches a
-          provisional threshold, a person is asked to review. This is not a map of Zimbabwe, not a confirmed outbreak,
-          and not the diabetes models.
-        </p>
-        <p className="mt-2 text-sm text-foreground/75">{SIGNAL_LABEL}</p>
-        <p className="mt-1 text-xs text-foreground/60">
-          Keep the demonstration dates (April–September 2026), read the charts, then click Evaluate rules. Thresholds
-          are provisional ({SURVEILLANCE_APPROVAL.replaceAll("_", " ").toLowerCase()}) — not official Zimbabwe outbreak
-          criteria.
+          Cholera and typhoid counts by district. If a count is high, a person reviews it. This is not a confirmed outbreak.
         </p>
       </section>
 

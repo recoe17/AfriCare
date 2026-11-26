@@ -174,8 +174,7 @@ export function DashboardHome({
           <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">Your clinics</p>
           <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">Overview</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/75">
-            Use the numbered steps above. Test data only. {prettyDate(report.period.from)} to {prettyDate(report.period.to)} for{" "}
-            {report.scope.facilities.map((facility) => facility.name).join(", ") || "your assigned clinics"}. They are not official health statistics.
+            Clinic counts for {prettyDate(report.period.from)} to {prettyDate(report.period.to)}.
           </p>
         </div>
       </div>
@@ -186,17 +185,17 @@ export function DashboardHome({
             title="Patients on the register"
             scope="All time"
             value={report.executive.patients.registeredTotal}
-            hint={`${report.executive.patients.registeredInPeriod} were registered in the selected dates. This card is everyone on the register, including earlier dates.`}
+            hint={`${report.executive.patients.registeredInPeriod} registered in these dates.`}
           />
         ) : null}
         {visits != null ? (
-          <Stat title="Visits" scope="Selected dates" value={visits} hint="Encounters written between the dates above." />
+          <Stat title="Visits" scope="Selected dates" value={visits} hint="Visits in these dates." />
         ) : null}
         {report.ncd ? (
-          <Stat title="Saved risk estimates" scope="Selected dates" value={report.ncd.assessmentsInPeriod} hint="Model results saved in the selected dates. This is not a count of sick patients." />
+          <Stat title="Saved risk estimates" scope="Selected dates" value={report.ncd.assessmentsInPeriod} hint="Saved scores in these dates." />
         ) : null}
         {activeSignals != null ? (
-          <Stat title="Signals to review" scope="Selected dates" value={activeSignals} hint="Provisional signals recorded in these dates. An alert stored on another day is not included. Not a confirmed outbreak." />
+          <Stat title="Signals to review" scope="Selected dates" value={activeSignals} hint="Alerts waiting for review." />
         ) : null}
       </section>
 
@@ -315,7 +314,7 @@ export function DashboardHome({
         <section className="grid gap-4 lg:grid-cols-2" aria-labelledby="surveillance-heading">
           <div className="lg:col-span-2">
             <h2 id="surveillance-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">Cholera and typhoid</h2>
-            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-foreground/70">{report.surveillance.signalLabel} Counts are recorded rows, not cases per population. An alert is not a confirmed outbreak.</p>
+            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-foreground/70">Stored cholera and typhoid counts for these dates.</p>
           </div>
           <div className="lg:col-span-2">
             <SurveillanceAreaBoard rows={report.surveillance.byArea} />
@@ -411,10 +410,9 @@ export function DashboardHome({
         <section className="grid gap-4" aria-labelledby="quality-heading">
           <div>
             <h2 id="quality-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">Missing fields</h2>
-            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-foreground/70">{report.clinical.dataQuality.meaning}</p>
+            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-foreground/70">Visits that still lack a stored field such as vitals.</p>
             <Link href="/data-quality" className="mt-2 inline-block text-sm text-brand hover:underline">Open missing fields</Link>
           </div>
-          <p className="text-sm text-foreground/70">The completeness chart above compares checked rows with incomplete rows. This list is not repeated as separate totals.</p>
         </section>
       ) : null}
 
@@ -423,7 +421,7 @@ export function DashboardHome({
           <div>
             <h2 id="ncd-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">NCD risk estimates</h2>
             <p className="mt-1 max-w-3xl text-sm leading-relaxed text-foreground/70">
-              Diabetes, hypertension, and heart-disease results are model estimates. They are not diagnoses. An ordinary chart usually cannot be scored until the research questions are present.
+              Saved diabetes, hypertension, and heart-disease scores. These are estimates, not diagnoses.
             </p>
           </div>
           {report.ncd.assessmentsInPeriod === 0 ? (

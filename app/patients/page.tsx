@@ -24,9 +24,7 @@ export default async function PatientsPage() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Records</h1>
         <p className="mt-2 text-foreground/75">
-          To show the AI, open the demonstration patient ({DEMO_SCORABLE_MRN}) and run risk assessment. Ordinary patients
-          stop if research fields are missing — those values are not invented. Some dummy records also have inserted NCD
-          labels for the Prediction lab board.
+          Open {DEMO_SCORABLE_MRN} to run a score. Other patients stop if required fields are missing.
         </p>
       </div>
       <Suspense fallback={<p className="text-sm text-foreground/60">Loading patients…</p>}>

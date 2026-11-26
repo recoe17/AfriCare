@@ -1,15 +1,15 @@
 const STEPS = [
   {
-    title: "Run an AI score on the demonstration patient, or use Prediction lab",
-    body: "Open the demonstration patient (number DEMO-CHART-001), choose diabetes or hypertension, and press Run risk assessment. Prediction lab scores a prepared research sample the same way.",
+    title: "Open DEMO-CHART-001",
+    body: "Run risk assessment on that patient, or use Prediction lab.",
   },
   {
-    title: "This chart does not invent survey answers",
-    body: "Diabetes and hypertension models were trained on US BRFSS questions AfriCare does not collect. If those fields are missing here, the run stops. Nothing is guessed.",
+    title: "Missing fields stop the run",
+    body: "Required answers are not filled in.",
   },
   {
-    title: "A saved result is decision support only",
-    body: "When a complete vector exists, the estimate is stored on the chart. It is not a diagnosis and not Zimbabwean clinical validation.",
+    title: "A saved score is an estimate",
+    body: "It is not a diagnosis.",
   },
 ] as const;
 
@@ -20,7 +20,7 @@ export function NcdPredictionFlow() {
         How NCD prediction works
       </h3>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/70">
-        Non-communicable disease scoring covers diabetes, hypertension, and cardiovascular disease. The result is a model-estimated classification from a registered research model. It is not a Zimbabwean clinical validation and not a diagnosis.
+        Diabetes, hypertension, and heart-disease scores. Estimates, not diagnoses.
       </p>
       <ol className="mt-5 grid gap-3">
         {STEPS.map((step, index) => (
