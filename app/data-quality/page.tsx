@@ -15,9 +15,9 @@ export default async function DataQualityPage() {
   return (
     <AppShell user={user} current="data-quality">
       <div>
-        <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">Charts to complete</p>
+        <p className="text-sm font-medium tracking-[0.16em] text-brand uppercase">Missing fields</p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
-          A work list for missing fields
+          Visits still missing a stored field
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/75">
           If a visit was saved without vitals, a diagnosis, a reason for visit, blood pressure, a diagnosis code, or a

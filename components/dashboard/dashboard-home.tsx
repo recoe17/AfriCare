@@ -410,9 +410,9 @@ export function DashboardHome({
       {report.clinical?.dataQuality ? (
         <section className="grid gap-4" aria-labelledby="quality-heading">
           <div>
-            <h2 id="quality-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">Charts to complete</h2>
+            <h2 id="quality-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold">Missing fields</h2>
             <p className="mt-1 max-w-3xl text-sm leading-relaxed text-foreground/70">{report.clinical.dataQuality.meaning}</p>
-            <Link href="/data-quality" className="mt-2 inline-block text-sm text-brand hover:underline">Open the work list</Link>
+            <Link href="/data-quality" className="mt-2 inline-block text-sm text-brand hover:underline">Open missing fields</Link>
           </div>
           <p className="text-sm text-foreground/70">The completeness chart above compares checked rows with incomplete rows. This list is not repeated as separate totals.</p>
         </section>

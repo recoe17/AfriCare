@@ -279,7 +279,7 @@ async function clinicalSection(
 }
 
 const QUALITY_MEANING =
-  "Charts to complete is a work list: a stored visit or row is missing a field such as vitals or a diagnosis code. A recorded count of zero means nothing was stored in these dates. Neither number is a clinical finding, and nothing is filled in automatically.";
+  "Missing fields lists visits or rows that still lack a stored detail such as vitals or a diagnosis code. A recorded count of zero means nothing was stored in these dates. Neither number is a clinical finding, and nothing is filled in automatically.";
 
 async function dataQuality(
   user: AuthenticatedUser,
