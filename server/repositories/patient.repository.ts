@@ -1,4 +1,4 @@
-import type { IdentifierType, Prisma, Sex } from "@prisma/client";
+import { Prisma, type IdentifierType, type Sex } from "@prisma/client";
 
 import { prisma } from "@/lib/db/prisma";
 import { DEMO_SCORABLE_PREFIX } from "@/lib/risk/demo-scorable-chart";
