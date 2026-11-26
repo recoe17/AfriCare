@@ -247,21 +247,18 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
                     {patient.surname}, {patient.firstName}
                     {patient.middleName ? ` ${patient.middleName}` : ""}
                   </Link>
-                  {scorable ? (
-                    <span className="ml-2 rounded-full bg-[#08382b] px-2 py-0.5 text-[11px] font-medium text-white">
-                      Score this chart
-                    </span>
-                  ) : null}
                 </td>
-                <td className="px-4 py-3 font-mono text-xs">{patient.facilityMrn ?? "—"}</td>
-                <td className="px-4 py-3">{patient.dateOfBirth}</td>
+                <td className="px-4 py-3 font-mono text-xs whitespace-nowrap">{patient.facilityMrn ?? "—"}</td>
+                <td className="px-4 py-3 whitespace-nowrap">{patient.dateOfBirth}</td>
                 <td className="px-4 py-3">{patient.registeredFacility.name}</td>
-                <td className="px-4 py-3">{patient.isActive ? "Active" : "Inactive"}</td>
+                <td className="px-4 py-3 whitespace-nowrap">{patient.isActive ? "Active" : "Inactive"}</td>
                 <td className="px-4 py-3">
                   {scorable ? (
-                    <span className="rounded-full bg-[#08382b] px-2 py-0.5 text-[11px] font-medium text-white">Ready to score</span>
+                    <span className="inline-flex whitespace-nowrap rounded-full bg-[#e8f6ee] px-2 py-0.5 text-[11px] font-medium text-brand">
+                      Ready
+                    </span>
                   ) : (
-                    <span className="text-foreground/60">Missing research fields</span>
+                    <span className="text-foreground/60">Missing fields</span>
                   )}
                 </td>
               </tr>
