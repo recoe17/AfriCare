@@ -23,9 +23,6 @@ export default async function NewPatientPage() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Register patient</h1>
-          <p className="mt-2 text-foreground/75">
-            Create a demographic record and facility medical record number.
-          </p>
         </div>
         <Link href="/patients" className="text-sm text-brand hover:underline">
           Back to list

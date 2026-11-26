@@ -17,9 +17,9 @@ const STEPS: Array<{
   {
     id: "patients",
     n: "1",
-    href: `/patients?scoring=ready`,
+    href: `/patients/new`,
     title: "Score a patient",
-    hint: "Click a name, then Run risk assessment",
+    hint: "Register, fill research fields, then score",
     show: (user) => user.permissions.includes(PERMISSIONS.PATIENT_READ),
   },
   {

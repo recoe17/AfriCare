@@ -1,5 +1,10 @@
 import { IdentifierType } from "@prisma/client";
 
+import {
+  isCompleteResearchCodedSnapshot,
+  type ResearchCodedSnapshot,
+} from "@/lib/risk/research-coded-snapshot";
+
 import { PERMISSIONS } from "@/lib/auth/constants";
 import { buildFacilityMrnCandidate } from "@/lib/patients/mrn";
 import type {
@@ -24,6 +29,7 @@ import {
   getFacilityCode,
   mrnExistsAtFacility,
   reactivatePatient,
+  saveResearchCodedFeatures,
   softDeactivatePatient,
   updatePatientDemographics,
 } from "@/server/repositories/patient.repository";
@@ -48,6 +54,7 @@ function toListItem(patient: Awaited<ReturnType<typeof findPatientsPaged>>["item
     sex: patient.sex,
     isActive: patient.isActive,
     facilityMrn: mrn,
+    researchCodedReady: isCompleteResearchCodedSnapshot(patient.researchCodedFeatures),
     registeredFacility: patient.registeredFacility,
     createdAt: patient.createdAt.toISOString(),
   };
@@ -67,6 +74,8 @@ function toDetail(patient: NonNullable<Awaited<ReturnType<typeof findPatientById
     cityOrVillage: patient.cityOrVillage,
     emergencyContactName: patient.emergencyContactName,
     emergencyContactPhone: patient.emergencyContactPhone,
+    researchCodedFeatures: patient.researchCodedFeatures,
+    researchCodedReady: isCompleteResearchCodedSnapshot(patient.researchCodedFeatures),
     isActive: patient.isActive,
     deletedAt: patient.deletedAt?.toISOString() ?? null,
     createdAt: patient.createdAt.toISOString(),
@@ -270,6 +279,40 @@ export async function registerPatient(
     }
     throw error;
   }
+}
+
+export async function savePatientResearchCodedFeatures(
+  user: AuthenticatedUser,
+  patientId: string,
+  snapshot: ResearchCodedSnapshot,
+  meta: AuthzMeta = {},
+) {
+  await requirePermission(user, PERMISSIONS.RISK_ASSESSMENT_CREATE, meta);
+  const facilityIds = authorizedFacilityIds(user);
+  const existing = await findPatientByIdInFacilities(patientId, facilityIds);
+  if (!existing) {
+    throw new PatientServiceError("Patient not found.", 404, "NOT_FOUND");
+  }
+  await requirePermissionInFacility(
+    user,
+    PERMISSIONS.RISK_ASSESSMENT_CREATE,
+    existing.registeredFacilityId,
+    meta,
+  );
+  const updated = await saveResearchCodedFeatures(patientId, facilityIds, snapshot);
+  if (!updated) {
+    throw new PatientServiceError("Patient not found.", 404, "NOT_FOUND");
+  }
+  await recordAuditEvent({
+    actorUserId: user.id,
+    action: "patient.research_coded_features.save",
+    entityType: "Patient",
+    entityId: patientId,
+    outcome: "SUCCESS",
+    ipAddress: meta.ipAddress,
+    userAgent: meta.userAgent,
+  });
+  return toDetail(updated);
 }
 
 export async function updatePatient(

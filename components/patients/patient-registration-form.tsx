@@ -109,8 +109,32 @@ export function PatientRegistrationForm() {
   const fieldClass =
     "w-full rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none ring-brand focus:ring-2";
 
+  function fillDummy() {
+    setValue("firstName", CLINIC_PLACEHOLDERS.firstName);
+    setValue("middleName", CLINIC_PLACEHOLDERS.middleName);
+    setValue("surname", CLINIC_PLACEHOLDERS.surname);
+    setValue("dateOfBirth", CLINIC_PLACEHOLDERS.dateOfBirth);
+    setValue("sex", "FEMALE");
+    setValue("phone", CLINIC_PLACEHOLDERS.phone);
+    setValue("email", CLINIC_PLACEHOLDERS.email);
+    setValue("addressLine", CLINIC_PLACEHOLDERS.addressLine);
+    setValue("cityOrVillage", CLINIC_PLACEHOLDERS.cityOrVillage);
+    setValue("nationalId", CLINIC_PLACEHOLDERS.nationalId);
+    setValue("emergencyContactName", CLINIC_PLACEHOLDERS.emergencyContactName);
+    setValue("emergencyContactPhone", CLINIC_PLACEHOLDERS.emergencyContactPhone);
+    setValue("otherIdentifier", CLINIC_PLACEHOLDERS.otherIdentifier);
+  }
+
   return (
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
+      <button
+        type="button"
+        className="rounded-lg border border-border bg-white px-3 py-2 text-sm"
+        disabled={pending}
+        onClick={fillDummy}
+      >
+        Fill dummy details
+      </button>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="mb-1 block text-sm font-medium" htmlFor="firstName">
@@ -244,12 +268,6 @@ export function PatientRegistrationForm() {
           />
         </div>
       </div>
-
-      <p className="text-sm text-foreground/70">
-        Grey text is a dummy value you can copy. A new clinic registration still cannot be scored — the NCD models need
-        research codes that are not on this form. Use a Ready-to-score DEMO-CHART patient, or paste the research numbers
-        in Prediction lab.
-      </p>
 
       {error ? (
         <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">

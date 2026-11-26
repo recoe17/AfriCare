@@ -9,6 +9,7 @@ import type { RiskDisease, Sex } from "@prisma/client";
 
 import { ageYearsAt, brfssAgeBucket } from "@/lib/risk/age";
 import { demoResearchFeaturesFor, isDemoScorableChart } from "@/lib/risk/demo-scorable-chart";
+import { featuresFromSnapshot } from "@/lib/risk/research-coded-snapshot";
 import {
   MODEL_META,
   RESEARCH_FEATURES,
@@ -70,7 +71,13 @@ async function loadClinicalContext(patientId: string, assessedAt: Date) {
   const [patient, vitals, labs, diagnoses] = await Promise.all([
     prisma.patient.findUnique({
       where: { id: patientId },
-      select: { id: true, dateOfBirth: true, sex: true, identifiers: { select: { identifierValue: true } } },
+      select: {
+        id: true,
+        dateOfBirth: true,
+        sex: true,
+        researchCodedFeatures: true,
+        identifiers: { select: { identifierValue: true } },
+      },
     }),
     prisma.vitalSign.findMany({
       where: {
@@ -163,6 +170,22 @@ export async function extractFeaturesForModel(
         source: demoMrn,
         reason:
           "Prepared research-coded snapshot on the demonstration chart. Not derived from Zimbabwe clinic observations.",
+      })),
+      missingFeatures: [],
+    };
+  }
+  const entered = featuresFromSnapshot(ctx.patient.researchCodedFeatures, meta.mlDisease);
+  if (entered) {
+    return {
+      modelId,
+      disease: meta.disease,
+      features: entered,
+      traces: required.map((feature) => ({
+        feature,
+        status: "AVAILABLE" as const,
+        value: entered[feature] as number,
+        source: "research-coded-entry",
+        reason: "Staff-entered research-coded fields. Not inferred from clinic vitals or notes.",
       })),
       missingFeatures: [],
     };

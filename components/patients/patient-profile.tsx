@@ -14,6 +14,7 @@ import { PatientDiagnosisList } from "@/components/clinical/diagnosis-ui";
 import { PatientMedicationList } from "@/components/clinical/medication-ui";
 import { PatientAllergySection } from "@/components/clinical/allergy-ui";
 import { PatientLaboratoryList } from "@/components/clinical/laboratory-ui";
+import { ResearchCodedForm } from "@/components/risk/research-coded-form";
 import { PatientRiskSection } from "@/components/risk/patient-risk-section";
 import { isDemoScorableChart } from "@/lib/risk/demo-scorable-chart";
 
@@ -30,6 +31,8 @@ type PatientDetail = {
   cityOrVillage: string | null;
   emergencyContactName: string | null;
   emergencyContactPhone: string | null;
+  researchCodedFeatures?: unknown;
+  researchCodedReady?: boolean;
   isActive: boolean;
   createdAt: string;
   registeredFacility: { id: string; code: string; name: string };
@@ -244,7 +247,10 @@ export function PatientProfile({
           ...(canReadMedications ? [{ href: "#medications", label: "Medications" }] : []),
           ...(canReadLabs ? [{ href: "#laboratory", label: "Laboratory" }] : []),
           ...(canReadRisk || canCreateRisk
-            ? [{ href: "#risk-assessment", label: "Risk assessment" }]
+            ? [
+                { href: "#research-fields", label: "Research fields" },
+                { href: "#risk-assessment", label: "Risk assessment" },
+              ]
             : []),
         ]}
       />
@@ -396,6 +402,14 @@ export function PatientProfile({
 
       <PatientLaboratoryList patientId={patient.id} canRead={canReadLabs} />
 
+      {canReadRisk || canCreateRisk ? (
+        <ResearchCodedForm
+          patientId={patient.id}
+          initialSnapshot={patient.researchCodedFeatures}
+          canSave={canCreateRisk && patient.isActive}
+        />
+      ) : null}
+
       <PatientRiskSection
         patientId={patient.id}
         canRead={canReadRisk}
@@ -403,6 +417,7 @@ export function PatientProfile({
         patientActive={patient.isActive}
         canReadEncounters={canReadEncounters}
         identifierValues={patient.identifiers.map((item) => item.identifierValue)}
+        researchCodedReady={Boolean(patient.researchCodedReady)}
       />
     </div>
   );

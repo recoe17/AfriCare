@@ -1,4 +1,4 @@
-/** Copyable dummy values for oral data-entry. They do not create a live NCD score. */
+/** Dummy clinic values for Fill dummy details. */
 export const CLINIC_PLACEHOLDERS = {
   firstName: "Tendai",
   middleName: "R.",

@@ -21,6 +21,7 @@ const listSelect = {
   dateOfBirth: true,
   sex: true,
   isActive: true,
+  researchCodedFeatures: true,
   registeredFacilityId: true,
   createdAt: true,
   registeredFacility: {
@@ -70,12 +71,14 @@ function statusWhere(
 }
 
 function scoringWhere(scoring: PatientListFilters["scoring"]): Prisma.PatientWhereInput {
-  if (scoring === "ready") {
-    return { identifiers: { some: { identifierValue: { startsWith: DEMO_SCORABLE_PREFIX } } } };
-  }
-  if (scoring === "missing") {
-    return { NOT: { identifiers: { some: { identifierValue: { startsWith: DEMO_SCORABLE_PREFIX } } } } };
-  }
+  const ready = {
+    OR: [
+      { identifiers: { some: { identifierValue: { startsWith: DEMO_SCORABLE_PREFIX } } } },
+      { researchCodedFeatures: { not: Prisma.DbNull } },
+    ],
+  };
+  if (scoring === "ready") return ready;
+  if (scoring === "missing") return { NOT: ready };
   return {};
 }
 
@@ -288,6 +291,23 @@ export async function getFacilityCode(facilityId: string): Promise<string | null
   });
   if (!facility || !facility.isActive) return null;
   return facility.code;
+}
+
+export async function saveResearchCodedFeatures(
+  patientId: string,
+  facilityIds: string[],
+  features: Prisma.InputJsonValue,
+) {
+  const existing = await prisma.patient.findFirst({
+    where: { id: patientId, registeredFacilityId: { in: facilityIds } },
+    select: { id: true },
+  });
+  if (!existing) return null;
+  return prisma.patient.update({
+    where: { id: patientId },
+    data: { researchCodedFeatures: features },
+    include: detailInclude,
+  });
 }
 
 export async function mrnExistsAtFacility(facilityId: string, identifierValue: string) {

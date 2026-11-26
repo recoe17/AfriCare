@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 
 import { RiskAssessmentResults, type RiskAssessmentView } from "@/components/risk/risk-assessment-results";
-import { DEMO_SCORABLE_MRN, isDemoScorableChart } from "@/lib/risk/demo-scorable-chart";
+import { isDemoScorableChart } from "@/lib/risk/demo-scorable-chart";
 import {
   CLINICAL_DISCLAIMER,
   CVD_CANDIDATE_NOTE,
@@ -44,6 +44,7 @@ export function PatientRiskSection({
   patientActive,
   canReadEncounters,
   identifierValues = [],
+  researchCodedReady = false,
 }: {
   patientId: string;
   canRead: boolean;
@@ -51,8 +52,9 @@ export function PatientRiskSection({
   patientActive: boolean;
   canReadEncounters: boolean;
   identifierValues?: string[];
+  researchCodedReady?: boolean;
 }) {
-  const scorableDemo = isDemoScorableChart(identifierValues);
+  const scorableDemo = isDemoScorableChart(identifierValues) || researchCodedReady;
   const [diseases, setDiseases] = useState<RiskDiseaseId[]>(
     scorableDemo ? ["DIABETES", "HYPERTENSION", "CARDIOVASCULAR_DISEASE"] : [],
   );
@@ -185,27 +187,18 @@ export function PatientRiskSection({
     <section id="risk-assessment" className="scroll-mt-24 space-y-4 rounded-2xl border border-border bg-surface/90 p-6">
       <div>
         <h3 className="text-lg font-medium">Risk assessment</h3>
-        <p className="mt-1 text-sm text-foreground/70">
-          {scorableDemo
-            ? "This DEMO-CHART patient already has the research codes the models need. Press Run risk assessment. Then open Prediction lab to show the same numbers on logistic regression and the decision tree."
-            : "Clinic vitals and notes are not the research vector. Filling this form does not invent BRFSS or Cleveland fields. Open a Ready-to-score DEMO-CHART patient, or type the grey placeholders in Prediction lab."}
-        </p>
+        {scorableDemo ? (
+          <p className="mt-1 text-sm text-foreground/70">Press Run risk assessment.</p>
+        ) : (
+          <p className="mt-1 text-sm text-foreground/70">Save the research fields above first.</p>
+        )}
       </div>
 
       {scorableDemo ? (
         <p className="rounded-lg border border-border bg-white px-3 py-2 text-sm" role="note">
           {CLINICAL_DISCLAIMER}
         </p>
-      ) : (
-        <p className="flex flex-wrap gap-3 text-sm">
-          <Link href={`/patients?q=${DEMO_SCORABLE_MRN}`} className="rounded-full bg-[#08382b] px-4 py-2 font-medium text-white">
-            Open demonstration patient
-          </Link>
-          <Link href="/research" className="rounded-full border border-border bg-white px-4 py-2 font-medium">
-            Open Prediction lab
-          </Link>
-        </p>
-      )}
+      ) : null}
 
       {error ? (
         <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">

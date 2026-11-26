@@ -382,6 +382,8 @@ model Patient {
   createdAt              DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt              DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
   createdById            String?   @map("created_by_id") @db.Uuid
+  /// Entered BRFSS/Cleveland codes for a live score. Not inferred from clinic vitals.
+  researchCodedFeatures  Json?     @map("research_coded_features")
 
   registeredFacility Facility            @relation(fields: [registeredFacilityId], references: [id], onDelete: Restrict)
   createdBy          User?               @relation("PatientCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)

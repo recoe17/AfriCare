@@ -17,6 +17,7 @@ type PatientListItem = {
   sex: string;
   isActive: boolean;
   facilityMrn: string | null;
+  researchCodedReady?: boolean;
   registeredFacility: { id: string; code: string; name: string };
   createdAt: string;
 };
@@ -188,7 +189,6 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
           className="rounded-2xl border border-brand bg-[#e8f6ee] px-4 py-3 text-left"
         >
           <p className="text-sm font-medium text-[#08382b]">Ready to score</p>
-          <p className="mt-1 text-sm text-foreground/70">These patients have every research field. Run the AI here.</p>
         </button>
         <button
           type="button"
@@ -196,7 +196,6 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
           className="rounded-2xl border border-border bg-white px-4 py-3 text-left"
         >
           <p className="text-sm font-medium">Missing research fields</p>
-          <p className="mt-1 text-sm text-foreground/70">Ordinary clinic records. A live score stops; nothing is invented.</p>
         </button>
       </div>
 
@@ -234,9 +233,13 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
               </tr>
             ) : null}
             {[...(data?.items ?? [])]
-              .sort((left, right) => Number(isDemoScorableMrn(right.facilityMrn)) - Number(isDemoScorableMrn(left.facilityMrn)))
+              .sort(
+                (left, right) =>
+                  Number(isDemoScorableMrn(right.facilityMrn) || right.researchCodedReady) -
+                  Number(isDemoScorableMrn(left.facilityMrn) || left.researchCodedReady),
+              )
               .map((patient) => {
-              const scorable = isDemoScorableMrn(patient.facilityMrn);
+              const scorable = isDemoScorableMrn(patient.facilityMrn) || Boolean(patient.researchCodedReady);
               return (
               <tr key={patient.id} className={`border-b border-border/70 transition last:border-0 ${scorable ? "bg-[#e8f6ee]" : "hover:bg-brand-muted/40"}`}>
                 <td className="px-4 py-3">

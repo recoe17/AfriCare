@@ -182,8 +182,8 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
         </h2>
         <p className="mt-2 max-w-2xl text-lg font-medium leading-snug">{QUESTION[disease]}</p>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/75">
-          Type the grey placeholder into each box, or press Load sample. Switch Model between logistic regression and the
-          decision tree, then Run prediction. Incomplete boxes are not filled in. The answer is not saved to a chart.
+          Load sample, switch the model, then run prediction. Empty boxes are not filled with defaults. Not saved to a
+          chart.
         </p>
       </div>
 
@@ -256,7 +256,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
 
       <details open className="rounded-2xl border border-border/80 bg-brand-muted/20 p-3">
         <summary className="cursor-pointer text-sm font-medium">
-          Research features ({selected.features.length}) — copy the grey placeholder; empty boxes are not filled with defaults
+          Research features ({selected.features.length}) — empty boxes are not filled with defaults
         </summary>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {selected.features.map((name) => {

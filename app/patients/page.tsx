@@ -23,8 +23,8 @@ export default async function PatientsPage() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Records</h1>
         <p className="mt-2 text-foreground/75">
-          Click a green name, then Run risk assessment. Ordinary records cannot be scored because required research
-          fields are missing.
+          Register a patient, save research fields, then run the score. Ordinary records without those fields cannot be
+          scored.
         </p>
       </div>
       <Suspense fallback={<p className="text-sm text-foreground/60">Loading patients…</p>}>

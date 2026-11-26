@@ -28,7 +28,7 @@ describe("demonstration navigation", () => {
     expect(html).toContain("Score a patient");
     expect(html).toContain("Compare the models");
     expect(html).toContain("Check outbreak signals");
-    expect(html).toContain("Click a name, then Run risk assessment");
-    expect(html).toContain("scoring=ready");
+    expect(html).toContain("Register, fill research fields, then score");
+    expect(html).toContain("/patients/new");
   });
 });
