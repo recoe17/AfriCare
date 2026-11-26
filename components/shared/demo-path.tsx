@@ -51,34 +51,34 @@ export function DemoPath({
   if (steps.length === 0) return null;
 
   return (
-    <nav aria-label="How to show AfriCare" className="rounded-2xl border border-brand/20 bg-brand-muted/40 p-3">
-      <p className="mb-2 text-sm font-medium text-[#08382b]">How to show AfriCare — click 1, then 2, then 3</p>
-      <div className="grid gap-2 sm:grid-cols-3">
-        {steps.map((step) => {
-          const active = current === step.id;
-          return (
-            <Link
-              key={step.id}
-              href={step.href}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2 ${
-                active ? "bg-[#08382b] text-white" : "bg-white text-foreground hover:bg-white/80"
+    <nav
+      aria-label="Demonstration path"
+      className="grid gap-2 rounded-2xl border border-brand/20 bg-brand-muted/40 p-3 sm:grid-cols-3"
+    >
+      {steps.map((step) => {
+        const active = current === step.id;
+        return (
+          <Link
+            key={step.id}
+            href={step.href}
+            className={`flex items-center gap-3 rounded-xl px-3 py-2 ${
+              active ? "bg-[#08382b] text-white" : "bg-white text-foreground hover:bg-white/80"
+            }`}
+          >
+            <span
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
+                active ? "bg-white text-[#08382b]" : "bg-[#08382b] text-white"
               }`}
             >
-              <span
-                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
-                  active ? "bg-white text-[#08382b]" : "bg-[#08382b] text-white"
-                }`}
-              >
-                {step.n}
-              </span>
-              <span>
-                <span className="block text-sm font-medium">{step.title}</span>
-                <span className={`block text-xs ${active ? "text-white/75" : "text-foreground/60"}`}>{step.hint}</span>
-              </span>
-            </Link>
-          );
-        })}
-      </div>
+              {step.n}
+            </span>
+            <span>
+              <span className="block text-sm font-medium">{step.title}</span>
+              <span className={`block text-xs ${active ? "text-white/75" : "text-foreground/60"}`}>{step.hint}</span>
+            </span>
+          </Link>
+        );
+      })}
     </nav>
   );
 }
