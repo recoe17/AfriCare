@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 
+import { CLINIC_PLACEHOLDERS } from "@/lib/demo/clinic-placeholders";
+
 type Facility = { id: string; code: string; name: string; isPrimary: boolean };
 
 type FormValues = {
@@ -114,19 +116,19 @@ export function PatientRegistrationForm() {
           <label className="mb-1 block text-sm font-medium" htmlFor="firstName">
             First name *
           </label>
-          <input id="firstName" className={fieldClass} disabled={pending} {...register("firstName")} />
+          <input id="firstName" className={fieldClass} placeholder={CLINIC_PLACEHOLDERS.firstName} disabled={pending} {...register("firstName")} />
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium" htmlFor="middleName">
             Middle name
           </label>
-          <input id="middleName" className={fieldClass} disabled={pending} {...register("middleName")} />
+          <input id="middleName" className={fieldClass} placeholder={CLINIC_PLACEHOLDERS.middleName} disabled={pending} {...register("middleName")} />
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium" htmlFor="surname">
             Surname *
           </label>
-          <input id="surname" className={fieldClass} disabled={pending} {...register("surname")} />
+          <input id="surname" className={fieldClass} placeholder={CLINIC_PLACEHOLDERS.surname} disabled={pending} {...register("surname")} />
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium" htmlFor="dateOfBirth">
@@ -173,19 +175,19 @@ export function PatientRegistrationForm() {
           <label className="mb-1 block text-sm font-medium" htmlFor="phone">
             Phone
           </label>
-          <input id="phone" className={fieldClass} disabled={pending} {...register("phone")} />
+          <input id="phone" className={fieldClass} placeholder={CLINIC_PLACEHOLDERS.phone} disabled={pending} {...register("phone")} />
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium" htmlFor="email">
             Email
           </label>
-          <input id="email" type="email" className={fieldClass} disabled={pending} {...register("email")} />
+          <input id="email" type="email" className={fieldClass} placeholder={CLINIC_PLACEHOLDERS.email} disabled={pending} {...register("email")} />
         </div>
         <div className="sm:col-span-2">
           <label className="mb-1 block text-sm font-medium" htmlFor="addressLine">
             Address
           </label>
-          <input id="addressLine" className={fieldClass} disabled={pending} {...register("addressLine")} />
+          <input id="addressLine" className={fieldClass} placeholder={CLINIC_PLACEHOLDERS.addressLine} disabled={pending} {...register("addressLine")} />
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium" htmlFor="cityOrVillage">
@@ -194,6 +196,7 @@ export function PatientRegistrationForm() {
           <input
             id="cityOrVillage"
             className={fieldClass}
+            placeholder={CLINIC_PLACEHOLDERS.cityOrVillage}
             disabled={pending}
             {...register("cityOrVillage")}
           />
@@ -202,7 +205,7 @@ export function PatientRegistrationForm() {
           <label className="mb-1 block text-sm font-medium" htmlFor="nationalId">
             National ID (optional)
           </label>
-          <input id="nationalId" className={fieldClass} disabled={pending} {...register("nationalId")} />
+          <input id="nationalId" className={fieldClass} placeholder={CLINIC_PLACEHOLDERS.nationalId} disabled={pending} {...register("nationalId")} />
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium" htmlFor="emergencyContactName">
@@ -211,6 +214,7 @@ export function PatientRegistrationForm() {
           <input
             id="emergencyContactName"
             className={fieldClass}
+            placeholder={CLINIC_PLACEHOLDERS.emergencyContactName}
             disabled={pending}
             {...register("emergencyContactName")}
           />
@@ -222,6 +226,7 @@ export function PatientRegistrationForm() {
           <input
             id="emergencyContactPhone"
             className={fieldClass}
+            placeholder={CLINIC_PLACEHOLDERS.emergencyContactPhone}
             disabled={pending}
             {...register("emergencyContactPhone")}
           />
@@ -233,6 +238,7 @@ export function PatientRegistrationForm() {
           <input
             id="otherIdentifier"
             className={fieldClass}
+            placeholder={CLINIC_PLACEHOLDERS.otherIdentifier}
             disabled={pending}
             {...register("otherIdentifier")}
           />
@@ -240,8 +246,9 @@ export function PatientRegistrationForm() {
       </div>
 
       <p className="text-sm text-foreground/70">
-        A facility medical record number will be generated automatically and is not based on national
-        ID, phone, date of birth, or surname.
+        Grey text is a dummy value you can copy. A new clinic registration still cannot be scored — the NCD models need
+        research codes that are not on this form. Use a Ready-to-score DEMO-CHART patient, or paste the research numbers
+        in Prediction lab.
       </p>
 
       {error ? (

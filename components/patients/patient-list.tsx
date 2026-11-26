@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, useTransition } from "react";
 
-import { DEMO_SCORABLE_MRN } from "@/lib/risk/demo-scorable-chart";
+import { isDemoScorableMrn } from "@/lib/risk/demo-scorable-chart";
 
 type Facility = { id: string; code: string; name: string; isPrimary: boolean };
 
@@ -184,11 +184,11 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
       <div className="grid gap-3 sm:grid-cols-2">
         <button
           type="button"
-          onClick={() => updateQuery({ scoring: "ready", q: DEMO_SCORABLE_MRN })}
+          onClick={() => updateQuery({ scoring: "ready", q: "" })}
           className="rounded-2xl border border-brand bg-[#e8f6ee] px-4 py-3 text-left"
         >
           <p className="text-sm font-medium text-[#08382b]">Ready to score</p>
-          <p className="mt-1 text-sm text-foreground/70">DEMO-CHART-001 has every research field. Run the AI here.</p>
+          <p className="mt-1 text-sm text-foreground/70">Ten DEMO-CHART patients have every research field. Run the AI here.</p>
         </button>
         <button
           type="button"
@@ -234,9 +234,9 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
               </tr>
             ) : null}
             {[...(data?.items ?? [])]
-              .sort((left, right) => Number(right.facilityMrn === DEMO_SCORABLE_MRN) - Number(left.facilityMrn === DEMO_SCORABLE_MRN))
+              .sort((left, right) => Number(isDemoScorableMrn(right.facilityMrn)) - Number(isDemoScorableMrn(left.facilityMrn)))
               .map((patient) => {
-              const scorable = patient.facilityMrn === DEMO_SCORABLE_MRN;
+              const scorable = isDemoScorableMrn(patient.facilityMrn);
               return (
               <tr key={patient.id} className={`border-b border-border/70 transition last:border-0 ${scorable ? "bg-[#e8f6ee]" : "hover:bg-brand-muted/40"}`}>
                 <td className="px-4 py-3">

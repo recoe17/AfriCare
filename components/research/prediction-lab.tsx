@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { summarizeIndividualScores } from "@/lib/research/individual-prediction";
 import { researchFeatureHint, researchFeatureLabel } from "@/lib/research/feature-labels";
+import { demoResearchFeaturesForModel } from "@/lib/risk/demo-scorable-chart";
 import type { LabModel, LabPersonResult, LabPrediction } from "@/server/research/lab";
 
 type SampleResponse = {
@@ -181,8 +182,8 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
         </h2>
         <p className="mt-2 max-w-2xl text-lg font-medium leading-snug">{QUESTION[disease]}</p>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/75">
-          If every required field is recorded, this person can be scored for diabetes, hypertension, and cardiovascular
-          disease in one pass. Incomplete conditions are skipped. Nothing is filled in. The answer is not saved to a chart.
+          Type the grey placeholder into each box, or press Load sample. Switch Model between logistic regression and the
+          decision tree, then Run prediction. Incomplete boxes are not filled in. The answer is not saved to a chart.
         </p>
       </div>
 
@@ -253,13 +254,15 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
         </p>
       ) : null}
 
-      <details className="rounded-2xl border border-border/80 bg-brand-muted/20 p-3">
+      <details open className="rounded-2xl border border-border/80 bg-brand-muted/20 p-3">
         <summary className="cursor-pointer text-sm font-medium">
-          Research features ({selected.features.length}) — empty boxes are not filled with defaults
+          Research features ({selected.features.length}) — copy the grey placeholder; empty boxes are not filled with defaults
         </summary>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {selected.features.map((name) => {
             const hint = researchFeatureHint(name);
+            const sample = demoResearchFeaturesForModel(selected.modelId);
+            const placeholder = sample && typeof sample[name] === "number" ? String(sample[name]) : "";
             return (
               <label key={name} className="grid gap-1 text-sm">
                 <span className="font-medium">{researchFeatureLabel(name)}</span>
@@ -269,6 +272,7 @@ export function PredictionLab({ catalogue }: { catalogue: LabModel[] }) {
                   className="rounded-lg border border-border px-3 py-2"
                   inputMode="decimal"
                   aria-label={researchFeatureLabel(name)}
+                  placeholder={placeholder}
                   value={values[name] ?? ""}
                   onChange={(event) => setValues((current) => ({ ...current, [name]: event.target.value }))}
                 />

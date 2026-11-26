@@ -139,7 +139,8 @@ export async function extractFeaturesForModel(
   }
 
   const years = ageYearsAt(ctx.patient.dateOfBirth, assessedAt);
-  if (isDemoScorableChart(ctx.patient.identifiers.map((item) => item.identifierValue))) {
+  const identifierValues = ctx.patient.identifiers.map((item) => item.identifierValue);
+  if (isDemoScorableChart(identifierValues)) {
     const snapshot = demoResearchFeaturesFor(meta.mlDisease);
     if (!snapshot) {
       return {
@@ -150,6 +151,7 @@ export async function extractFeaturesForModel(
         missingFeatures: [...required],
       };
     }
+    const demoMrn = identifierValues.find((value) => value.startsWith("DEMO-CHART-")) ?? "DEMO-CHART";
     return {
       modelId,
       disease: meta.disease,
@@ -158,7 +160,7 @@ export async function extractFeaturesForModel(
         feature,
         status: "AVAILABLE" as const,
         value: snapshot[feature] as number,
-        source: "DEMO-CHART-001",
+        source: demoMrn,
         reason:
           "Prepared research-coded snapshot on the demonstration chart. Not derived from Zimbabwe clinic observations.",
       })),

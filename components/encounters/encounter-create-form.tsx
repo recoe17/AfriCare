@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 
+import { CLINIC_PLACEHOLDERS } from "@/lib/demo/clinic-placeholders";
+
 type Facility = { id: string; code: string; name: string; isPrimary: boolean };
 
 type FormValues = {
@@ -161,6 +163,7 @@ export function EncounterCreateForm({
           id="chiefComplaint"
           rows={3}
           className={fieldClass}
+          placeholder={CLINIC_PLACEHOLDERS.chiefComplaint}
           disabled={pending}
           {...register("chiefComplaint")}
         />
@@ -174,6 +177,7 @@ export function EncounterCreateForm({
           id="clinicalNotes"
           rows={4}
           className={fieldClass}
+          placeholder={CLINIC_PLACEHOLDERS.clinicalNotes}
           disabled={pending}
           {...register("clinicalNotes")}
         />

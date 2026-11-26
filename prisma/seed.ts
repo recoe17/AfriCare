@@ -341,7 +341,7 @@ async function main() {
   });
 
   console.log("AfriCare development seed complete.");
-  console.log("Demonstration patients: Tendai DemoChart and Rudo DemoScore.");
+  console.log("Demonstration patients: ten DEMO-CHART charts plus Rudo DemoScore.");
   console.log("NCD overview labels on existing SYN6M records: npx tsx prisma/seed-ncd-overview.ts");
   console.log("Dev password is configured via SEED_DEV_PASSWORD (see .env.example).");
   console.log(

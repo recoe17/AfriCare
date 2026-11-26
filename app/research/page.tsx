@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
+import { AlgorithmCompare } from "@/components/research/algorithm-compare";
 import { PredictionLab } from "@/components/research/prediction-lab";
 import { PredictionOverview } from "@/components/research/prediction-overview";
 import { ResearchBriefView } from "@/components/research/research-brief";
@@ -34,6 +35,7 @@ export default async function ResearchPage() {
     <AppShell user={user} current="research">
       <ResearchBriefView>
         <PredictionOverview people={overviewPeople} />
+        <AlgorithmCompare />
         {catalogue.length > 0 ? (
           <PredictionLab catalogue={catalogue} />
         ) : (

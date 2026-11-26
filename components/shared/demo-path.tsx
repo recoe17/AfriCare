@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { PERMISSIONS } from "@/lib/auth/constants";
 import { canReadResearch } from "@/lib/research/access";
-import { DEMO_SCORABLE_MRN } from "@/lib/risk/demo-scorable-chart";
 import type { AuthenticatedUser } from "@/server/domain/auth-context";
 
 type StepId = "patients" | "research" | "surveillance";
@@ -18,9 +17,9 @@ const STEPS: Array<{
   {
     id: "patients",
     n: "1",
-    href: `/patients?scoring=ready&q=${DEMO_SCORABLE_MRN}`,
+    href: `/patients?scoring=ready`,
     title: "Run an AI score",
-    hint: "Demonstration patient DEMO-CHART-001",
+    hint: "Ten DEMO-CHART patients ready to score",
     show: (user) => user.permissions.includes(PERMISSIONS.PATIENT_READ),
   },
   {

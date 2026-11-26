@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
+import { CLINIC_PLACEHOLDERS } from "@/lib/demo/clinic-placeholders";
 import { calculateBmi } from "@/lib/vitals/bmi";
 
 export type VitalSignDto = {
@@ -435,6 +436,7 @@ export function EncounterVitalSection({
               type="number"
               inputMode="numeric"
               className={fieldClass}
+              placeholder={CLINIC_PLACEHOLDERS.systolicBp}
               disabled={pending}
               {...register("systolicBp")}
             />
@@ -448,6 +450,7 @@ export function EncounterVitalSection({
               type="number"
               inputMode="numeric"
               className={fieldClass}
+              placeholder={CLINIC_PLACEHOLDERS.diastolicBp}
               disabled={pending}
               {...register("diastolicBp")}
             />
@@ -462,6 +465,7 @@ export function EncounterVitalSection({
               type="number"
               inputMode="numeric"
               className={fieldClass}
+              placeholder={CLINIC_PLACEHOLDERS.heartRate}
               disabled={pending}
               {...register("heartRate")}
             />
@@ -475,6 +479,7 @@ export function EncounterVitalSection({
               type="number"
               inputMode="numeric"
               className={fieldClass}
+              placeholder={CLINIC_PLACEHOLDERS.respiratoryRate}
               disabled={pending}
               {...register("respiratoryRate")}
             />
@@ -490,6 +495,7 @@ export function EncounterVitalSection({
               inputMode="decimal"
               step="0.1"
               className={fieldClass}
+              placeholder={CLINIC_PLACEHOLDERS.temperatureC}
               disabled={pending}
               {...register("temperatureC")}
             />
@@ -504,6 +510,7 @@ export function EncounterVitalSection({
               inputMode="decimal"
               step="0.1"
               className={fieldClass}
+              placeholder={CLINIC_PLACEHOLDERS.oxygenSaturation}
               disabled={pending}
               {...register("oxygenSaturation")}
             />
@@ -519,6 +526,7 @@ export function EncounterVitalSection({
               inputMode="decimal"
               step="0.1"
               className={fieldClass}
+              placeholder={CLINIC_PLACEHOLDERS.heightCm}
               disabled={pending}
               {...register("heightCm")}
             />
@@ -533,6 +541,7 @@ export function EncounterVitalSection({
               inputMode="decimal"
               step="0.1"
               className={fieldClass}
+              placeholder={CLINIC_PLACEHOLDERS.weightKg}
               disabled={pending}
               {...register("weightKg")}
             />

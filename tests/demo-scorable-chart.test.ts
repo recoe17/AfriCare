@@ -11,6 +11,8 @@ import { RESEARCH_FEATURES } from "@/lib/risk/model-policy";
 describe("demonstration scorable chart", () => {
   it("recognises the demonstration MRN and supplies a complete vector per model family", () => {
     expect(isDemoScorableChart([DEMO_SCORABLE_MRN])).toBe(true);
+    expect(isDemoScorableChart(["DEMO-CHART-010"])).toBe(true);
+    expect(isDemoScorableChart(["DEMO-SCORE-001"])).toBe(false);
     expect(isDemoScorableChart(["OTHER"])).toBe(false);
 
     for (const disease of Object.keys(RESEARCH_FEATURES) as Array<keyof typeof RESEARCH_FEATURES>) {

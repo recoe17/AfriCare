@@ -1,7 +1,7 @@
 import type { IdentifierType, Prisma, Sex } from "@prisma/client";
 
 import { prisma } from "@/lib/db/prisma";
-import { DEMO_SCORABLE_MRN } from "@/lib/risk/demo-scorable-chart";
+import { DEMO_SCORABLE_PREFIX } from "@/lib/risk/demo-scorable-chart";
 
 export type PatientListFilters = {
   facilityIds: string[];
@@ -71,10 +71,10 @@ function statusWhere(
 
 function scoringWhere(scoring: PatientListFilters["scoring"]): Prisma.PatientWhereInput {
   if (scoring === "ready") {
-    return { identifiers: { some: { identifierValue: DEMO_SCORABLE_MRN } } };
+    return { identifiers: { some: { identifierValue: { startsWith: DEMO_SCORABLE_PREFIX } } } };
   }
   if (scoring === "missing") {
-    return { NOT: { identifiers: { some: { identifierValue: DEMO_SCORABLE_MRN } } } };
+    return { NOT: { identifiers: { some: { identifierValue: { startsWith: DEMO_SCORABLE_PREFIX } } } } };
   }
   return {};
 }

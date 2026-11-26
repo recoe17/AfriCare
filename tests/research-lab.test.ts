@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { AlgorithmCompare } from "@/components/research/algorithm-compare";
 import { PredictionLab } from "@/components/research/prediction-lab";
 import { PERMISSIONS } from "@/lib/auth/constants";
 import { researchFeatureHint, researchFeatureLabel } from "@/lib/research/feature-labels";
@@ -169,7 +170,16 @@ describe("AI research prediction lab", () => {
     expect(html).toContain("HighBP");
     expect(html).toContain("not a clinic blood-pressure reading");
     expect(html).toContain("empty boxes are not filled with defaults");
+    expect(html).toContain("placeholder");
     expect(html).not.toContain("OpenAI");
+  });
+
+  it("explains logistic regression versus the decision tree for the oral", () => {
+    const html = renderToStaticMarkup(createElement(AlgorithmCompare));
+    expect(html).toContain("Logistic regression");
+    expect(html).toContain("Decision tree");
+    expect(html).toContain("0.50");
+    expect(html).toContain("not Zimbabwean");
   });
 
   it("scores a complete person on all three and skips incomplete diseases without filling values", async () => {

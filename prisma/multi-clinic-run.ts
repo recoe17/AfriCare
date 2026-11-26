@@ -51,7 +51,10 @@ async function main() {
       identifiers: {
         some: {
           identifierType: "FACILITY_MRN",
-          identifierValue: { in: ["DEMO-CHART-001", "DEMO-SCORE-001"] },
+          OR: [
+            { identifierValue: { startsWith: "DEMO-CHART-" } },
+            { identifierValue: "DEMO-SCORE-001" },
+          ],
         },
       },
     },

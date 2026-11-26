@@ -24,8 +24,8 @@ export default async function PatientsPage() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Records</h1>
         <p className="mt-2 text-foreground/75">
-          One patient has every research field ({DEMO_SCORABLE_MRN}) and can be scored. The rest are ordinary clinic
-          records — they do not have those fields, so a live score stops.
+          Ten demonstration charts ({DEMO_SCORABLE_MRN} to DEMO-CHART-010) have every research field and can be scored.
+          Ordinary clinic records do not have those fields, so a live score stops.
         </p>
       </div>
       <Suspense fallback={<p className="text-sm text-foreground/60">Loading patients…</p>}>

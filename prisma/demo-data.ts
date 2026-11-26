@@ -7,12 +7,31 @@ import {
   attachPatternsToRegister,
   ncdOverviewScorePatterns,
 } from "../lib/research/demo-prediction-overview";
+import { DEMO_SCORABLE_MRN, DEMO_SCORABLE_MRNS, DEMO_SCORABLE_PREFIX } from "../lib/risk/demo-scorable-chart";
 
 const DEMO_NOTE =
   "DEMONSTRATION ONLY. This stored result was inserted so the screen can show a completed estimate. It was not calculated from this patient's chart, and the model service was not called.";
 
-const CHART_MRN = "DEMO-CHART-001";
+const CHART_MRN = DEMO_SCORABLE_MRN;
 const SCORE_MRN = "DEMO-SCORE-001";
+
+const EXTRA_DEMO_CHARTS: Array<{
+  firstName: string;
+  surname: "DemoChart";
+  sex: "FEMALE" | "MALE";
+  dateOfBirth: Date;
+  mrn: string;
+}> = [
+  { firstName: "Tafadzwa", surname: "DemoChart", sex: "MALE", dateOfBirth: new Date("1979-07-21T00:00:00.000Z"), mrn: "DEMO-CHART-002" },
+  { firstName: "Nyasha", surname: "DemoChart", sex: "FEMALE", dateOfBirth: new Date("1991-01-09T00:00:00.000Z"), mrn: "DEMO-CHART-003" },
+  { firstName: "Farai", surname: "DemoChart", sex: "MALE", dateOfBirth: new Date("1984-11-30T00:00:00.000Z"), mrn: "DEMO-CHART-004" },
+  { firstName: "Chipo", surname: "DemoChart", sex: "FEMALE", dateOfBirth: new Date("1972-05-18T00:00:00.000Z"), mrn: "DEMO-CHART-005" },
+  { firstName: "Tinashe", surname: "DemoChart", sex: "MALE", dateOfBirth: new Date("1968-09-04T00:00:00.000Z"), mrn: "DEMO-CHART-006" },
+  { firstName: "Rumbidzai", surname: "DemoChart", sex: "FEMALE", dateOfBirth: new Date("1995-12-12T00:00:00.000Z"), mrn: "DEMO-CHART-007" },
+  { firstName: "Kudzai", surname: "DemoChart", sex: "MALE", dateOfBirth: new Date("1982-02-28T00:00:00.000Z"), mrn: "DEMO-CHART-008" },
+  { firstName: "Precious", surname: "DemoChart", sex: "FEMALE", dateOfBirth: new Date("1977-08-07T00:00:00.000Z"), mrn: "DEMO-CHART-009" },
+  { firstName: "Blessing", surname: "DemoChart", sex: "MALE", dateOfBirth: new Date("1965-04-16T00:00:00.000Z"), mrn: "DEMO-CHART-010" },
+];
 
 export async function seedDemonstrationData(
   prisma: PrismaClient,
@@ -99,6 +118,7 @@ export async function seedDemonstrationData(
       recordedById: input.clinicianId,
     },
   });
+  await ensureExtraDemoCharts(prisma, input, visitAt);
 
   const assessment = await prisma.riskAssessment.create({
     data: {
@@ -357,13 +377,45 @@ async function createVisit(
   return encounter.id;
 }
 
+export async function ensureExtraDemoCharts(
+  prisma: PrismaClient,
+  input: { clinicianId: string; facilityId: string },
+  visitAt = daysAgo(2),
+) {
+  const existing = await prisma.patientIdentifier.findMany({
+    where: { identifierValue: { in: DEMO_SCORABLE_MRNS } },
+    select: { identifierValue: true },
+  });
+  const have = new Set(existing.map((row) => row.identifierValue));
+  for (const chart of EXTRA_DEMO_CHARTS) {
+    if (have.has(chart.mrn)) continue;
+    const patient = await createPatient(prisma, input, chart);
+    const encounterId = await createVisit(prisma, input, patient.id, visitAt, "DEMO chart visit");
+    await prisma.vitalSign.create({
+      data: {
+        encounterId,
+        patientId: patient.id,
+        recordedAt: visitAt,
+        systolicBp: 128,
+        diastolicBp: 82,
+        heartRate: 76,
+        weightKg: 72,
+        heightCm: 168,
+        bmi: 25.51,
+        recordedById: input.clinicianId,
+      },
+    });
+  }
+}
+
 async function removePreviousDemo(prisma: PrismaClient) {
   const patients = await prisma.patient.findMany({
     where: {
       identifiers: {
         some: {
           OR: [
-            { identifierValue: { in: [CHART_MRN, SCORE_MRN] } },
+            { identifierValue: { in: [CHART_MRN, SCORE_MRN, ...DEMO_SCORABLE_MRNS] } },
+            { identifierValue: { startsWith: DEMO_SCORABLE_PREFIX } },
             { identifierValue: { startsWith: "POC-" } },
           ],
         },

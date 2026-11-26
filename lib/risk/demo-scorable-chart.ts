@@ -3,8 +3,15 @@ import diabetesSample from "@/lib/research/evidence/diabetes-sample.json";
 import hypertensionSample from "@/lib/research/evidence/hypertension-sample.json";
 import { RESEARCH_FEATURES, type RegisteredModelId } from "@/lib/risk/model-policy";
 
-/** Facility MRN for the demonstration chart that can be scored live. */
+/** First demonstration chart MRN. Live scoring uses any DEMO-CHART-00n identity. */
 export const DEMO_SCORABLE_MRN = "DEMO-CHART-001";
+export const DEMO_SCORABLE_PREFIX = "DEMO-CHART-";
+export const DEMO_SCORABLE_COUNT = 10;
+
+export const DEMO_SCORABLE_MRNS = Array.from(
+  { length: DEMO_SCORABLE_COUNT },
+  (_, index) => `${DEMO_SCORABLE_PREFIX}${String(index + 1).padStart(3, "0")}`,
+);
 
 const SNAPSHOTS = {
   diabetes: diabetesSample,
@@ -12,8 +19,13 @@ const SNAPSHOTS = {
   cardiovascular_disease: cvdSample,
 } as const;
 
+export function isDemoScorableMrn(value: string | null | undefined) {
+  if (!value) return false;
+  return DEMO_SCORABLE_MRNS.includes(value);
+}
+
 export function isDemoScorableChart(identifierValues: string[]) {
-  return identifierValues.includes(DEMO_SCORABLE_MRN);
+  return identifierValues.some((value) => isDemoScorableMrn(value));
 }
 
 export function demoResearchFeaturesFor(modelDisease: keyof typeof RESEARCH_FEATURES) {

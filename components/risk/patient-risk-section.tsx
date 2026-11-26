@@ -187,8 +187,8 @@ export function PatientRiskSection({
         <h3 className="text-lg font-medium">Risk assessment</h3>
         <p className="mt-1 text-sm text-foreground/70">
           {scorableDemo
-            ? "All three conditions are selected because this demonstration chart has a complete research vector. Press Run risk assessment. Incomplete ordinary charts are not filled in."
-            : "This ordinary patient cannot be scored until every required research field is recorded. Missing values are not filled in. Open the demonstration patient or Prediction lab to show a complete score."}
+            ? "This DEMO-CHART patient already has the research codes the models need. Press Run risk assessment. Then open Prediction lab to show the same numbers on logistic regression and the decision tree."
+            : "Clinic vitals and notes are not the research vector. Filling this form does not invent BRFSS or Cleveland fields. Open a Ready-to-score DEMO-CHART patient, or type the grey placeholders in Prediction lab."}
         </p>
       </div>
 
