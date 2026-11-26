@@ -1,11 +1,13 @@
 import type { IdentifierType, Prisma, Sex } from "@prisma/client";
 
 import { prisma } from "@/lib/db/prisma";
+import { DEMO_SCORABLE_MRN } from "@/lib/risk/demo-scorable-chart";
 
 export type PatientListFilters = {
   facilityIds: string[];
   facilityId?: string | undefined;
   status: "active" | "inactive" | "all";
+  scoring?: "all" | "ready" | "missing" | undefined;
   q?: string | undefined;
   skip: number;
   take: number;
@@ -67,6 +69,16 @@ function statusWhere(
   return {};
 }
 
+function scoringWhere(scoring: PatientListFilters["scoring"]): Prisma.PatientWhereInput {
+  if (scoring === "ready") {
+    return { identifiers: { some: { identifierValue: DEMO_SCORABLE_MRN } } };
+  }
+  if (scoring === "missing") {
+    return { NOT: { identifiers: { some: { identifierValue: DEMO_SCORABLE_MRN } } } };
+  }
+  return {};
+}
+
 function searchWhere(q: string): Prisma.PatientWhereInput {
   return {
     OR: [
@@ -95,6 +107,7 @@ export async function findPatientsPaged(filters: PatientListFilters) {
     AND: [
       facilityScope,
       statusWhere(filters.status),
+      scoringWhere(filters.scoring),
       ...(filters.q ? [searchWhere(filters.q)] : []),
     ],
   };

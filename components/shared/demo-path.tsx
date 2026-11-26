@@ -18,7 +18,7 @@ const STEPS: Array<{
   {
     id: "patients",
     n: "1",
-    href: `/patients?q=${DEMO_SCORABLE_MRN}`,
+    href: `/patients?scoring=ready&q=${DEMO_SCORABLE_MRN}`,
     title: "Run an AI score",
     hint: "Demonstration patient DEMO-CHART-001",
     show: (user) => user.permissions.includes(PERMISSIONS.PATIENT_READ),

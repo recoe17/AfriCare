@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildFacilityMrnCandidate } from "@/lib/patients/mrn";
-import { createPatientSchema } from "@/lib/validation/patient";
+import { createPatientSchema, listPatientsQuerySchema } from "@/lib/validation/patient";
 
 describe("facility MRN generation", () => {
   it("builds facility-scoped MRNs without using personal attributes", () => {
@@ -39,5 +39,13 @@ describe("createPatientSchema", () => {
       phone: "+263771234567",
     });
     expect(result.success).toBe(true);
+  });
+});
+
+describe("listPatientsQuerySchema scoring", () => {
+  it("defaults to all and accepts ready and missing", () => {
+    expect(listPatientsQuerySchema.parse({}).scoring).toBe("all");
+    expect(listPatientsQuerySchema.parse({ scoring: "ready" }).scoring).toBe("ready");
+    expect(listPatientsQuerySchema.parse({ scoring: "missing" }).scoring).toBe("missing");
   });
 });

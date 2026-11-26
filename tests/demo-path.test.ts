@@ -29,5 +29,6 @@ describe("demonstration navigation", () => {
     expect(html).toContain("Compare the models");
     expect(html).toContain("Check outbreak signals");
     expect(html).toContain("DEMO-CHART-001");
+    expect(html).toContain("scoring=ready");
   });
 });

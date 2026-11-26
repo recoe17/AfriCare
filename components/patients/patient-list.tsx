@@ -40,6 +40,7 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
   const q = searchParams.get("q") ?? "";
   const facilityId = searchParams.get("facilityId") ?? "";
   const status = searchParams.get("status") ?? "active";
+  const scoring = searchParams.get("scoring") ?? "all";
   const page = searchParams.get("page") ?? "1";
 
   const load = useCallback(() => {
@@ -50,6 +51,7 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
         if (q) params.set("q", q);
         if (facilityId) params.set("facilityId", facilityId);
         if (status) params.set("status", status);
+        if (scoring) params.set("scoring", scoring);
         params.set("page", page);
         params.set("pageSize", "20");
         const [listRes, facRes] = await Promise.all([
@@ -70,7 +72,7 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
         setError("Unable to load patients.");
       }
     });
-  }, [q, facilityId, status, page]);
+  }, [q, facilityId, status, scoring, page]);
 
   useEffect(() => {
     load();
@@ -98,6 +100,7 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
               q: String(form.get("q") ?? ""),
               facilityId: String(form.get("facilityId") ?? ""),
               status: String(form.get("status") ?? "active"),
+              scoring: String(form.get("scoring") ?? "all"),
             });
           }}
         >
@@ -146,6 +149,21 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
               <option value="all">All</option>
             </select>
           </div>
+          <div>
+            <label className="mb-1 block text-xs text-foreground/60" htmlFor="scoring">
+              Scoring
+            </label>
+            <select
+              id="scoring"
+              name="scoring"
+              defaultValue={scoring}
+              className="rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none ring-brand focus:ring-2"
+            >
+              <option value="all">All patients</option>
+              <option value="ready">Ready to score</option>
+              <option value="missing">Missing research fields</option>
+            </select>
+          </div>
           <button
             type="submit"
             className="self-end rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90"
@@ -163,6 +181,25 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
         ) : null}
       </div>
 
+      <div className="grid gap-3 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => updateQuery({ scoring: "ready", q: DEMO_SCORABLE_MRN })}
+          className="rounded-2xl border border-brand bg-[#e8f6ee] px-4 py-3 text-left"
+        >
+          <p className="text-sm font-medium text-[#08382b]">Ready to score</p>
+          <p className="mt-1 text-sm text-foreground/70">DEMO-CHART-001 has every research field. Run the AI here.</p>
+        </button>
+        <button
+          type="button"
+          onClick={() => updateQuery({ scoring: "missing", q: "" })}
+          className="rounded-2xl border border-border bg-white px-4 py-3 text-left"
+        >
+          <p className="text-sm font-medium">Missing research fields</p>
+          <p className="mt-1 text-sm text-foreground/70">Ordinary clinic records. A live score stops; nothing is invented.</p>
+        </button>
+      </div>
+
       {error ? (
         <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
           {error}
@@ -178,19 +215,20 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
               <th className="px-4 py-3 font-medium">DOB</th>
               <th className="px-4 py-3 font-medium">Facility</th>
               <th className="px-4 py-3 font-medium">Status</th>
+              <th className="px-4 py-3 font-medium">Scoring</th>
             </tr>
           </thead>
           <tbody>
             {pending && !data ? (
               <tr>
-                <td className="px-4 py-6 text-foreground/60" colSpan={5}>
+                <td className="px-4 py-6 text-foreground/60" colSpan={6}>
                   Loading…
                 </td>
               </tr>
             ) : null}
             {data?.items.length === 0 ? (
               <tr>
-                <td className="px-4 py-6 text-foreground/60" colSpan={5}>
+                <td className="px-4 py-6 text-foreground/60" colSpan={6}>
                   No patients found.
                 </td>
               </tr>
@@ -216,6 +254,13 @@ export function PatientList({ canCreate }: { canCreate: boolean }) {
                 <td className="px-4 py-3">{patient.dateOfBirth}</td>
                 <td className="px-4 py-3">{patient.registeredFacility.name}</td>
                 <td className="px-4 py-3">{patient.isActive ? "Active" : "Inactive"}</td>
+                <td className="px-4 py-3">
+                  {scorable ? (
+                    <span className="rounded-full bg-[#08382b] px-2 py-0.5 text-[11px] font-medium text-white">Ready to score</span>
+                  ) : (
+                    <span className="text-foreground/60">Missing research fields</span>
+                  )}
+                </td>
               </tr>
               );
             })}

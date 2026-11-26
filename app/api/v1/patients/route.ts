@@ -54,6 +54,7 @@ export async function GET(request: Request) {
       q: url.searchParams.get("q") ?? undefined,
       facilityId: url.searchParams.get("facilityId") ?? undefined,
       status: url.searchParams.get("status") ?? undefined,
+      scoring: url.searchParams.get("scoring") ?? undefined,
     });
     if (!parsed.success) {
       return NextResponse.json(

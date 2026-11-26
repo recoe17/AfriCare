@@ -136,6 +136,7 @@ export const listPatientsQuerySchema = z.object({
     .optional()
     .or(z.literal("").transform(() => undefined)),
   status: z.enum(["active", "inactive", "all"]).default("active"),
+  scoring: z.enum(["all", "ready", "missing"]).default("all"),
 });
 
 export const createIdentifierSchema = z.object({

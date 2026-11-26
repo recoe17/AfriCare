@@ -106,6 +106,7 @@ export async function listPatients(
     facilityIds,
     facilityId: query.facilityId,
     status: query.status,
+    scoring: query.scoring,
     q: query.q,
     skip,
     take: query.pageSize,
